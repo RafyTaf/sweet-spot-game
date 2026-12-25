@@ -61,7 +61,7 @@ export function formatDateLabel(dateKey: string): string {
 }
 
 // Mulberry32 deterministic PRNG
-function hashSeed(str: string): number {
+export function hashSeed(str: string): number {
   let h = 1779033703 ^ str.length;
   for (let i = 0; i < str.length; i++) {
     h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
@@ -70,7 +70,7 @@ function hashSeed(str: string): number {
   return (h >>> 0) || 1;
 }
 
-function mulberry32(seed: number): () => number {
+export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -80,25 +80,43 @@ function mulberry32(seed: number): () => number {
   };
 }
 
-const ZONE_PRESETS: TargetZone[] = [
-  { min: 10, max: 20, bullseye: 15 },
-  { min: 12, max: 22, bullseye: 17 },
-  { min: 8, max: 18, bullseye: 13 },
-  { min: 15, max: 25, bullseye: 20 },
-  { min: 18, max: 28, bullseye: 23 },
-  { min: 14, max: 24, bullseye: 19 },
+// Five distinct popularity strata so each daily round feels fresh & varied
+export const ZONE_STRATA: TargetZone[][] = [
+  [
+    { min: 8, max: 18, bullseye: 13 },
+    { min: 10, max: 20, bullseye: 15 },
+  ],
+  [
+    { min: 14, max: 24, bullseye: 19 },
+    { min: 16, max: 26, bullseye: 21 },
+  ],
+  [
+    { min: 22, max: 32, bullseye: 27 },
+    { min: 25, max: 35, bullseye: 30 },
+  ],
+  [
+    { min: 32, max: 42, bullseye: 37 },
+    { min: 35, max: 45, bullseye: 40 },
+  ],
+  [
+    { min: 42, max: 52, bullseye: 47 },
+    { min: 45, max: 55, bullseye: 50 },
+  ],
 ];
 
+export const ALL_ZONE_PRESETS: TargetZone[] = ZONE_STRATA.flat();
+
 export function buildDailyRounds(dateKey: string): RoundConfig[] {
-  const rng = mulberry32(hashSeed(`sweet-spot-daily:${dateKey}`));
+  const rng = mulberry32(hashSeed(`sweet-spot-daily-v2:${dateKey}`));
   const pool = [...CATEGORIES];
-  // Fisher-Yates shuffle
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   const chosen = pool.slice(0, ROUNDS_PER_RUN);
-  const zones = [...ZONE_PRESETS];
+
+  // Pick one zone from each of the 5 strata, then shuffle their order deterministically
+  const zones = ZONE_STRATA.map((group) => group[Math.floor(rng() * group.length)]);
   for (let i = zones.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [zones[i], zones[j]] = [zones[j], zones[i]];
@@ -107,29 +125,32 @@ export function buildDailyRounds(dateKey: string): RoundConfig[] {
   return chosen.map((cat, idx) => ({
     roundIndex: idx,
     categoryId: cat.id,
-    zone: zones[idx % zones.length],
+    zone: zones[idx],
   }));
 }
 
 export function buildPracticeRounds(categoryId?: string): RoundConfig[] {
-  const pickZone = () => ZONE_PRESETS[Math.floor(Math.random() * ZONE_PRESETS.length)];
+  const pickDistinctZones = (count: number) =>
+    [...ZONE_STRATA]
+      .sort(() => Math.random() - 0.5)
+      .slice(0, count)
+      .map((group) => group[Math.floor(Math.random() * group.length)]);
 
   if (categoryId && CATEGORY_BY_ID[categoryId]) {
-    // 3 varied target zones on the chosen category
-    const shuffledZones = [...ZONE_PRESETS].sort(() => Math.random() - 0.5).slice(0, 3);
-    return shuffledZones.map((zone, idx) => ({
+    const zones = pickDistinctZones(3);
+    return zones.map((zone, idx) => ({
       roundIndex: idx,
       categoryId,
       zone,
     }));
   }
 
-  // Random 5-category practice run
   const shuffled = [...CATEGORIES].sort(() => Math.random() - 0.5).slice(0, ROUNDS_PER_RUN);
+  const zones = pickDistinctZones(ROUNDS_PER_RUN);
   return shuffled.map((cat, idx) => ({
     roundIndex: idx,
     categoryId: cat.id,
-    zone: pickZone(),
+    zone: zones[idx],
   }));
 }
 

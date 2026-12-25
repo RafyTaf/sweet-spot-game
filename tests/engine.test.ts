@@ -167,3 +167,47 @@ describe('Daily determinism & share card', () => {
     expect(text).toContain('https://rafytaf.github.io/sweet-spot-game/');
   });
 });
+
+
+import {
+  buildDailyLeaderboard,
+  createFriendRecord,
+  loadFriends,
+} from '../src/engine/social';
+
+describe('Varied daily target zones & Daily Leaderboard', () => {
+  it('assigns 5 distinct stratified target zones spanning low to mid-high bands per daily run', () => {
+    const rounds = buildDailyRounds('2026-12-25');
+    const bullseyes = rounds.map((r) => r.zone.bullseye);
+    expect(new Set(bullseyes).size).toBe(5);
+    expect(Math.min(...bullseyes)).toBeLessThanOrEqual(15);
+    expect(Math.max(...bullseyes)).toBeGreaterThanOrEqual(47);
+  });
+
+  it('places a high-scoring user inside Top 10 and a mid-scoring user in pinned placement', () => {
+    const profile = { handle: 'RafyTaf', avatar: '🎯', bannerId: 'emerald-mist' };
+    const friends = loadFriends();
+
+    const high = buildDailyLeaderboard('2026-12-25', profile, 498, 4, friends);
+    expect(high.topTen.length).toBe(10);
+    expect(high.userInTopTen).toBe(true);
+    expect(high.userRow?.rank).toBe(1);
+
+    const mid = buildDailyLeaderboard('2026-12-25', profile, 340, 0, friends);
+    expect(mid.topTen.length).toBe(10);
+    expect(mid.userInTopTen).toBe(false);
+    expect(mid.userRow?.rank).toBeGreaterThan(10);
+    expect(mid.userRow?.rank).toBeLessThanOrEqual(mid.totalPlayers);
+  });
+
+  it('filters Friends leaderboard to just user + played friends and creates valid friend records', () => {
+    const profile = { handle: 'RafyTaf', avatar: '🎯', bannerId: 'emerald-mist' };
+    const newFriend = createFriendRecord('@alex_99');
+    expect(newFriend).not.toBeNull();
+    expect(newFriend?.handle).toBe('alex_99');
+
+    const lb = buildDailyLeaderboard('2026-12-25', profile, 415, 1, [newFriend!]);
+    expect(lb.friendsRanked.some((r) => r.isUser)).toBe(true);
+    expect(lb.friendsRanked.length + lb.friendsPending.length).toBe(2);
+  });
+});

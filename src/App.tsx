@@ -21,11 +21,25 @@ import {
   type RoundConfig,
   type RoundResult,
 } from './engine/daily';
+import {
+  buildDailyLeaderboard,
+  createFriendRecord,
+  getFriendsDailyStatus,
+  loadFriends,
+  loadProfile,
+  saveFriends,
+  saveProfile,
+  type FriendRecord,
+  type UserProfile,
+} from './engine/social';
 import { sound } from './engine/sound';
 import { SweetSpotGauge } from './components/SweetSpotGauge';
 import { SummaryScreen } from './components/SummaryScreen';
+import { LeaderboardCard } from './components/LeaderboardCard';
+import { FriendsView } from './components/FriendsView';
+import { ProfileView } from './components/ProfileView';
 
-type Screen = 'home' | 'play' | 'summary';
+type Screen = 'home' | 'play' | 'summary' | 'leaderboard' | 'friends' | 'profile';
 
 export function App() {
   const dateKey = useMemo(() => getNewYorkDateKey(), []);
@@ -36,6 +50,10 @@ export function App() {
   const [results, setResults] = useState<RoundResult[]>([]);
   const [stats, setStats] = useState<DailyStats>(() => loadStats());
   const [muted, setMuted] = useState(() => sound.isMuted());
+
+  // Social state (persisted in localStorage)
+  const [profile, setProfile] = useState<UserProfile>(() => loadProfile());
+  const [friends, setFriends] = useState<FriendRecord[]>(() => loadFriends());
 
   // Active round state
   const [timeLeft, setTimeLeft] = useState(ROUND_SECONDS);
@@ -68,10 +86,30 @@ export function App() {
     return built;
   }, [currentCategory]);
 
-  const savedDaily = useMemo(() => loadSavedDaily(dateKey), [dateKey, stats]);
+  const savedDaily = useMemo(() => loadSavedDaily(dateKey), [dateKey, stats, results]);
   const totalAnswersCount = useMemo(
     () => CATEGORIES.reduce((s, c) => s + c.entries.length, 0),
     []
+  );
+
+  const userDailyScore = useMemo(() => {
+    if (!savedDaily?.completed) return null;
+    return savedDaily.results.reduce((s, r) => s + r.evaluation.score, 0);
+  }, [savedDaily]);
+
+  const userDailyBullseyes = useMemo(() => {
+    if (!savedDaily?.completed) return 0;
+    return savedDaily.results.filter((r) => r.evaluation.tier === 'dead-center').length;
+  }, [savedDaily]);
+
+  const leaderboardData = useMemo(
+    () => buildDailyLeaderboard(dateKey, profile, userDailyScore, userDailyBullseyes, friends),
+    [dateKey, profile, userDailyScore, userDailyBullseyes, friends]
+  );
+
+  const friendsStatus = useMemo(
+    () => getFriendsDailyStatus(dateKey, friends),
+    [dateKey, friends]
   );
 
   const resetRoundUI = useCallback(() => {
@@ -160,7 +198,6 @@ export function App() {
     [currentRound, dateKey, isDaily, revealSettled, revealing, rounds.length, timeLeft]
   );
 
-  // Countdown timer during active guessing
   useEffect(() => {
     if (screen !== 'play' || revealing || revealSettled) return;
     if (timeLeft <= 0) {
@@ -182,7 +219,6 @@ export function App() {
     }
   }, [roundIdx, rounds.length, resetRoundUI]);
 
-  // Allow Enter key to advance once reveal has settled
   useEffect(() => {
     if (screen !== 'play' || !revealSettled) return;
     const onKey = (e: KeyboardEvent) => {
@@ -206,7 +242,6 @@ export function App() {
     e.preventDefault();
     if (revealing || revealSettled) return;
 
-    // If a typo suggestion is active and the user hits Enter without changing text, confirm it!
     if (typoSuggestion) {
       lockInAnswer(typoSuggestion);
       return;
@@ -252,6 +287,28 @@ export function App() {
     setMuted(sound.toggleMute());
   };
 
+  const handleUpdateProfile = (next: UserProfile) => {
+    setProfile(saveProfile(next));
+  };
+
+  const handleAddFriend = (rawHandle: string): string | null => {
+    const rec = createFriendRecord(rawHandle);
+    if (!rec) return 'Enter a valid handle (letters, numbers, _ or .).';
+    if (friends.some((f) => f.id === rec.id)) {
+      return `${rec.handle} is already on your friends list.`;
+    }
+    const next = [rec, ...friends];
+    setFriends(next);
+    saveFriends(next);
+    return null;
+  };
+
+  const handleRemoveFriend = (id: string) => {
+    const next = friends.filter((f) => f.id !== id);
+    setFriends(next);
+    saveFriends(next);
+  };
+
   const runningScore = results.reduce((s, r) => s + r.evaluation.score, 0);
   const spectrum = useMemo(() => {
     if (!revealSettled) return null;
@@ -270,15 +327,15 @@ export function App() {
                 ? isDaily
                   ? `Daily • ${formatDateLabel(dateKey)}`
                   : 'Practice Mode'
-                : 'Not too obvious. Not too obscure.'}
+                : 'Not too rare. Not too common.'}
             </div>
           </div>
         </button>
 
         <div className="topbar-actions">
-          {screen !== 'home' && (
+          {screen === 'play' && (
             <button type="button" className="icon-btn" onClick={() => setScreen('home')}>
-              Home
+              Exit
             </button>
           )}
           <button
@@ -293,6 +350,39 @@ export function App() {
         </div>
       </header>
 
+      {screen !== 'play' && (
+        <nav className="nav-tabs" aria-label="Main navigation">
+          <button
+            type="button"
+            className={`nav-tab ${screen === 'home' || screen === 'summary' ? 'active' : ''}`}
+            onClick={() => setScreen('home')}
+          >
+            🎯 Play
+          </button>
+          <button
+            type="button"
+            className={`nav-tab ${screen === 'leaderboard' ? 'active' : ''}`}
+            onClick={() => setScreen('leaderboard')}
+          >
+            🏆 Ranks
+          </button>
+          <button
+            type="button"
+            className={`nav-tab ${screen === 'friends' ? 'active' : ''}`}
+            onClick={() => setScreen('friends')}
+          >
+            👥 Friends
+          </button>
+          <button
+            type="button"
+            className={`nav-tab ${screen === 'profile' ? 'active' : ''}`}
+            onClick={() => setScreen('profile')}
+          >
+            {profile.avatar} Profile
+          </button>
+        </nav>
+      )}
+
       {screen === 'home' && (
         <>
           <section className="card hero-card">
@@ -302,13 +392,13 @@ export function App() {
             </div>
             <h1 className="hero-title">Land right in the middle.</h1>
             <p className="hero-desc">
-              Every prompt has hundreds of valid answers. Aim for the target popularity band — too
-              obvious overshoots, too obscure undershoots.
+              5 daily prompts with shifting target bands. Everyone gets the exact same prompts and
+              sweet spots each day — too common overshoots, too rare undershoots.
             </p>
 
             <button type="button" className="primary-btn" onClick={startDaily}>
               {savedDaily?.completed
-                ? '✓ View Today’s Daily Score'
+                ? '✓ View Today’s Score & Leaderboard'
                 : savedDaily && savedDaily.results.length > 0
                   ? `Resume Daily Run (${savedDaily.results.length}/${rounds.length})`
                   : '🎯 Play Today’s 5-Round Daily'}
@@ -373,22 +463,22 @@ export function App() {
               <li>
                 <span>🎯</span>
                 <span>
-                  Each round gives an open prompt and a <strong>Target Sweet Spot</strong> (e.g.,
-                  12%–22% popularity).
+                  Each round sets a fresh <strong>Target Sweet Spot</strong> (from rare 8–18% up to
+                  mid-range 45–55%).
                 </span>
               </li>
               <li>
                 <span>⏱️</span>
                 <span>
                   You have <strong>30 seconds</strong>. Unrecognized guesses only cost time — close
-                  typos let you confirm with Enter.
+                  typos confirm with Enter.
                 </span>
               </li>
               <li>
                 <span>✨</span>
                 <span>
-                  Land inside the zone for <strong>83–97 pts</strong>, or hit{' '}
-                  <strong>Dead Center</strong> for a perfect <strong>100</strong>.
+                  Land inside the glowing band for <strong>83–97 pts</strong>, or hit{' '}
+                  <strong>Dead Center</strong> for <strong>100</strong>.
                 </span>
               </li>
             </ul>
@@ -562,7 +652,7 @@ export function App() {
                       ))}
                     </div>
                     <div className="spectrum-col">
-                      <div className="spectrum-title">Too Obvious</div>
+                      <div className="spectrum-title">Too Common</div>
                       {spectrum.obvious.map((item) => (
                         <div key={item.name} className="spectrum-item">
                           <span>{item.name}</span>
@@ -588,8 +678,36 @@ export function App() {
           isDaily={isDaily}
           results={results}
           stats={stats}
+          leaderboard={leaderboardData}
           onPlayPractice={() => startPractice()}
           onGoHome={() => setScreen('home')}
+          onManageFriends={() => setScreen('friends')}
+        />
+      )}
+
+      {screen === 'leaderboard' && (
+        <LeaderboardCard
+          dateKey={dateKey}
+          data={leaderboardData}
+          onPlayDaily={startDaily}
+          onManageFriends={() => setScreen('friends')}
+        />
+      )}
+
+      {screen === 'friends' && (
+        <FriendsView
+          friendsStatus={friendsStatus}
+          onAddFriend={handleAddFriend}
+          onRemoveFriend={handleRemoveFriend}
+          onOpenLeaderboard={() => setScreen('leaderboard')}
+        />
+      )}
+
+      {screen === 'profile' && (
+        <ProfileView
+          profile={profile}
+          stats={stats}
+          onUpdateProfile={handleUpdateProfile}
         />
       )}
     </div>
