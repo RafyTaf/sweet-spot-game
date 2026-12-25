@@ -1,0 +1,5437 @@
+{
+  "id": "dogs",
+  "title": "Dog Breeds",
+  "prompt": "Name a dog breed",
+  "subtitle": "566 recognized dog breeds",
+  "icon": "🐕",
+  "entries": [
+    {
+      "name": "Affenpinscher",
+      "popularity": 2.7,
+      "aliases": [
+        "Monkey Dog"
+      ]
+    },
+    {
+      "name": "Afghan Hound",
+      "popularity": 9.2,
+      "aliases": [
+        "Afghan dog",
+        "Afghan Wolfhound",
+        "Bakhmull",
+        "Baluchi Hound",
+        "Khalag Tazi",
+        "Sage Baluchi"
+      ]
+    },
+    {
+      "name": "Africanis",
+      "popularity": 0.7,
+      "aliases": [
+        "Bantu Hound",
+        "Hottentot dog",
+        "Hottentot Hunting Dog",
+        "Hottentott Hound",
+        "Kafir Hound",
+        "Khoikhoi dog",
+        "Khoikhoi Hound",
+        "Zulu Hound"
+      ]
+    },
+    {
+      "name": "Aidi",
+      "popularity": 0.2,
+      "aliases": [
+        "Atlas Mountain Dog",
+        "Atlas Shepherd Dog",
+        "Chien de l'Atlas"
+      ]
+    },
+    {
+      "name": "Airedale Terrier",
+      "popularity": 15.1,
+      "aliases": [
+        "Airdale Terrier",
+        "Airedale",
+        "Oorang airedale",
+        "Waterside terrier"
+      ]
+    },
+    {
+      "name": "Akbash",
+      "popularity": 0.5,
+      "aliases": [
+        "Akbas Dog",
+        "Akbash Dog",
+        "Akbaş"
+      ]
+    },
+    {
+      "name": "Akita",
+      "popularity": 22.4,
+      "aliases": [
+        "Akita dog",
+        "Akita Inu",
+        "Akita Inu dog",
+        "Akitas",
+        "American Akita",
+        "Great Japanese Dog",
+        "Japanese Akita",
+        "Japanese Akita Inu",
+        "Japanese Akitainu",
+        "Kuma Inu"
+      ]
+    },
+    {
+      "name": "Aksaray Malaklisi",
+      "popularity": 0.3,
+      "aliases": [
+        "Aksaray Malaklisi dog",
+        "Aksaray Malaklısı",
+        "Anatolian Lion",
+        "Malakli",
+        "Malaklı",
+        "Malaklı Karabaş",
+        "Turkish Mastiff"
+      ]
+    },
+    {
+      "name": "Alano Español",
+      "popularity": 0.8,
+      "aliases": [
+        "Dogo español",
+        "Perro de Toro",
+        "Spanish Alano",
+        "Spanish Bulldog",
+        "Spanish dogo"
+      ]
+    },
+    {
+      "name": "Alapaha Blue Blood Bulldog",
+      "popularity": 0.2,
+      "aliases": [
+        "Otto"
+      ]
+    },
+    {
+      "name": "Alaskan Husky",
+      "popularity": 0.1,
+      "aliases": [
+        "Alaskan huskies"
+      ]
+    },
+    {
+      "name": "Alaskan Klee Kai",
+      "popularity": 0.9,
+      "aliases": [
+        "Klee Kai"
+      ]
+    },
+    {
+      "name": "Alaskan Malamute",
+      "popularity": 28.5,
+      "aliases": [
+        "Alaska malamutes",
+        "Alaskan Malamutes",
+        "Alaskan malemute",
+        "Inuit Sled Dogs",
+        "Malamute"
+      ]
+    },
+    {
+      "name": "Alopekis",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Alpine Dachsbracke",
+      "popularity": 0.3,
+      "aliases": [
+        "Alpenländische Dachsbracke"
+      ]
+    },
+    {
+      "name": "American Bulldog",
+      "popularity": 1.5,
+      "aliases": [
+        "American Bull Dog",
+        "American Bulldogs",
+        "Country Bulldog",
+        "English White",
+        "Hill Bulldog",
+        "Old Southern White Bulldog",
+        "Scott's American Bulldog"
+      ]
+    },
+    {
+      "name": "American Bully",
+      "popularity": 0.6,
+      "aliases": [
+        "American Bully Excel",
+        "American bully XL",
+        "American Excel Bully",
+        "American XL Bully",
+        "American XL bully dogs",
+        "Bully",
+        "Bully Excel",
+        "Bully XL",
+        "Excel Bully",
+        "Micro Bully",
+        "Pocket Bully",
+        "Toadline Bully",
+        "Xl bully",
+        "XL Bully Dog",
+        "XXL Bully"
+      ]
+    },
+    {
+      "name": "American Cocker Spaniel",
+      "popularity": 0.1,
+      "aliases": [
+        "Am Cocker Spaniel",
+        "American cocker"
+      ]
+    },
+    {
+      "name": "American English Coonhound",
+      "popularity": 1.5,
+      "aliases": [
+        "English Coonhound",
+        "Red tick hound",
+        "Redtick Coonhound",
+        "Redtick Coonhounds"
+      ]
+    },
+    {
+      "name": "American Eskimo Dog",
+      "popularity": 1.5,
+      "aliases": [
+        "Amarican eskimo",
+        "American Eskimo",
+        "American Eskimo spitz"
+      ]
+    },
+    {
+      "name": "American Foxhound",
+      "popularity": 2.4,
+      "aliases": [
+        "American fox hound"
+      ]
+    },
+    {
+      "name": "American Hairless Terrier",
+      "popularity": 1.5,
+      "aliases": [
+        "American Hairless"
+      ]
+    },
+    {
+      "name": "American Leopard Hound",
+      "popularity": 1.6,
+      "aliases": [
+        "Leopard Cur"
+      ]
+    },
+    {
+      "name": "American Pit Bull Terrier",
+      "popularity": 44.8,
+      "aliases": [
+        "American Bull Terrier",
+        "American pit bull",
+        "American Pit Bull Terriers",
+        "American Pitbull Terrier",
+        "APBT",
+        "Old Family Red Nose",
+        "Pit Bull",
+        "Pit Bull Terrier",
+        "Pitbull terrier"
+      ]
+    },
+    {
+      "name": "American Staffordshire Terrier",
+      "popularity": 11.2,
+      "aliases": [
+        "American Staffordshire",
+        "American Staffy",
+        "Amstaff",
+        "AST"
+      ]
+    },
+    {
+      "name": "American Water Spaniel",
+      "popularity": 1.1,
+      "aliases": [
+        "AWS"
+      ]
+    },
+    {
+      "name": "Anatolian Shepherd Dog",
+      "popularity": 4.1,
+      "aliases": []
+    },
+    {
+      "name": "Andalusian Terrier",
+      "popularity": 0.3,
+      "aliases": [
+        "Andalusian Mouse-Hunting Terrier",
+        "Ratonero",
+        "Ratonero Bodeguero Andaluz"
+      ]
+    },
+    {
+      "name": "Anglo-Français de Petite Vénerie",
+      "popularity": 0.3,
+      "aliases": [
+        "Anglo-Francais de Moyen Venerie",
+        "Anglo-Francais de Petit Venerie",
+        "Medium-sized Anglo-French Hound"
+      ]
+    },
+    {
+      "name": "Appenzeller Sennenhund",
+      "popularity": 1.2,
+      "aliases": [
+        "Appenzell Cattle Dog",
+        "Appenzell Mountain Dog",
+        "Appenzeller Cattle Dog",
+        "Appenzeller Mountain Dog"
+      ]
+    },
+    {
+      "name": "Argentine Pila",
+      "popularity": 0.3,
+      "aliases": [
+        "Argentine Pila Dog",
+        "Hairless Khala"
+      ]
+    },
+    {
+      "name": "Ariège Pointer",
+      "popularity": 0.5,
+      "aliases": [
+        "Ariege Pointing Dog",
+        "Braque d'Ariège",
+        "Braque de L'Ariege",
+        "Braque de Toulouse",
+        "Braque du Midi"
+      ]
+    },
+    {
+      "name": "Ariégeois",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Armant",
+      "popularity": 0.3,
+      "aliases": [
+        "Armant dog",
+        "Egyptian Sheepdog",
+        "Ermenti",
+        "Hawara Dog"
+      ]
+    },
+    {
+      "name": "Armenian Gampr",
+      "popularity": 0.5,
+      "aliases": [
+        "Armenian Gampr Dog",
+        "Gampr"
+      ]
+    },
+    {
+      "name": "Artois Hound",
+      "popularity": 0.4,
+      "aliases": [
+        "Chien d'Artois"
+      ]
+    },
+    {
+      "name": "Askal",
+      "popularity": 0.6,
+      "aliases": [
+        "Askal dog",
+        "Aspin",
+        "Aspin dog",
+        "Irong Bisaya"
+      ]
+    },
+    {
+      "name": "Australian Cattle Dog",
+      "popularity": 21,
+      "aliases": [
+        "ACD",
+        "AuCaDo",
+        "Australian Cattle Dogs",
+        "Australian cattledog",
+        "Australian dog",
+        "Australian Heeler",
+        "Blue Cattle Dog",
+        "Blue Heeler",
+        "Cattle dog",
+        "Cattle Dogs",
+        "Cattledog",
+        "Heeler",
+        "Queensland Blue Heeler",
+        "Queensland Heeler",
+        "Red heeler",
+        "Redtick Heeler"
+      ]
+    },
+    {
+      "name": "Australian Kelpie",
+      "popularity": 1.3,
+      "aliases": [
+        "Austrailian.Kelpie",
+        "Australian Kelpies",
+        "Australian Sheep Dog",
+        "Kelpie",
+        "Working Kelpie"
+      ]
+    },
+    {
+      "name": "Australian Shepherd",
+      "popularity": 58.4,
+      "aliases": [
+        "Aussie",
+        "Austrailian Shepard",
+        "Australian shepard",
+        "Australian shephard",
+        "Australian sheppard"
+      ]
+    },
+    {
+      "name": "Australian Silky Terrier",
+      "popularity": 0.7,
+      "aliases": [
+        "Australian silky",
+        "Silky Terrier",
+        "Sydney Silky",
+        "Sydney Silky Terrier"
+      ]
+    },
+    {
+      "name": "Australian Stumpy Tail Cattle Dog",
+      "popularity": 1.1,
+      "aliases": [
+        "Stumpy tail cattle dog"
+      ]
+    },
+    {
+      "name": "Australian Terrier",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Austrian Black and Tan Hound",
+      "popularity": 0.6,
+      "aliases": [
+        "Austrian Brandlbracke",
+        "Brandlbracke"
+      ]
+    },
+    {
+      "name": "Austrian Pinscher",
+      "popularity": 0.2,
+      "aliases": [
+        "Austrian Short Haired Pinscher",
+        "Austrian Shorthaired Pinscher",
+        "Osterreichischen Kurzhaanigen Pinscher",
+        "Osterreichischer Kurzhaariger Pinscher",
+        "Österreichischer Kurzhaarpinscher",
+        "Österreichischer Pinscher"
+      ]
+    },
+    {
+      "name": "Azawakh",
+      "popularity": 1.8,
+      "aliases": [
+        "Azawakh hound",
+        "Azawkh",
+        "Tuareg sloughi"
+      ]
+    },
+    {
+      "name": "Bakharwal",
+      "popularity": 0.7,
+      "aliases": [
+        "Bakarwal dog",
+        "Bakarwal Mastiff",
+        "Bakharwal Dog",
+        "Gujjar",
+        "Gujjar Watchdog",
+        "Kashmir Mastiff",
+        "Kashmir Sheepdog",
+        "Kashmiri Bakharwal Dog",
+        "Kashmiri sheepdog"
+      ]
+    },
+    {
+      "name": "Banjara Hound",
+      "popularity": 0.3,
+      "aliases": [
+        "Vanjari Hound"
+      ]
+    },
+    {
+      "name": "Bankhar Dog",
+      "popularity": 0.5,
+      "aliases": [
+        "Buryat-Mongolian Wolfhound"
+      ]
+    },
+    {
+      "name": "Barak Hound",
+      "popularity": 0.5,
+      "aliases": [
+        "Barak",
+        "Barak dog",
+        "Bosanski Ostrodlaki Gonic Barak",
+        "Bosanski Oštrodlaki Gonič",
+        "Bosnian Barak",
+        "Bosnian Broken-haired Hound",
+        "Bosnian Coarse-Haired Hound",
+        "Bosnian hound",
+        "Bosnian Rough-coated Hound",
+        "Bosnian Rough-haired Hound",
+        "Bosnian Roughhaired Hound",
+        "Illyrian hound"
+      ]
+    },
+    {
+      "name": "Barbado da Terceira",
+      "popularity": 0.8,
+      "aliases": [
+        "Terceira Cattle Dog"
+      ]
+    },
+    {
+      "name": "Barbet",
+      "popularity": 1.2,
+      "aliases": [
+        "Barbet dog",
+        "French water dog"
+      ]
+    },
+    {
+      "name": "Basenji",
+      "popularity": 9.6,
+      "aliases": [
+        "Avuvi",
+        "Barroo",
+        "Basengi",
+        "Basenjis"
+      ]
+    },
+    {
+      "name": "Basque Shepherd Dog",
+      "popularity": 0.2,
+      "aliases": [
+        "Basque Herder",
+        "Basque Sheep Dog",
+        "Basque Sheepdog",
+        "Euskal ardi-txakur",
+        "Euskal Artzain Txakurra",
+        "Pastor Vasco",
+        "Perro de Pastor Vasco",
+        "Perro de Vasco"
+      ]
+    },
+    {
+      "name": "Basset Artésien Normand",
+      "popularity": 0.5,
+      "aliases": [
+        "Norman Artesian Basset"
+      ]
+    },
+    {
+      "name": "Basset Bleu de Gascogne",
+      "popularity": 0.6,
+      "aliases": [
+        "Blue Gascony Basset"
+      ]
+    },
+    {
+      "name": "Basset Fauve de Bretagne",
+      "popularity": 1.1,
+      "aliases": [
+        "Fauve",
+        "Fawn Brittany Basset"
+      ]
+    },
+    {
+      "name": "Basset Hound",
+      "popularity": 33.1,
+      "aliases": [
+        "Basid hound",
+        "Basset hounds",
+        "Bassett hound"
+      ]
+    },
+    {
+      "name": "Bavarian Mountain Hound",
+      "popularity": 1.4,
+      "aliases": [
+        "Bavarian Hound",
+        "Bavarian Mountain Scent Hound",
+        "Bavarian Mountain Scenthound",
+        "Bayerischer Gebirgsschweißhund"
+      ]
+    },
+    {
+      "name": "Beagle",
+      "popularity": 79.6,
+      "aliases": [
+        "Beagel",
+        "Beagle dog",
+        "Beagle dogs",
+        "Beagles",
+        "Begle",
+        "Pocket beagle"
+      ]
+    },
+    {
+      "name": "Beagle-Harrier",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Bearded Collie",
+      "popularity": 0.7,
+      "aliases": [
+        "Bearded collies",
+        "Hairy Mou'ed Collie",
+        "Highland Collie",
+        "Mountain Collie"
+      ]
+    },
+    {
+      "name": "Beauceron",
+      "popularity": 2,
+      "aliases": [
+        "Bas rouge",
+        "Beaucenpaimenkoira",
+        "Berger de Beauce",
+        "Boseron",
+        "Boseronas",
+        "Cane da pastore di Beauce",
+        "French Shorthaired Shepherd dog",
+        "Pastor de Beauce"
+      ]
+    },
+    {
+      "name": "Bedlington Terrier",
+      "popularity": 2.4,
+      "aliases": [
+        "Bedlington Terriers",
+        "Rodbery Terrier",
+        "Rothbury Terrier"
+      ]
+    },
+    {
+      "name": "Belgian Laekenois",
+      "popularity": 1.2,
+      "aliases": [
+        "Belgian Laekenois dog",
+        "Belgian Shepherd Laekenois",
+        "Laekenois",
+        "Laekenois dog"
+      ]
+    },
+    {
+      "name": "Belgian Malinois",
+      "popularity": 17.8,
+      "aliases": [
+        "Belgian Malinoises",
+        "Malinois",
+        "Malinois dog"
+      ]
+    },
+    {
+      "name": "Belgian Sheepdog",
+      "popularity": 5.1,
+      "aliases": [
+        "Belgian Shepherd Groenendael",
+        "Groenendael",
+        "Groenendael dog"
+      ]
+    },
+    {
+      "name": "Belgian Shepherd",
+      "popularity": 0.6,
+      "aliases": [
+        "Belgian shepherd dog"
+      ]
+    },
+    {
+      "name": "Belgian Tervuren",
+      "popularity": 5.3,
+      "aliases": [
+        "Belgian Shepherd Tervueren",
+        "Belgian Shepherd Tervuren",
+        "Terv",
+        "Tervuren",
+        "Tervuren dog"
+      ]
+    },
+    {
+      "name": "Bergamasco Shepherd Dog",
+      "popularity": 1.2,
+      "aliases": [
+        "Bergamasco Sheepdog",
+        "Bergamasco shepherd",
+        "Cane da pastore Bergamasco"
+      ]
+    },
+    {
+      "name": "Berger Picard",
+      "popularity": 0.8,
+      "aliases": [
+        "Picardy Sheepdog",
+        "Picardy Shepherd"
+      ]
+    },
+    {
+      "name": "Bernese Mountain Dog",
+      "popularity": 39.8,
+      "aliases": [
+        "Berner Sennenhund",
+        "Bernese Cattle Dog",
+        "Bernese Mountain Dogs",
+        "Bouvier bernois",
+        "Burmese Mountain Dog"
+      ]
+    },
+    {
+      "name": "Bichon Frisé",
+      "popularity": 0.7,
+      "aliases": [
+        "Bichon Tenerife",
+        "Bichon à poil frisé",
+        "Bichons Frises",
+        "Bijon Frise",
+        "Bishon Frise"
+      ]
+    },
+    {
+      "name": "Biewer Terrier",
+      "popularity": 1.2,
+      "aliases": [
+        "Biewer"
+      ]
+    },
+    {
+      "name": "Billy",
+      "popularity": 0.5,
+      "aliases": [
+        "Billy dog"
+      ]
+    },
+    {
+      "name": "Black and Tan Coonhound",
+      "popularity": 2.3,
+      "aliases": [
+        "American Black & Tan Coonhound",
+        "Black and tan coon-hound",
+        "Coonhound"
+      ]
+    },
+    {
+      "name": "Black Mouth Cur",
+      "popularity": 0.4,
+      "aliases": [
+        "Blackmouth Cur",
+        "Southern Blackmouth Cur",
+        "Southern Cur"
+      ]
+    },
+    {
+      "name": "Black Norwegian Elkhound",
+      "popularity": 0.8,
+      "aliases": [
+        "Black Elkhound",
+        "Norsk Elghund Black",
+        "Norsk Elghund Sort",
+        "Norwegian Elkhound Black",
+        "Norwegian elkhound sort"
+      ]
+    },
+    {
+      "name": "Black Russian Terrier",
+      "popularity": 1.5,
+      "aliases": [
+        "Chornyi Terrier",
+        "Russian Black Terrier",
+        "Tchiorny Terrier"
+      ]
+    },
+    {
+      "name": "Bloodhound",
+      "popularity": 26.1,
+      "aliases": [
+        "Blood Hound",
+        "Bloodhounds",
+        "Chien de Saint-Hubert",
+        "Saint Hubert Hound",
+        "Saint Hubert's dog",
+        "St. Hubert's hound"
+      ]
+    },
+    {
+      "name": "Blue Lacy",
+      "popularity": 0.2,
+      "aliases": [
+        "Blue lacey",
+        "Lacey",
+        "Lacey dog",
+        "Lacy",
+        "Lacy dog"
+      ]
+    },
+    {
+      "name": "Blue Picardy Spaniel",
+      "popularity": 1.2,
+      "aliases": [
+        "Bleu Picard",
+        "Épagneul Bleu de Picardi",
+        "Épagneul Bleu de Picardie"
+      ]
+    },
+    {
+      "name": "Bluetick Coonhound",
+      "popularity": 2.4,
+      "aliases": [
+        "Blue Tick",
+        "Blue tick coon hound",
+        "Blue tick hound",
+        "Bluetick",
+        "Bluetick dog",
+        "Bluetick Hound"
+      ]
+    },
+    {
+      "name": "Boerboel",
+      "popularity": 2.9,
+      "aliases": [
+        "African Boerboel",
+        "African Mastiff",
+        "Boerbol",
+        "Boerbull",
+        "South African Boerboel",
+        "South African Mastiff"
+      ]
+    },
+    {
+      "name": "Bohemian Shepherd",
+      "popularity": 1.3,
+      "aliases": [
+        "Chodenhund",
+        "Chodský pes",
+        "Czech Sheepdog"
+      ]
+    },
+    {
+      "name": "Bohemian Spotted Dog",
+      "popularity": 0.6,
+      "aliases": [
+        "Czech Spotted Dog",
+        "Strakáč",
+        "Český strakatý pes"
+      ]
+    },
+    {
+      "name": "Bolognese",
+      "popularity": 0.8,
+      "aliases": [
+        "Bichon Bolognese",
+        "Bolognese dog"
+      ]
+    },
+    {
+      "name": "Bolonka",
+      "popularity": 1.4,
+      "aliases": [
+        "Russian Tsvetnaya Bolonka",
+        "Russkaya tsvetnaya bolonka"
+      ]
+    },
+    {
+      "name": "Border Collie",
+      "popularity": 53.6,
+      "aliases": [
+        "Australian Red",
+        "Border Collier",
+        "Border collies",
+        "Bordercollie",
+        "Brilliant Border Collies"
+      ]
+    },
+    {
+      "name": "Border Terrier",
+      "popularity": 1.2,
+      "aliases": [
+        "Border terriers",
+        "Reedwater terrier"
+      ]
+    },
+    {
+      "name": "Borzoi",
+      "popularity": 8.9,
+      "aliases": [
+        "Barzoi",
+        "Borzaya",
+        "Borzois",
+        "Russian wolfhound",
+        "Russian wolfhounds"
+      ]
+    },
+    {
+      "name": "Boston Terrier",
+      "popularity": 41.6,
+      "aliases": [
+        "American gentleman",
+        "Boston Bull Terrier",
+        "Boston bulldog"
+      ]
+    },
+    {
+      "name": "Bouvier des Ardennes",
+      "popularity": 1.6,
+      "aliases": [
+        "Ardennes Cattle Dog"
+      ]
+    },
+    {
+      "name": "Bouvier des Flandres",
+      "popularity": 2.3,
+      "aliases": [
+        "Flanders Cattle Dog"
+      ]
+    },
+    {
+      "name": "Boxer",
+      "popularity": 63.2,
+      "aliases": [
+        "Boxer dog",
+        "Boxer Dogs",
+        "Deutscher Boxer",
+        "German Boxer",
+        "White Boxer"
+      ]
+    },
+    {
+      "name": "Boykin Spaniel",
+      "popularity": 1.3,
+      "aliases": [
+        "Boykin Spaniels"
+      ]
+    },
+    {
+      "name": "Bracco Italiano",
+      "popularity": 1.5,
+      "aliases": [
+        "Braque italien",
+        "Italian pointer",
+        "Italian Pointing Dog"
+      ]
+    },
+    {
+      "name": "Braque D'Auvergne",
+      "popularity": 0.9,
+      "aliases": [
+        "Auvergne Pointer"
+      ]
+    },
+    {
+      "name": "Braque du Bourbonnais",
+      "popularity": 1.7,
+      "aliases": [
+        "Bourbonnais pointer",
+        "Bourbonnais Pointing Dog",
+        "Bourbonnais'nseisoja",
+        "Bourbonnaiser vorstehhund",
+        "Bracco del Bourbonnais",
+        "Braco del Borbonesado",
+        "Braque de Bourbon"
+      ]
+    },
+    {
+      "name": "Braque Français",
+      "popularity": 1.7,
+      "aliases": [
+        "Braque Francais Pyrenean",
+        "Braque français type Pyrénées",
+        "Braque français, type Gascogne",
+        "French Gascony Pointer",
+        "French Pyrenean pointer"
+      ]
+    },
+    {
+      "name": "Braque Saint-Germain",
+      "popularity": 1.5,
+      "aliases": [
+        "St. Germain Pointer"
+      ]
+    },
+    {
+      "name": "Brazilian Terrier",
+      "popularity": 1.6,
+      "aliases": [
+        "Fox Paulistinha",
+        "Terrier Brasileiro"
+      ]
+    },
+    {
+      "name": "Briard",
+      "popularity": 2.1,
+      "aliases": [
+        "Berger de Brie"
+      ]
+    },
+    {
+      "name": "Briquet de Provence",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Briquet Griffon Vendéen",
+      "popularity": 0.9,
+      "aliases": [
+        "Briquette Griffon Vendeen"
+      ]
+    },
+    {
+      "name": "Brittany",
+      "popularity": 7.6,
+      "aliases": []
+    },
+    {
+      "name": "Broholmer",
+      "popularity": 1.5,
+      "aliases": [
+        "Danish Broholmer",
+        "Danish Mastiff"
+      ]
+    },
+    {
+      "name": "Bruno Jura Hound",
+      "popularity": 0.4,
+      "aliases": [
+        "Bruno Saint Hubert français",
+        "Jura type St. Hubert"
+      ]
+    },
+    {
+      "name": "Bucovina Shepherd Dog",
+      "popularity": 0.2,
+      "aliases": [
+        "Ciobanesc de Bucovina",
+        "Ciobanescu de Bucovina",
+        "Romanian Bucovina Shepherd Dog"
+      ]
+    },
+    {
+      "name": "Bulgarian Hound",
+      "popularity": 0.3,
+      "aliases": [
+        "Bulgarian Barak"
+      ]
+    },
+    {
+      "name": "Bulgarian Scenthound",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Bull Arab",
+      "popularity": 0.1,
+      "aliases": []
+    },
+    {
+      "name": "Bull Terrier",
+      "popularity": 26.8,
+      "aliases": [
+        "Bullterrier",
+        "English bull terrier",
+        "Hinks Bull Terrier",
+        "Irish Bull Terriers",
+        "Varkhond"
+      ]
+    },
+    {
+      "name": "Bulldog",
+      "popularity": 82.9,
+      "aliases": [
+        "British Bulldog",
+        "Bull Dog",
+        "Bull dogs",
+        "Bulldogs",
+        "English Bulldog",
+        "New English Bulldog"
+      ]
+    },
+    {
+      "name": "Bullmastiff",
+      "popularity": 13.8,
+      "aliases": [
+        "Bull mastif",
+        "Bull Mastiff",
+        "Bull Mastiffs",
+        "English Bullmastiff"
+      ]
+    },
+    {
+      "name": "Bully Kutta",
+      "popularity": 0.4,
+      "aliases": [
+        "Alangu Mastiff",
+        "Bully Cutha",
+        "Indian Bully Kutta",
+        "Indian Mastiff",
+        "Pakistani Bully",
+        "Pakistani Mastiff",
+        "Punjabi Mastiff",
+        "Sindh mastiff"
+      ]
+    },
+    {
+      "name": "Burgos Pointer",
+      "popularity": 0.3,
+      "aliases": [
+        "Burgalese Pointer",
+        "Burgos Pointing Dog",
+        "Burgos Retriever",
+        "Perdiguero de Burgos"
+      ]
+    },
+    {
+      "name": "Bắc Hà",
+      "popularity": 0.3,
+      "aliases": [
+        "Bac Ha dog",
+        "chó Bắc Hà",
+        "Vietspitz"
+      ]
+    },
+    {
+      "name": "Ca de Bou",
+      "popularity": 0.8,
+      "aliases": [
+        "Majorca Mastiff",
+        "Majorcan bulldog",
+        "Mallorca Mastiff",
+        "Mallorcan Bulldog",
+        "Mallorquin bulldog",
+        "Perro de Presa Mallorquin",
+        "Perro dogo mallorquín",
+        "Presa Mallorquin"
+      ]
+    },
+    {
+      "name": "Ca de Conills",
+      "popularity": 0.5,
+      "aliases": [
+        "Ca de Conills de Menorca",
+        "Can de Conejos de Menorca"
+      ]
+    },
+    {
+      "name": "Ca Mè Mallorquí",
+      "popularity": 0.2,
+      "aliases": []
+    },
+    {
+      "name": "Ca Rater Mallorquí",
+      "popularity": 0.8,
+      "aliases": [
+        "Majorca Ratter",
+        "Mallorcan ratter",
+        "Ratonero Mallorquin"
+      ]
+    },
+    {
+      "name": "Cairn Terrier",
+      "popularity": 6.6,
+      "aliases": [
+        "Cairn Terriers"
+      ]
+    },
+    {
+      "name": "Calupoh",
+      "popularity": 1.7,
+      "aliases": [
+        "Mexican wolf dog",
+        "Mexican wolfdog",
+        "Perro lobo mexicano"
+      ]
+    },
+    {
+      "name": "Campeiro Bulldog",
+      "popularity": 0.8,
+      "aliases": [
+        "Buldogue campeiro",
+        "Pampas Bulldog"
+      ]
+    },
+    {
+      "name": "Can de Chira",
+      "popularity": 0.2,
+      "aliases": [
+        "Pastor altoaragones"
+      ]
+    },
+    {
+      "name": "Can de Palleiro",
+      "popularity": 0.8,
+      "aliases": [
+        "Galician Cattledog",
+        "Galician Palleiro Dog",
+        "Palleiro",
+        "Palleiro Shepherd Dog"
+      ]
+    },
+    {
+      "name": "Canaan Dog",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Canadian Eskimo Dog",
+      "popularity": 1.2,
+      "aliases": [
+        "Canadian Inuit Dog",
+        "Inuit dog",
+        "Kingmik",
+        "Qimmiq",
+        "Qimmit",
+        "Qinmmik"
+      ]
+    },
+    {
+      "name": "Cane Corso",
+      "popularity": 17.3,
+      "aliases": [
+        "Cane Corso Italiano",
+        "Cane Corsos",
+        "Cane de Macellaio",
+        "Corso",
+        "Italian Cane Corso",
+        "Italian Corso",
+        "Italian Corso Dog",
+        "Italian Molosso",
+        "Sicilian Branchiero"
+      ]
+    },
+    {
+      "name": "Cane Di Oropa",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Cane Fonnese",
+      "popularity": 0.4,
+      "aliases": [
+        "Pastore Fonnese",
+        "Sardinian Sheperd Dog",
+        "Sardinian Shepherd Dog"
+      ]
+    },
+    {
+      "name": "Cane Paratore",
+      "popularity": 0.3,
+      "aliases": [
+        "Cane Toccatore"
+      ]
+    },
+    {
+      "name": "Cantabrian Water Dog",
+      "popularity": 0.4,
+      "aliases": [
+        "Perro de Agua Cantábrico",
+        "Perro de Agua del Cantábrico"
+      ]
+    },
+    {
+      "name": "Cardigan Welsh Corgi",
+      "popularity": 6.8,
+      "aliases": [
+        "Cardigan corgi",
+        "Welsh Corgi Cardigan"
+      ]
+    },
+    {
+      "name": "Carea Leonés",
+      "popularity": 0.7,
+      "aliases": [
+        "Perro Leonés de Pastor"
+      ]
+    },
+    {
+      "name": "Carolina Dog",
+      "popularity": 1.2,
+      "aliases": [
+        "American Dingo",
+        "Carolina Dogs",
+        "Carolina Wild Dog",
+        "Carolina yellow dog",
+        "Dixie Dingo",
+        "North American native dog",
+        "Yaller dog",
+        "Yeller Dog"
+      ]
+    },
+    {
+      "name": "Carpathian Shepherd Dog",
+      "popularity": 1.6,
+      "aliases": [
+        "Caine Ciobanesc Carpatian",
+        "Caine Ciobanesc Carpatin",
+        "Carpathian Sheepdog",
+        "Carpatin",
+        "Ciobanesc Românesc Carpatin",
+        "Romanian Carpathian Shepherd",
+        "Romanian Carpathian Shepherd Dog",
+        "Romanian Carpatin Herder",
+        "Rumanian Carpathian"
+      ]
+    },
+    {
+      "name": "Castro Laboreiro Dog",
+      "popularity": 0.5,
+      "aliases": [
+        "Cão de Castro Laboreiro",
+        "Dog of Castro Laboreiro",
+        "Portuguese Cattle Dog",
+        "Portuguese Cattledog",
+        "Portuguese Watchdog"
+      ]
+    },
+    {
+      "name": "Catahoula Leopard Dog",
+      "popularity": 0.9,
+      "aliases": [
+        "American Leopard Cur",
+        "Catahoula Bulldog",
+        "Catahoula cur",
+        "Catahoula Hog Dog",
+        "Catahoula hound",
+        "Catahoula Leopard Hound",
+        "Louisiana Catahoula Leopard dog",
+        "Spotted Leopard Dog"
+      ]
+    },
+    {
+      "name": "Catalan Sheepdog",
+      "popularity": 0.5,
+      "aliases": [
+        "Catalan Sheepdogs",
+        "Catalonian sheepdog",
+        "Catalonian Sheepdogs",
+        "Catalonian Shepherd",
+        "Catalonian Shepherds",
+        "Gos d'atura",
+        "Gos d'Atura Catalá",
+        "Pastor Català",
+        "Perro de pastor catalan"
+      ]
+    },
+    {
+      "name": "Caucasian Shepherd Dog",
+      "popularity": 0.7,
+      "aliases": [
+        "Caucasian dog",
+        "Caucasian Mountain Dog",
+        "Caucasian Mountain Shepherd",
+        "Caucasian Ovcharka",
+        "Caucasian Ovtcharka",
+        "Caucasian Owtcharka",
+        "Caucasian Sheepdog",
+        "Caucasian Shepherd",
+        "Kavkaski Ovcar",
+        "Kavkaz Dog",
+        "Kavkaz Mastiff",
+        "Kavkaz Volkodav",
+        "Kavkazskaya Ovcharka",
+        "Sage Ghafghazi"
+      ]
+    },
+    {
+      "name": "Cavalier King Charles Spaniel",
+      "popularity": 44.3,
+      "aliases": [
+        "Cavalier",
+        "Cavalier KC Spaniel",
+        "Cavalier King Charles",
+        "Cavalier king charles spaniels",
+        "Cavalier spaniel",
+        "Cavi",
+        "CKCS",
+        "King Charles Cavalier",
+        "King Charles Cavalier Spaniel",
+        "King Charles Cavaliers"
+      ]
+    },
+    {
+      "name": "Central Asian Shepherd Dog",
+      "popularity": 1.5,
+      "aliases": [
+        "Alabai",
+        "Alabay",
+        "CAO",
+        "Central Asia Ovcharka",
+        "Central Asia Shepherd Dog",
+        "Central Asian Bear Dog",
+        "Central Asian Mastiff",
+        "Central Asian Ovcharka",
+        "Central Asian Ovtcharka",
+        "Central Asian Sheepdog",
+        "Central Asian Shepherd",
+        "Nardicum Muhtar",
+        "Sredneasiatskaia Ovtcharka",
+        "Sredneaziatskaya Ovtcharka",
+        "Tobet",
+        "Turkmen Alabai",
+        "Turkmen Wolfhound",
+        "Turkment wolfdog",
+        "Volkodav"
+      ]
+    },
+    {
+      "name": "Cesky Terrier",
+      "popularity": 0.9,
+      "aliases": [
+        "Czech Terrier",
+        "Český Teriér"
+      ]
+    },
+    {
+      "name": "Chesapeake Bay Retriever",
+      "popularity": 7.3,
+      "aliases": [
+        "Chesapeak bay retriever"
+      ]
+    },
+    {
+      "name": "Chien Français Blanc Et Noir",
+      "popularity": 0.2,
+      "aliases": [
+        "Francais blanc et noir"
+      ]
+    },
+    {
+      "name": "Chien Français Blanc Et Orange",
+      "popularity": 0.1,
+      "aliases": [
+        "Français blanc et orange"
+      ]
+    },
+    {
+      "name": "Chien Français Tricolore",
+      "popularity": 0.7,
+      "aliases": [
+        "Francais Tricolore",
+        "French Tricolour Hound"
+      ]
+    },
+    {
+      "name": "Chihuahua",
+      "popularity": 78.2,
+      "aliases": [
+        "Chichuachua",
+        "Chichuachuas",
+        "Chihuahas",
+        "Chihuahua dog",
+        "Chihuahua dogs",
+        "Chihuahuas",
+        "Chihuahueño",
+        "Chiwahwah",
+        "Chiwawau",
+        "Chiwawaus",
+        "Chiwhawha",
+        "Deer head chihuahua",
+        "Hairless chihuahua",
+        "Tea cup chihuahua",
+        "Tea cup chihuahuas",
+        "Teacup Chihuahua"
+      ]
+    },
+    {
+      "name": "Chilean Terrier",
+      "popularity": 0.5,
+      "aliases": [
+        "Chilean Fox Terrier",
+        "Chilean Foxterrier",
+        "Chilean Rat Terrier"
+      ]
+    },
+    {
+      "name": "Chinese Crested Dog",
+      "popularity": 12.1,
+      "aliases": [
+        "Chinese crested",
+        "Chinese Crested Terrier",
+        "Chinese hairless crested dog",
+        "Guanmao"
+      ]
+    },
+    {
+      "name": "Chinook",
+      "popularity": 1.5,
+      "aliases": [
+        "Chinook dog"
+      ]
+    },
+    {
+      "name": "Chippiparai",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Chongqing",
+      "popularity": 0.8,
+      "aliases": [
+        "Chinese Chongqing Dog",
+        "Chuandong Hound"
+      ]
+    },
+    {
+      "name": "Chortai",
+      "popularity": 0.2,
+      "aliases": [
+        "Chortaj",
+        "Hortaya Borzaya"
+      ]
+    },
+    {
+      "name": "Chow Chow",
+      "popularity": 29.4,
+      "aliases": [
+        "Chow",
+        "Chowchow",
+        "Songshi Quan"
+      ]
+    },
+    {
+      "name": "Chukotka Sled Dog",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Cimarrón Uruguayo",
+      "popularity": 0.2,
+      "aliases": [
+        "Perro Cimarron",
+        "Uroguayan Feral Dog",
+        "Uroguyan Feral Dog",
+        "Uruguayan Cimarron"
+      ]
+    },
+    {
+      "name": "Cirneco Dell'Etna",
+      "popularity": 1,
+      "aliases": [
+        "Cirneco dell' Etna",
+        "Etnahund",
+        "Sicilian Greyhound"
+      ]
+    },
+    {
+      "name": "Clumber Spaniel",
+      "popularity": 2,
+      "aliases": [
+        "Clumber spaniels"
+      ]
+    },
+    {
+      "name": "Colombian Fino Hound",
+      "popularity": 0.7,
+      "aliases": [
+        "Perro fino Colombiano"
+      ]
+    },
+    {
+      "name": "Continental Bulldog",
+      "popularity": 0.1,
+      "aliases": []
+    },
+    {
+      "name": "Continental Toy Spaniel",
+      "popularity": 0.7,
+      "aliases": [
+        "Continental Toy Spaniel Papillon",
+        "Continental Toy Spaniels",
+        "Papillion",
+        "Papillon dog",
+        "Phalene",
+        "Épagneul nain Continental"
+      ]
+    },
+    {
+      "name": "Corsican Dog",
+      "popularity": 0.8,
+      "aliases": [
+        "Cursinu"
+      ]
+    },
+    {
+      "name": "Coton de Tulear",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Cretan Hound",
+      "popularity": 0.5,
+      "aliases": [
+        "Cretan Harehound",
+        "Cretan Tracker",
+        "Kritikos Ichnilatis",
+        "Kritikos Lagonikos"
+      ]
+    },
+    {
+      "name": "Croatian Shepherd Dog",
+      "popularity": 1.3,
+      "aliases": [
+        "Croatian Sheepdog",
+        "Croatian Shepherd",
+        "Hrvatski Ovčar"
+      ]
+    },
+    {
+      "name": "Curly-coated Retriever",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "Czechoslovakian Wolfdog",
+      "popularity": 1.5,
+      "aliases": [
+        "Ceskoslovensky Vlcak",
+        "Czech Wolfdog",
+        "Czechoslovak Wolf-dog",
+        "Czechoslovak wolfdog",
+        "Czechoslovakian Vlcak",
+        "Czechoslovakian Vlciak",
+        "Czechoslovakian Wolf-dog",
+        "Vlčák",
+        "Český vlčák"
+      ]
+    },
+    {
+      "name": "Cão de Gado Transmontano",
+      "popularity": 0.2,
+      "aliases": [
+        "Transmontano Cattle Dog",
+        "Transmontano Mastiff"
+      ]
+    },
+    {
+      "name": "Dachshund",
+      "popularity": 75.4,
+      "aliases": [
+        "badger dog",
+        "Dachsaund",
+        "Dachshound",
+        "Dachshuend",
+        "Dachshunds",
+        "Dachsound",
+        "Dachsund",
+        "Dachsunds",
+        "dackel",
+        "Dackle",
+        "Dacshund",
+        "Daschshund",
+        "Daschund",
+        "Daschunds",
+        "Dashound",
+        "Dashshund",
+        "Dashund",
+        "Daxon",
+        "Doxen",
+        "Doxin",
+        "Longhaired dachshund",
+        "Minature Dachshund",
+        "Mini Dachshund",
+        "Mini daschund",
+        "Miniature Dachshund",
+        "sausage dog",
+        "Shaggy Dachshund",
+        "Teckel",
+        "Teckels",
+        "Teckle",
+        "Weiner dog",
+        "Wiener dog",
+        "Wire Hair Dachshund",
+        "Wire haired daschshund",
+        "Wurst hund"
+      ]
+    },
+    {
+      "name": "Dalmatian",
+      "popularity": 52.1,
+      "aliases": [
+        "Carriage Dog",
+        "Carriage Dogs",
+        "Dalmatian dogs",
+        "Dalmation",
+        "Dalmation dog",
+        "Dalmation dogs",
+        "Fire House Dogs",
+        "Firehouse Dogs",
+        "Plum Pudding Dog",
+        "Plum Pudding Dogs",
+        "Spotted Coach Dog",
+        "Spotted Coach Dogs"
+      ]
+    },
+    {
+      "name": "Dandie Dinmont Terrier",
+      "popularity": 2.3,
+      "aliases": [
+        "Dandie",
+        "Dandie Dinmont",
+        "Dandy Dinmont",
+        "Dinmont"
+      ]
+    },
+    {
+      "name": "Danish Spitz",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Danish–Swedish Farmdog",
+      "popularity": 1.4,
+      "aliases": [
+        "Danish chicken dog",
+        "Danish Farmdog",
+        "Danish Pinscher",
+        "Danish/Swedish Farm Dog",
+        "Swedish Farmdog"
+      ]
+    },
+    {
+      "name": "Denmark Feist",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Deutscher Wachtelhund",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Dikkulak",
+      "popularity": 0.2,
+      "aliases": [
+        "Turkish Dikkulak",
+        "Çivikulak"
+      ]
+    },
+    {
+      "name": "Dingo",
+      "popularity": 4.2,
+      "aliases": [
+        "Australian dingo",
+        "Australian Native Dog",
+        "Australian wild dog",
+        "Boololomo",
+        "C. dingo",
+        "Dingoes",
+        "Dingos",
+        "Mirigung",
+        "Warrigal",
+        "Wilkerr",
+        "Wongari"
+      ]
+    },
+    {
+      "name": "Dobermann",
+      "popularity": 56.8,
+      "aliases": [
+        "Blue Doberman",
+        "Dobbermann",
+        "Doberman",
+        "Doberman Pincher",
+        "Doberman Pinscher",
+        "Doberman Pinschers",
+        "Dobermann-pinscher",
+        "Red Doberman"
+      ]
+    },
+    {
+      "name": "Dogo Argentino",
+      "popularity": 3,
+      "aliases": [
+        "Antonio Nores Martínez",
+        "Argentine Dogo",
+        "Argentine Mastiff",
+        "Argentinian Dogo",
+        "Argentinian Fighting Dog",
+        "Argentinian Mastiff",
+        "Dogo"
+      ]
+    },
+    {
+      "name": "Dogo Sardesco",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Dogue Brasileiro",
+      "popularity": 0.8,
+      "aliases": [
+        "Brazilian Dogge",
+        "Brazilian Dogo"
+      ]
+    },
+    {
+      "name": "Dogue de Bordeaux",
+      "popularity": 1,
+      "aliases": [
+        "Bordeaux Bulldog",
+        "Bordeaux Dog",
+        "Bordeaux French mastiffs",
+        "Bordeaux Mastiff",
+        "Bordeauxdog",
+        "Bordeuax Mastiff",
+        "Dog de Bordeaux",
+        "French Mastiff"
+      ]
+    },
+    {
+      "name": "Donggyeongi",
+      "popularity": 0.8,
+      "aliases": [
+        "Daeng gyeong",
+        "Dong-gyeong"
+      ]
+    },
+    {
+      "name": "Drentse Patrijshond",
+      "popularity": 0.8,
+      "aliases": [
+        "Drentsche Partridge Dog",
+        "Drentsche patrijshond",
+        "Dutch Partridge Dog",
+        "Hollanninpeltopyykoira",
+        "Perdiguero de Drenthe",
+        "Spaniel perdigueiro de Drente"
+      ]
+    },
+    {
+      "name": "Drever",
+      "popularity": 1.3,
+      "aliases": [
+        "Swedish Beagle",
+        "Swedish Dachsbracke"
+      ]
+    },
+    {
+      "name": "Dunker",
+      "popularity": 0.6,
+      "aliases": [
+        "Norwegian Hound"
+      ]
+    },
+    {
+      "name": "Dutch Shepherd",
+      "popularity": 1.1,
+      "aliases": [
+        "Dutch Shepherd Dog",
+        "Hollandse Herder",
+        "Hollandse Herdershond",
+        "Longhaired dutch shepherd"
+      ]
+    },
+    {
+      "name": "Dutch Smoushond",
+      "popularity": 0.5,
+      "aliases": [
+        "Hollandse Smoushond"
+      ]
+    },
+    {
+      "name": "East European Shepherd",
+      "popularity": 0.8,
+      "aliases": [
+        "Belarusian Ovcharka",
+        "Byelorussian Ovcharka",
+        "East European Ovcharka",
+        "East European Ovtcharka",
+        "East European Shepherd Dog",
+        "Vostochno Evropeiskaya Ovcharka"
+      ]
+    },
+    {
+      "name": "East Siberian Laika",
+      "popularity": 0.5,
+      "aliases": [
+        "Vostotchno-Sibirskaïa Laïka"
+      ]
+    },
+    {
+      "name": "Ecuadorian Hairless Dog",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "English Cocker Spaniel",
+      "popularity": 0.9,
+      "aliases": [
+        "Working cocker spaniel"
+      ]
+    },
+    {
+      "name": "English Foxhound",
+      "popularity": 2.3,
+      "aliases": [
+        "Foxhound"
+      ]
+    },
+    {
+      "name": "English Mastiff",
+      "popularity": 30.2,
+      "aliases": [
+        "British Mastiff",
+        "Lyme Hall Mastiff",
+        "Lyme Hall Mastiffs",
+        "Mastie",
+        "Mastiff",
+        "Mastiue",
+        "Mastive",
+        "Mastyue",
+        "Mastyve",
+        "Old English Mastiff"
+      ]
+    },
+    {
+      "name": "English Setter",
+      "popularity": 2.8,
+      "aliases": [
+        "Laverack",
+        "Lawerack",
+        "Llewellin Setter",
+        "Llewellyn Setter"
+      ]
+    },
+    {
+      "name": "English Shepherd",
+      "popularity": 0.7,
+      "aliases": [
+        "English Shepherd dog"
+      ]
+    },
+    {
+      "name": "English Springer Spaniel",
+      "popularity": 16.2,
+      "aliases": [
+        "English Springer",
+        "English Springer Spanial",
+        "English sprinter"
+      ]
+    },
+    {
+      "name": "English Toy Terrier (Black & Tan)",
+      "popularity": 0.1,
+      "aliases": [
+        "English Toy Terrier"
+      ]
+    },
+    {
+      "name": "Entlebucher Mountain Dog",
+      "popularity": 1.8,
+      "aliases": [
+        "Entelbuch Mountain Dog",
+        "Entelbuch Mountain Dogs",
+        "Entelbucher Cattle Dog",
+        "Entelbucher Cattle Dogs",
+        "Entlebuch Cattle Dog",
+        "Entlebuch Mountain Dogs",
+        "Entlebucher",
+        "Entlebucher Cattle Dogs",
+        "Entlebucher Mountain Dogs",
+        "Entlebucher Sennenhund"
+      ]
+    },
+    {
+      "name": "Erbi Txakur",
+      "popularity": 0.3,
+      "aliases": [
+        "Braco Navarro",
+        "Braco Vasco",
+        "Braco Vizcaíno",
+        "Erbi Txakurrra",
+        "Sabueso Navarro"
+      ]
+    },
+    {
+      "name": "Estonian Hound",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Estrela Mountain Dog",
+      "popularity": 0.8,
+      "aliases": [
+        "Cão da Serra da Estrela",
+        "Portuguese Mountain Dog",
+        "Serra da Estrela Dog"
+      ]
+    },
+    {
+      "name": "Eurasier",
+      "popularity": 1.1,
+      "aliases": [
+        "Eurasian",
+        "Eurasian dog"
+      ]
+    },
+    {
+      "name": "Field Spaniel",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Fila Brasileiro",
+      "popularity": 0.3,
+      "aliases": [
+        "Brazilian Mastiff",
+        "Cabeçudo Boiadeiro",
+        "Fila Brasiliero",
+        "Fila Braziliero",
+        "Fila dog",
+        "Original Fila Brasileiro"
+      ]
+    },
+    {
+      "name": "Finnish Hound",
+      "popularity": 0.1,
+      "aliases": [
+        "Finnish Bracke"
+      ]
+    },
+    {
+      "name": "Finnish Lapphund",
+      "popularity": 1.3,
+      "aliases": [
+        "Finnish Lapponian Dog",
+        "Lapphund"
+      ]
+    },
+    {
+      "name": "Finnish Spitz",
+      "popularity": 2.1,
+      "aliases": [
+        "Finnish Hunting Dog",
+        "Finnish Pom"
+      ]
+    },
+    {
+      "name": "Flat-coated Retriever",
+      "popularity": 1.3,
+      "aliases": [
+        "Flat-coat",
+        "Flatcoat",
+        "Flatcoat Retriever",
+        "Flatcoated retriever"
+      ]
+    },
+    {
+      "name": "Florida Brown Dog",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "French Bulldog",
+      "popularity": 86.4,
+      "aliases": [
+        "Bouledogue français",
+        "French Bulldogs",
+        "Frenchie"
+      ]
+    },
+    {
+      "name": "French Spaniel",
+      "popularity": 1.4,
+      "aliases": [
+        "Épagneul Français"
+      ]
+    },
+    {
+      "name": "Galgo Español",
+      "popularity": 0.3,
+      "aliases": [
+        "Spanish Galgo",
+        "Spanish Greyhound"
+      ]
+    },
+    {
+      "name": "Gascon Saintongeois",
+      "popularity": 0.2,
+      "aliases": [
+        "Gascon de Saintonge",
+        "Grand Gascon Saintongeois",
+        "Grand Gascon-Sainongeois",
+        "Petit Gascon-Saintongeois",
+        "Verelade",
+        "Virelade",
+        "Virelade Hound"
+      ]
+    },
+    {
+      "name": "Gaucho Sheepdog",
+      "popularity": 0.8,
+      "aliases": [
+        "Brazilian collie",
+        "Brazilian gaucho sheepdog",
+        "Ovelheiro gaucho"
+      ]
+    },
+    {
+      "name": "Georgian Shepherd",
+      "popularity": 0.3,
+      "aliases": [
+        "Georgian dog",
+        "Georgian mountain dog",
+        "Georgian nagazi",
+        "Georgian shepherd dog",
+        "Nagazi",
+        "Nagazi dog"
+      ]
+    },
+    {
+      "name": "German Hound",
+      "popularity": 0.2,
+      "aliases": [
+        "Deutsche Bracke",
+        "German Bracke"
+      ]
+    },
+    {
+      "name": "German Longhaired Pointer",
+      "popularity": 1.4,
+      "aliases": [
+        "Deutsch-Langhaar",
+        "Deutscher Langhaariger",
+        "Deutscher Langhaariger Vorstehhund",
+        "German Long-haired Pointer",
+        "Langhaar"
+      ]
+    },
+    {
+      "name": "German Pinscher",
+      "popularity": 1.3,
+      "aliases": [
+        "Deutscher Pinscher",
+        "Swiss Shorthaired Pinscher"
+      ]
+    },
+    {
+      "name": "German Roughhaired Pointer",
+      "popularity": 0.4,
+      "aliases": [
+        "German Rough-haired Pointer",
+        "Stichelhaar"
+      ]
+    },
+    {
+      "name": "German Shepherd",
+      "popularity": 90.5,
+      "aliases": [
+        "Alsatian",
+        "Alsatian Dog",
+        "Alsatian Wolf Dog",
+        "Alsation dog",
+        "Berger Allemand",
+        "Deutscher Schaferhund",
+        "East German Shepherd Dog",
+        "German shepard",
+        "German Shepard dog",
+        "German shepards",
+        "German sheperd",
+        "German Shephard",
+        "German shephards",
+        "German shepherd dog",
+        "German Shepherd dogs",
+        "German Shepherds",
+        "German Sheppard",
+        "German Shpherd",
+        "GSD",
+        "Schaeferhund",
+        "Schaferhund",
+        "Schniebley"
+      ]
+    },
+    {
+      "name": "German Shorthaired Pointer",
+      "popularity": 10.1,
+      "aliases": [
+        "Deutsch Kurzhaar",
+        "German Short Haired Pointer",
+        "German Shorthair Pointer",
+        "Kurzhaar",
+        "Vorsteh",
+        "Vorsteher"
+      ]
+    },
+    {
+      "name": "German Spaniel",
+      "popularity": 0.9,
+      "aliases": [
+        "German Quail",
+        "German Quail Dog"
+      ]
+    },
+    {
+      "name": "German Spitz",
+      "popularity": 1.6,
+      "aliases": [
+        "Deutscher Spitz",
+        "German Spitz Gross",
+        "German Spitz Klein",
+        "German Spitz Mittel",
+        "Grossspitz",
+        "Großspitz",
+        "Kleinspitz",
+        "Mittelspitz"
+      ]
+    },
+    {
+      "name": "German Wirehaired Pointer",
+      "popularity": 2.8,
+      "aliases": [
+        "Deutsch Drahthaar",
+        "Drahthaar",
+        "Drathaar",
+        "German Wire-haired Pointer",
+        "Wirehaired Pointer"
+      ]
+    },
+    {
+      "name": "Giant Schnauzer",
+      "popularity": 3.2,
+      "aliases": [
+        "Giant Schnuazer",
+        "Munich Schnauzer",
+        "Riesenschnauzer"
+      ]
+    },
+    {
+      "name": "Glen of Imaal Terrier",
+      "popularity": 1.4,
+      "aliases": [
+        "Irish Glen of Imaal Terrier"
+      ]
+    },
+    {
+      "name": "Golden Retriever",
+      "popularity": 94.8,
+      "aliases": [
+        "English cream retriever",
+        "Golden",
+        "Golden retreiver",
+        "Golden Retriever dog",
+        "Golden retrievers",
+        "Golden retriver",
+        "Golden retrivers",
+        "GoldenRetriever",
+        "Goldie",
+        "Red Retriever",
+        "Russian retriever",
+        "Russian tracker"
+      ]
+    },
+    {
+      "name": "Gordon Setter",
+      "popularity": 2.3,
+      "aliases": []
+    },
+    {
+      "name": "Gończy Polski",
+      "popularity": 0.3,
+      "aliases": [
+        "Polish Hunting Dog",
+        "Polish Scenthound"
+      ]
+    },
+    {
+      "name": "Grand Anglo-Français Blanc Et Noir",
+      "popularity": 0.4,
+      "aliases": [
+        "Grand Anglo-Francais White and Black Hound",
+        "Great Anglo-French White and Black Hound"
+      ]
+    },
+    {
+      "name": "Grand Anglo-Français Blanc Et Orange",
+      "popularity": 0.6,
+      "aliases": [
+        "Grand Anglo-Francais White and Orange Hound",
+        "Great Anglo-French White and Orange Hound"
+      ]
+    },
+    {
+      "name": "Grand Anglo-Français Tricolore",
+      "popularity": 0.6,
+      "aliases": [
+        "Anglo Francais Tricolor",
+        "French Tricolor Hound",
+        "Grand Anglo-Francais Tricolor Hound",
+        "Great Anglo-French Hound",
+        "Great Anglo-French Tricolour Hound"
+      ]
+    },
+    {
+      "name": "Grand Basset Griffon Vendéen",
+      "popularity": 1.4,
+      "aliases": [
+        "GBGV",
+        "Griffon Vendeen",
+        "Large Vendeen Griffon Basset"
+      ]
+    },
+    {
+      "name": "Grand Bleu de Gascogne",
+      "popularity": 0.4,
+      "aliases": [
+        "Great Gascony Blue",
+        "Great Gascony Hound"
+      ]
+    },
+    {
+      "name": "Grand Griffon Vendéen",
+      "popularity": 0.8,
+      "aliases": [
+        "French Griffon Vendeén"
+      ]
+    },
+    {
+      "name": "Great Dane",
+      "popularity": 55.2,
+      "aliases": [
+        "Boarhound",
+        "Brindlequin",
+        "Deutsche Dogge",
+        "German Mastiff",
+        "Grand danois",
+        "Great daine",
+        "Great Danes"
+      ]
+    },
+    {
+      "name": "Greater Swiss Mountain Dog",
+      "popularity": 2.4,
+      "aliases": [
+        "Gran boyero suizo",
+        "Grand bouvier suisse",
+        "Grande bovaro svizzero",
+        "Great Swiss Mountain Dog",
+        "Greater Swiss Mountain Dogs",
+        "Grosse",
+        "Grosser Schweizer Sennenhund",
+        "Isosveitsinpaimenkoira",
+        "Swissy"
+      ]
+    },
+    {
+      "name": "Greek Harehound",
+      "popularity": 0.7,
+      "aliases": [
+        "Hellenic Hound"
+      ]
+    },
+    {
+      "name": "Greek Shepherd",
+      "popularity": 0.6,
+      "aliases": [
+        "Greek sheepdodg"
+      ]
+    },
+    {
+      "name": "Greenland Dog",
+      "popularity": 0.3,
+      "aliases": [
+        "Esquimaux dog",
+        "Greenland dogs",
+        "Greenland Huskeys",
+        "Greenland Huskies",
+        "Greenland Husky",
+        "Greenland sled dogs",
+        "Greenlandic sled dog",
+        "Gronlandshund",
+        "Gruenlandshund",
+        "Grønlandshund",
+        "Grünlandshund"
+      ]
+    },
+    {
+      "name": "Greyhound",
+      "popularity": 31.8,
+      "aliases": [
+        "English Greyhound",
+        "Gray hound",
+        "Grayhound",
+        "Grey hound",
+        "Grey hounds",
+        "Greyhounds",
+        "Persian Greyhound"
+      ]
+    },
+    {
+      "name": "Griffon Bleu de Gascogne",
+      "popularity": 0.8,
+      "aliases": [
+        "Blue Gascony Griffon"
+      ]
+    },
+    {
+      "name": "Griffon Bruxellois",
+      "popularity": 2.6,
+      "aliases": [
+        "Belgian Griffon",
+        "Brabançon Griffon",
+        "Brussels griffin",
+        "Brussels Griffon",
+        "Brussels Gryphon",
+        "Griffon belge",
+        "Petit Brabançon",
+        "Petite Brabancon"
+      ]
+    },
+    {
+      "name": "Griffon Fauve de Bretagne",
+      "popularity": 0.4,
+      "aliases": [
+        "Fauve de Bretagne",
+        "Fawn Brittany Griffon"
+      ]
+    },
+    {
+      "name": "Griffon Nivernais",
+      "popularity": 0.7,
+      "aliases": [
+        "Griffon Nervais"
+      ]
+    },
+    {
+      "name": "Gull Dong",
+      "popularity": 0.1,
+      "aliases": [
+        "Gull Dongs"
+      ]
+    },
+    {
+      "name": "Gull Terrier",
+      "popularity": 0.2,
+      "aliases": [
+        "Gull Terr",
+        "Indian Bull Terrier"
+      ]
+    },
+    {
+      "name": "Halden Hound",
+      "popularity": 0.6,
+      "aliases": [
+        "Haldenstoever",
+        "Haldenstovare",
+        "Haldenstøver"
+      ]
+    },
+    {
+      "name": "Hamiltonstövare",
+      "popularity": 0.9,
+      "aliases": [
+        "Hamilton Hound",
+        "Hamiltonstoevare",
+        "Swedish Foxhound"
+      ]
+    },
+    {
+      "name": "Hanover Hound",
+      "popularity": 0.2,
+      "aliases": [
+        "Hanoverian Hound",
+        "Hanoverian Schweisshund",
+        "Schweisshund",
+        "Schweißhund"
+      ]
+    },
+    {
+      "name": "Hanoverian Scenthound",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Harrier",
+      "popularity": 2.1,
+      "aliases": [
+        "Harrier dog"
+      ]
+    },
+    {
+      "name": "Havanese",
+      "popularity": 10.3,
+      "aliases": [
+        "Bichon Havanais",
+        "Havana Silk",
+        "Havana silk dog",
+        "Havanese Bichon",
+        "Havanese dog"
+      ]
+    },
+    {
+      "name": "Himalayan Sheepdog",
+      "popularity": 0.2,
+      "aliases": [
+        "Bhote kukur",
+        "Bhotia dog",
+        "Gaddi dog",
+        "Gaddi Kutta",
+        "Kumaon Mastiff",
+        "Kumaun Mastiff"
+      ]
+    },
+    {
+      "name": "Hmong Bobtail Dog",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Hokkaido",
+      "popularity": 1.3,
+      "aliases": [
+        "Ainu Dog",
+        "Ainu ken",
+        "Hokkaido dog",
+        "Hokkaidō-inu",
+        "Seta"
+      ]
+    },
+    {
+      "name": "Hovawart",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Huntaway",
+      "popularity": 0.2,
+      "aliases": [
+        "New Zealand Huntaway",
+        "New Zealand sheep dog",
+        "New Zealand Sheepdog"
+      ]
+    },
+    {
+      "name": "Hygen Hound",
+      "popularity": 0.3,
+      "aliases": [
+        "Hygenhund"
+      ]
+    },
+    {
+      "name": "Hällefors Elkhound",
+      "popularity": 0.6,
+      "aliases": [
+        "Hälleforshund"
+      ]
+    },
+    {
+      "name": "Ibizan Hound",
+      "popularity": 3.2,
+      "aliases": [
+        "Ca Eivissenc",
+        "Charnegue",
+        "Charnegui",
+        "Chien de Baleares",
+        "Ibizan Podenco",
+        "Ibizan Warren Hound",
+        "Ibizian Hound",
+        "Mallorquí",
+        "Mayorquais",
+        "Podenco Ibicenco",
+        "Podenco Ibizenco",
+        "Xarnelo"
+      ]
+    },
+    {
+      "name": "Icelandic Sheepdog",
+      "popularity": 1.2,
+      "aliases": [
+        "Iceland dog",
+        "Icelandic dog",
+        "Icelandic Spitz",
+        "Islenskur Fjárhundur"
+      ]
+    },
+    {
+      "name": "Indian Pariah Dog",
+      "popularity": 0.9,
+      "aliases": [
+        "Desi Dog",
+        "Desi Kutta",
+        "Indian Feral Dog",
+        "Indian Pye Dog",
+        "INDog",
+        "South Asian pariah dog"
+      ]
+    },
+    {
+      "name": "Indian Spitz",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Irish Red and White Setter",
+      "popularity": 1,
+      "aliases": [
+        "Irish White Setter",
+        "Rossmore Setter"
+      ]
+    },
+    {
+      "name": "Irish Setter",
+      "popularity": 15.6,
+      "aliases": [
+        "Irish Red Setter",
+        "Irish Settler",
+        "Red Setter",
+        "Red Setters"
+      ]
+    },
+    {
+      "name": "Irish Terrier",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Irish Water Spaniel",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Irish Wolfhound",
+      "popularity": 8.6,
+      "aliases": [
+        "Celtic hound",
+        "Celtic Hounds",
+        "Irish Wolf Hound",
+        "Irish wolfshound"
+      ]
+    },
+    {
+      "name": "Istrian Coarse-haired Hound",
+      "popularity": 0.4,
+      "aliases": [
+        "Istarski Ostrodlaki Gonic",
+        "Istrian Rough-Coated Hound",
+        "Istrski ostrodlaki gonič",
+        "Wirehaired Istrian Hound"
+      ]
+    },
+    {
+      "name": "Istrian Short-haired Hound",
+      "popularity": 0.7,
+      "aliases": [
+        "Istarski Kratkodlaki Gonic",
+        "Istrian Shorthaired Hound"
+      ]
+    },
+    {
+      "name": "Italian Greyhound",
+      "popularity": 11.7,
+      "aliases": [
+        "Levriero Italiano",
+        "Potsdam Greyhound",
+        "Segugio Cravin"
+      ]
+    },
+    {
+      "name": "Jack Russell Terrier",
+      "popularity": 34.2,
+      "aliases": [
+        "Atlas Terrier",
+        "Atlas terriers",
+        "Australian Jack Russell Terrier",
+        "English Jack Russell Terrier",
+        "Irish Jack Russell Terrier",
+        "Jack Russel Terrier",
+        "Jack Russell",
+        "Jack Russels",
+        "Jack Terrier",
+        "Puddin Jack",
+        "Shorty Jack Russell Terrier"
+      ]
+    },
+    {
+      "name": "Jagdterrier",
+      "popularity": 1,
+      "aliases": [
+        "Deutscher Jagdterrier",
+        "German Hunting Terrier"
+      ]
+    },
+    {
+      "name": "Japanese Chin",
+      "popularity": 2.5,
+      "aliases": [
+        "Chin",
+        "Japanese chin dog",
+        "Japanese Chin Dogs",
+        "Japanese pug",
+        "Japanese Spaniel"
+      ]
+    },
+    {
+      "name": "Japanese Spitz",
+      "popularity": 1.6,
+      "aliases": [
+        "Jap Spitz"
+      ]
+    },
+    {
+      "name": "Japanese Terrier",
+      "popularity": 1.2,
+      "aliases": [
+        "Kobe Terrier",
+        "Mikado Terrier",
+        "Nihon Teria",
+        "Nippon Terrier",
+        "Oyuki Terrier"
+      ]
+    },
+    {
+      "name": "Jeju",
+      "popularity": 0.8,
+      "aliases": [
+        "Chaeju",
+        "Cheju dog",
+        "Jeju dog",
+        "JejuGae"
+      ]
+    },
+    {
+      "name": "Jindo",
+      "popularity": 0.7,
+      "aliases": [
+        "Chindo",
+        "Chindokkae",
+        "Jindo dog",
+        "Jindo Gae",
+        "Korea Jindo Dog",
+        "Korean Jindo",
+        "Korean Jindo Dog"
+      ]
+    },
+    {
+      "name": "Jonangi",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Jämthund",
+      "popularity": 0.9,
+      "aliases": [
+        "Jaemthund",
+        "Jamthundt",
+        "Swedish Elkhound",
+        "Swedish Jamthund"
+      ]
+    },
+    {
+      "name": "Kai Ken",
+      "popularity": 1.8,
+      "aliases": [
+        "Kai",
+        "Tora Inu"
+      ]
+    },
+    {
+      "name": "Kaikadi",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Kamchatka Sled Dog",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Kangal Shepherd Dog",
+      "popularity": 0.8,
+      "aliases": [
+        "Anatolian karabas",
+        "Anatolian karabash",
+        "Anatolian Shepard",
+        "Anatolian Shepherd",
+        "Central Anatolian Shepherd Dog",
+        "Coban Koepegi",
+        "Coban Kopegi",
+        "Kangal",
+        "Kangal dog",
+        "Kangal Shepherd",
+        "Sivas Kangal",
+        "Sivas Kangal Dog",
+        "Turkish Dog",
+        "Turkish Kangal",
+        "Turkish Shepherd",
+        "Turkish Shepherd Dog"
+      ]
+    },
+    {
+      "name": "Kanni",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Karakachan",
+      "popularity": 0.6,
+      "aliases": [
+        "Bulgarian Shepherd",
+        "Bulgarian Shepherd Dog",
+        "Karakachan Dog",
+        "Karakachan Shepherd"
+      ]
+    },
+    {
+      "name": "Karelian Bear Dog",
+      "popularity": 1.2,
+      "aliases": [
+        "Carelian bear dog",
+        "Karelian Bear Laika",
+        "Karelian Beardog"
+      ]
+    },
+    {
+      "name": "Karelo-Finnish Laika",
+      "popularity": 0.9,
+      "aliases": [
+        "Karelo-Finskaya Laika",
+        "Karero-Finnish Laika",
+        "Karjalais-suomalainen laika",
+        "Laika Karelo-Finskaya",
+        "Suomenpystykorva"
+      ]
+    },
+    {
+      "name": "Kars",
+      "popularity": 0.5,
+      "aliases": [
+        "Kars dog",
+        "Kars Sheepdog",
+        "Kars Shepherd",
+        "Kars Shepherd Dog"
+      ]
+    },
+    {
+      "name": "Karst Shepherd",
+      "popularity": 0.9,
+      "aliases": [
+        "Karst Shepherd Dog",
+        "Kraski ovcar",
+        "Krasky Ovcar",
+        "Kraševec"
+      ]
+    },
+    {
+      "name": "Kazakh Tazy",
+      "popularity": 0.4,
+      "aliases": [
+        "Central Asian Tazi",
+        "Middleasian greyhound",
+        "Tazy"
+      ]
+    },
+    {
+      "name": "Keeshond",
+      "popularity": 4.9,
+      "aliases": [
+        "Dutch Barge Dog",
+        "German Spitz Wolf",
+        "German Spitz Wolfs",
+        "Keeshonden",
+        "Keeshund",
+        "Wolfspitz",
+        "Wolfsspitz"
+      ]
+    },
+    {
+      "name": "Kerry Beagle",
+      "popularity": 0.1,
+      "aliases": [
+        "Kerry beagles"
+      ]
+    },
+    {
+      "name": "Kerry Blue Terrier",
+      "popularity": 2.2,
+      "aliases": [
+        "Irish Blue Terrier",
+        "Kerry Blue",
+        "Spiculosis"
+      ]
+    },
+    {
+      "name": "Khala",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "King Charles Spaniel",
+      "popularity": 0.6,
+      "aliases": [
+        "Blenheim spaniel",
+        "Charles Spaniel",
+        "English Toy Spaniels",
+        "Prince Charles Spaniel",
+        "Ruby Spaniel",
+        "Toy Spaniel"
+      ]
+    },
+    {
+      "name": "King Shepherd",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Kintamani",
+      "popularity": 0.5,
+      "aliases": [
+        "Bali Berghund",
+        "Bali Dog",
+        "Balinese Kintamani",
+        "Kintamani dog"
+      ]
+    },
+    {
+      "name": "Kishu",
+      "popularity": 1,
+      "aliases": [
+        "Kishu Inu",
+        "Kishu Ken",
+        "Kumano Ken",
+        "Taichi Ken"
+      ]
+    },
+    {
+      "name": "Kokoni",
+      "popularity": 0.1,
+      "aliases": [
+        "Small Greek Domestic Dog"
+      ]
+    },
+    {
+      "name": "Kombai",
+      "popularity": 0.8,
+      "aliases": [
+        "Combai"
+      ]
+    },
+    {
+      "name": "Komondor",
+      "popularity": 4.6,
+      "aliases": [
+        "Hungarian sheepdog",
+        "Komondorok",
+        "Mop dog",
+        "Rope Dog"
+      ]
+    },
+    {
+      "name": "Kooikerhondje",
+      "popularity": 1,
+      "aliases": [
+        "Dutch Decoy Dog",
+        "Kooiker Dog",
+        "Kooiker Hound",
+        "Kooikerhond",
+        "Nederlandse Kooikerhondje",
+        "Small Dutch Waterfowl Dog"
+      ]
+    },
+    {
+      "name": "Koolie",
+      "popularity": 0.3,
+      "aliases": [
+        "Australian Coolie Dog",
+        "Australian Koolie",
+        "Coolie",
+        "Coolie Dog",
+        "Coolie Dogs",
+        "German Coolie",
+        "German Coolie Dog",
+        "German Coolies",
+        "German Koolie"
+      ]
+    },
+    {
+      "name": "Kromfohrländer",
+      "popularity": 0.9,
+      "aliases": [
+        "Kromfohlanders"
+      ]
+    },
+    {
+      "name": "Kuchi",
+      "popularity": 0.4,
+      "aliases": [
+        "Afghan Shepherd",
+        "Koochee dog",
+        "Sage Koochee",
+        "Sage kuczi"
+      ]
+    },
+    {
+      "name": "Kunma",
+      "popularity": 0.3,
+      "aliases": [
+        "Kunma Dog"
+      ]
+    },
+    {
+      "name": "Kunming",
+      "popularity": 0.9,
+      "aliases": [
+        "Kunming wolfdog"
+      ]
+    },
+    {
+      "name": "Kurdish Mastiff",
+      "popularity": 0.4,
+      "aliases": [
+        "Assyrian mastiff",
+        "Assyrian Shepherd",
+        "Kurd Mastiff",
+        "Kurdish dog",
+        "Mesopotamian Mastiff",
+        "Pshdar dog"
+      ]
+    },
+    {
+      "name": "Kuvasz",
+      "popularity": 2.1,
+      "aliases": [
+        "Hungarian Kuvasz",
+        "Hungarian mastiff",
+        "Kuvaszok"
+      ]
+    },
+    {
+      "name": "Labrador Retriever",
+      "popularity": 93.2,
+      "aliases": [
+        "Black Labrador",
+        "Black labrador retriever",
+        "Brown lab",
+        "Chocolate lab",
+        "Chocolate Labrador",
+        "Chocolate Labrador Retriever",
+        "Dudley",
+        "Gold Labrador",
+        "Golden lab",
+        "Golden Labrador Retriever",
+        "Lab",
+        "Lab dog",
+        "Lab retriever",
+        "Labordor retreiver",
+        "Labradog",
+        "Labrador",
+        "Labrador dog",
+        "Labrador retreiver",
+        "Labrador Retrievers",
+        "Labradors",
+        "Yellow lab",
+        "Yellow Labrador",
+        "Yellow labrador retriever",
+        "Yellow labs"
+      ]
+    },
+    {
+      "name": "Lagotto Romagnolo",
+      "popularity": 3.5,
+      "aliases": [
+        "Italian Truffle Dog",
+        "Lagotto",
+        "Romagna Water Dog"
+      ]
+    },
+    {
+      "name": "Laizhou Hong",
+      "popularity": 0.5,
+      "aliases": [
+        "Laizhou Red Dog"
+      ]
+    },
+    {
+      "name": "Lakeland Terrier",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "Lancashire Heeler",
+      "popularity": 1.2,
+      "aliases": [
+        "Ormskirk Heeler"
+      ]
+    },
+    {
+      "name": "Landseer",
+      "popularity": 0.8,
+      "aliases": [
+        "ECT Landseer",
+        "Landseer dog",
+        "Newfoundland Landseer"
+      ]
+    },
+    {
+      "name": "Langqing",
+      "popularity": 0.5,
+      "aliases": [
+        "Langqing Quan"
+      ]
+    },
+    {
+      "name": "Lapponian Herder",
+      "popularity": 0.7,
+      "aliases": [
+        "Lapinporokoira",
+        "Lapland Reindeer Dog",
+        "Reindeer Herder"
+      ]
+    },
+    {
+      "name": "Large Münsterländer",
+      "popularity": 1,
+      "aliases": [
+        "Large Muensterlaender"
+      ]
+    },
+    {
+      "name": "Leonberger",
+      "popularity": 4.3,
+      "aliases": []
+    },
+    {
+      "name": "Levriero Sardo",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Lhasa Apso",
+      "popularity": 10.9,
+      "aliases": [
+        "Apso",
+        "Bhuteer Terrier",
+        "Kashmir terrier",
+        "Kasmir terrier",
+        "Lahsa Apso",
+        "Lasha Apso",
+        "Lhassa terrier"
+      ]
+    },
+    {
+      "name": "Liangshan Dog",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Lithuanian Hound",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Lobito Herreño",
+      "popularity": 0.4,
+      "aliases": [
+        "Hierran Wolfdog"
+      ]
+    },
+    {
+      "name": "Lucas Terrier",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Lupo Italiano",
+      "popularity": 0.2,
+      "aliases": []
+    },
+    {
+      "name": "Lài",
+      "popularity": 0.8,
+      "aliases": [
+        "Lai dog"
+      ]
+    },
+    {
+      "name": "Löwchen",
+      "popularity": 1,
+      "aliases": [
+        "Little Lion Dog",
+        "Loewchen",
+        "Petit chien lion"
+      ]
+    },
+    {
+      "name": "Macedonian Shepherd Dog",
+      "popularity": 0.3,
+      "aliases": [
+        "Makedonsko ovcharko kuche"
+      ]
+    },
+    {
+      "name": "Mackenzie River Husky",
+      "popularity": 0.5,
+      "aliases": [
+        "Freight Husky",
+        "Mackenzie Freight Husky",
+        "Mackenzie Husky"
+      ]
+    },
+    {
+      "name": "Magyar Agár",
+      "popularity": 0.7,
+      "aliases": [
+        "Agar",
+        "Hungarian Greyhound",
+        "Hungarian Sighthound"
+      ]
+    },
+    {
+      "name": "Mahratta Hound",
+      "popularity": 0.3,
+      "aliases": [
+        "Mahratta greyhound"
+      ]
+    },
+    {
+      "name": "Majorca Shepherd Dog",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Maltese",
+      "popularity": 46.7,
+      "aliases": [
+        "Bichon maltais",
+        "Maltese Dog",
+        "Maltese Dogs",
+        "Maltese lapdog",
+        "Maltese lion dog",
+        "Maltese Teacup",
+        "Maltese terrier",
+        "Melitan"
+      ]
+    },
+    {
+      "name": "Manchester Terrier",
+      "popularity": 2.1,
+      "aliases": [
+        "Manchester Terrier (Standard)",
+        "Manchester Terriers"
+      ]
+    },
+    {
+      "name": "Maneto",
+      "popularity": 0.2,
+      "aliases": [
+        "Andalusian Hound Maneto"
+      ]
+    },
+    {
+      "name": "Mantiqueira Shepherd",
+      "popularity": 0.9,
+      "aliases": [
+        "Pastor da mantiqueira"
+      ]
+    },
+    {
+      "name": "Maremmano-Abruzzese Sheepdog",
+      "popularity": 0.2,
+      "aliases": [
+        "Abruzzenhund",
+        "Abruzzese Mastiff",
+        "Abruzzese sheepdog",
+        "Abruzzese Wolfdog",
+        "Abruzzo-Maremma Sheepdog",
+        "Cane da pastore Abruzzese",
+        "Cane da pastore Maremmano-Abbruzzese",
+        "Maremma and Abruzzes Sheepdog",
+        "Maremma Sheepdog",
+        "Maremma-Abruzzese Sheepdog",
+        "Pastore Abruzzese",
+        "Pastore Maremmano",
+        "Pastore Maremmano-Abruzzese"
+      ]
+    },
+    {
+      "name": "Markiesje",
+      "popularity": 0.5,
+      "aliases": [
+        "Dutch Tulip Dog",
+        "Dutch Tulip Hound",
+        "Dutch Tullip Hound"
+      ]
+    },
+    {
+      "name": "McNab",
+      "popularity": 0.6,
+      "aliases": [
+        "McNab Herding Dog"
+      ]
+    },
+    {
+      "name": "Mi-Ki",
+      "popularity": 0.7,
+      "aliases": [
+        "Miki"
+      ]
+    },
+    {
+      "name": "Miniature American Shepherd",
+      "popularity": 1.4,
+      "aliases": [
+        "American Shepherd",
+        "Mini American",
+        "Mini Aussie",
+        "Miniature Australian Shepherd",
+        "North American Shepherd"
+      ]
+    },
+    {
+      "name": "Miniature Bull Terrier",
+      "popularity": 0.9,
+      "aliases": [
+        "Minitature Bull Terrier"
+      ]
+    },
+    {
+      "name": "Miniature Fox Terrier",
+      "popularity": 0.5,
+      "aliases": [
+        "Mini Foxie"
+      ]
+    },
+    {
+      "name": "Miniature Pinscher",
+      "popularity": 5.7,
+      "aliases": [
+        "Min Pin",
+        "Minature pinscher",
+        "Miniature Pincher",
+        "Miniature Pinshers",
+        "Minpin",
+        "Zwergpinscher"
+      ]
+    },
+    {
+      "name": "Miniature Schnauzer",
+      "popularity": 35.4,
+      "aliases": [
+        "Minature Schnauzer",
+        "Mini Schnauzer",
+        "Miniature Schnauzers",
+        "Miniature Schnuazer",
+        "White schnauzer",
+        "White schnauzers",
+        "Zwergschnauzer"
+      ]
+    },
+    {
+      "name": "Mojee",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Molossus of Epirus",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Montenegrin Mountain Hound",
+      "popularity": 0.1,
+      "aliases": [
+        "Crnogorski Planinski Gonic",
+        "Serbian mountain hound",
+        "Yugoslavian hound",
+        "Yugoslavian mountain hound"
+      ]
+    },
+    {
+      "name": "Moscow Watchdog",
+      "popularity": 0.5,
+      "aliases": [
+        "Moskovskaya Storozhevaya Sobaka"
+      ]
+    },
+    {
+      "name": "Mountain Cur",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Mountain Feist",
+      "popularity": 0.2,
+      "aliases": []
+    },
+    {
+      "name": "Mudhol Hound",
+      "popularity": 0.3,
+      "aliases": [
+        "Caravan hound",
+        "Mudhol dog",
+        "Pashmi"
+      ]
+    },
+    {
+      "name": "Mudi",
+      "popularity": 1.2,
+      "aliases": [
+        "Mudi dog"
+      ]
+    },
+    {
+      "name": "Neapolitan Mastiff",
+      "popularity": 3.1,
+      "aliases": [
+        "Cane da Presa Meridionale",
+        "Mastino Napoletano",
+        "Napolitan mastiff"
+      ]
+    },
+    {
+      "name": "Nenets Herding Laika",
+      "popularity": 0.8,
+      "aliases": [
+        "Nenets Laika"
+      ]
+    },
+    {
+      "name": "New Guinea Singing Dog",
+      "popularity": 0.3,
+      "aliases": [
+        "Hallstrom Dog",
+        "Hallstrom's dog",
+        "Hallstromi",
+        "New Guinea Dingo",
+        "New Guinea Highland Dog",
+        "New Guinea highland wild dog",
+        "New Guinea wild dog",
+        "NGSD",
+        "Papua New Guinea Singing Dog",
+        "Singer",
+        "Singing dog"
+      ]
+    },
+    {
+      "name": "New Zealand Heading Dog",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Newfoundland",
+      "popularity": 23.8,
+      "aliases": [
+        "Newfoundland dog",
+        "Newfoundland dogs"
+      ]
+    },
+    {
+      "name": "Norfolk Terrier",
+      "popularity": 2,
+      "aliases": [
+        "Norfork Terrier"
+      ]
+    },
+    {
+      "name": "Norrbottenspets",
+      "popularity": 1.2,
+      "aliases": [
+        "Norbottenspets",
+        "Norbottenspetz",
+        "Norbottenspitz",
+        "Nordic Spitz",
+        "Pohjanpystykorva",
+        "Spitz de Norboten"
+      ]
+    },
+    {
+      "name": "Northern Inuit Dog",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Norwegian Buhund",
+      "popularity": 1.4,
+      "aliases": [
+        "Buhund",
+        "Norsk Buhund"
+      ]
+    },
+    {
+      "name": "Norwegian Elkhound",
+      "popularity": 4.7,
+      "aliases": [
+        "Elk hound",
+        "Norwegian elk hound",
+        "Norwegian Moose Dog"
+      ]
+    },
+    {
+      "name": "Norwegian Lundehund",
+      "popularity": 1.8,
+      "aliases": [
+        "Lundehund",
+        "Norsk Lundehund",
+        "Norwegian puffin dog",
+        "Puffin dog",
+        "Vogelhund"
+      ]
+    },
+    {
+      "name": "Norwich Terrier",
+      "popularity": 2,
+      "aliases": [
+        "Jones Terrier",
+        "Norwich terriers"
+      ]
+    },
+    {
+      "name": "Nova Scotia Duck Tolling Retriever",
+      "popularity": 2.9,
+      "aliases": [
+        "Duck dog",
+        "Duck Toller",
+        "Duck tolling",
+        "Duck Tolling Retriever",
+        "Little River Duck Dog",
+        "Nova Scotia Duck Toller",
+        "Nova Scotian Duck-Tolling Retriever",
+        "NSDTR",
+        "Yarmouth Toller"
+      ]
+    },
+    {
+      "name": "Nureongi",
+      "popularity": 0.8,
+      "aliases": [
+        "Korean Meat Dog",
+        "Korean Yellow Dog",
+        "Korean Yellow Spitz",
+        "Noo-Rung-Yee",
+        "Nu-rung-i"
+      ]
+    },
+    {
+      "name": "Old Danish Pointer",
+      "popularity": 1.4,
+      "aliases": [
+        "Gammel Dansk Hønsehund"
+      ]
+    },
+    {
+      "name": "Old English Sheepdog",
+      "popularity": 12.9,
+      "aliases": [
+        "Bob-tail Sheepdog",
+        "Bob-tailed sheep-dog",
+        "Bobtail",
+        "Bobtail dog",
+        "Bobtail sheepdog",
+        "Bobtailed Sheepdog",
+        "Old English Sheep Dog",
+        "Shepherd's Dog"
+      ]
+    },
+    {
+      "name": "Olde English Bulldogge",
+      "popularity": 0.8,
+      "aliases": [
+        "Bulldogge",
+        "Leavitt Bulldog",
+        "OEB",
+        "Olde english bulldog",
+        "Olde English Bulldoge",
+        "Olde Englishe Bulldogge"
+      ]
+    },
+    {
+      "name": "Otterhound",
+      "popularity": 1.9,
+      "aliases": [
+        "Otter Hound"
+      ]
+    },
+    {
+      "name": "Pachón Navarro",
+      "popularity": 0.7,
+      "aliases": [
+        "Andean tiger hound",
+        "Double-nosed",
+        "Double-nosed Andean",
+        "Double-nosed Andean Tiger Hound",
+        "Nafar eper txakurra",
+        "Nafarroako eper txakur",
+        "Navarran Pointer",
+        "Navarro Pointer",
+        "Pachon de Victoria",
+        "Pachón",
+        "Pachón de Vitoria",
+        "Pachón español",
+        "Pachónes navarros",
+        "Perdiguero común",
+        "Perdiguero Navarro",
+        "Tiger hound"
+      ]
+    },
+    {
+      "name": "Papillon",
+      "popularity": 19,
+      "aliases": []
+    },
+    {
+      "name": "Parson Russell Terrier",
+      "popularity": 2.5,
+      "aliases": [
+        "Parson Jack Russell Terrier",
+        "Parson russel terrier",
+        "Parson Russell",
+        "Parson Terrier"
+      ]
+    },
+    {
+      "name": "Pastor Garafiano",
+      "popularity": 0.9,
+      "aliases": [
+        "Garafian Shepherd",
+        "Perro de pastor garafiano"
+      ]
+    },
+    {
+      "name": "Pastore della Lessinia e Del Lagorai",
+      "popularity": 0.4,
+      "aliases": [
+        "Lessinia and Lagorai Shepherd"
+      ]
+    },
+    {
+      "name": "Patagonian Sheepdog",
+      "popularity": 0.7,
+      "aliases": [
+        "Magellan sheep dog",
+        "Ovejero magallánico"
+      ]
+    },
+    {
+      "name": "Patterdale Terrier",
+      "popularity": 0.6,
+      "aliases": [
+        "Black Fell Terrier"
+      ]
+    },
+    {
+      "name": "Pekingese",
+      "popularity": 10.6,
+      "aliases": [
+        "Jing Ba",
+        "Jingba",
+        "Pekinese",
+        "Pekingese dog",
+        "Pickanese"
+      ]
+    },
+    {
+      "name": "Pembroke Welsh Corgi",
+      "popularity": 43.1,
+      "aliases": [
+        "Pembroke Corgi",
+        "Welsh Corgi Pembroke"
+      ]
+    },
+    {
+      "name": "Perdigueiro Galego",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Perro Majorero",
+      "popularity": 0.4,
+      "aliases": [
+        "Bardino Majorero"
+      ]
+    },
+    {
+      "name": "Peruvian Hairless Dog",
+      "popularity": 0.8,
+      "aliases": [
+        "Peruvian Hairless",
+        "Peruvian Inca Orchid",
+        "Peruvian Inca orchid dog",
+        "Viringo"
+      ]
+    },
+    {
+      "name": "Petit Basset Griffon Vendéen",
+      "popularity": 1.5,
+      "aliases": [
+        "PBGV",
+        "Petite Basset Griffon Vendeen",
+        "PGBV"
+      ]
+    },
+    {
+      "name": "Petit Bleu de Gascogne",
+      "popularity": 0.6,
+      "aliases": [
+        "Petit Griffon Bleu de Gascogne",
+        "Petite Bleu de Gascogne"
+      ]
+    },
+    {
+      "name": "Pharaoh Hound",
+      "popularity": 3.4,
+      "aliases": [
+        "Kelb tal-Fenek",
+        "Pharao hound",
+        "Pharaoh Dog",
+        "Pharaoh Hounds",
+        "Pharoah breed",
+        "Pharoah hound"
+      ]
+    },
+    {
+      "name": "Philippine Forest Dog",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Phu Quoc Ridgeback",
+      "popularity": 0.4,
+      "aliases": [
+        "Phu Quoc dog",
+        "Phu Quoc ridgeback dog"
+      ]
+    },
+    {
+      "name": "Picardy Spaniel",
+      "popularity": 0.7,
+      "aliases": [
+        "Épagneul Picard"
+      ]
+    },
+    {
+      "name": "Plott Hound",
+      "popularity": 2.1,
+      "aliases": [
+        "Platt hound",
+        "Plot hound",
+        "Plott",
+        "Pot Hound"
+      ]
+    },
+    {
+      "name": "Plummer Terrier",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Podenco Andaluz",
+      "popularity": 0.5,
+      "aliases": [
+        "Andalusian Hound",
+        "Andalusian Podenco",
+        "Andalusian Warren Hound"
+      ]
+    },
+    {
+      "name": "Podenco Canario",
+      "popularity": 0.7,
+      "aliases": [
+        "Canary Island Podenco"
+      ]
+    },
+    {
+      "name": "Podenco Valenciano",
+      "popularity": 0.9,
+      "aliases": [
+        "Xarnego Valenciano"
+      ]
+    },
+    {
+      "name": "Pointer",
+      "popularity": 7.9,
+      "aliases": [
+        "English pointer"
+      ]
+    },
+    {
+      "name": "Poitevin",
+      "popularity": 0.5,
+      "aliases": [
+        "Poitevin hound"
+      ]
+    },
+    {
+      "name": "Polish Greyhound",
+      "popularity": 0.8,
+      "aliases": [
+        "Chart Polski"
+      ]
+    },
+    {
+      "name": "Polish Hound",
+      "popularity": 0.8,
+      "aliases": [
+        "Ogar Polski"
+      ]
+    },
+    {
+      "name": "Polish Lowland Sheepdog",
+      "popularity": 0.7,
+      "aliases": [
+        "Polish Lowland Shepherd",
+        "Polski Owczarek Nizinny",
+        "Valee Sheepdog"
+      ]
+    },
+    {
+      "name": "Pomeranian",
+      "popularity": 48.2,
+      "aliases": [
+        "Dwarf Spitz",
+        "German Spitz Zwerg",
+        "Pom",
+        "Pom dog",
+        "Zwergspitz"
+      ]
+    },
+    {
+      "name": "Pont-Audemer Spaniel",
+      "popularity": 0.7,
+      "aliases": [
+        "Epagneul de Pont-Audemer",
+        "Epagneul Pont-Audemer"
+      ]
+    },
+    {
+      "name": "Poodle",
+      "popularity": 84.7,
+      "aliases": [
+        "Caniche",
+        "Corded Poodle",
+        "French Poodle",
+        "Medium poodle",
+        "Mini poodle",
+        "Miniature Poodle",
+        "Parti poodle",
+        "Party poodle",
+        "Poodle (Miniature)",
+        "Poodle (Standard)",
+        "Poodle (Toy)",
+        "Poodle-dog",
+        "Poodles",
+        "Pudelhund",
+        "Standard Poodle",
+        "StandardPoodle",
+        "Tea cup poodle",
+        "Teacup Poodle",
+        "Toy poodle",
+        "Toy Poodles"
+      ]
+    },
+    {
+      "name": "Porcelaine",
+      "popularity": 0.9,
+      "aliases": [
+        "Briquet Franc-Comtois",
+        "Chien de Franche-Comtee",
+        "Chien de Franche-Comté",
+        "Franche-Comte dogbreed",
+        "Franche-Comtee dog",
+        "Franche-Comtee dog breed",
+        "Franche-Comtee dogbreed",
+        "Franche-Comté dog",
+        "Franche-Comté dog breed"
+      ]
+    },
+    {
+      "name": "Portuguese Podengo",
+      "popularity": 1,
+      "aliases": [
+        "Podengo",
+        "Podengo Portugueso",
+        "Podengo Português",
+        "Portuguese Podengo Medio",
+        "Portuguese Podengo Pequeno",
+        "Portuguese Warren Hound"
+      ]
+    },
+    {
+      "name": "Portuguese Pointer",
+      "popularity": 1,
+      "aliases": [
+        "Perdigueiro Português"
+      ]
+    },
+    {
+      "name": "Portuguese Sheepdog",
+      "popularity": 0.9,
+      "aliases": [
+        "Cão da Serra de Aires",
+        "Portugese Sheepdog",
+        "Portuguese shepherd"
+      ]
+    },
+    {
+      "name": "Portuguese Water Dog",
+      "popularity": 7.1,
+      "aliases": [
+        "Cão de agua Português",
+        "Portgagese water dogs",
+        "Portie",
+        "Portugese water dog",
+        "Portugese water dogs",
+        "Portuguese water dogs",
+        "Splash"
+      ]
+    },
+    {
+      "name": "Posavac Hound",
+      "popularity": 0.6,
+      "aliases": [
+        "Posavaski Gonici",
+        "Posavaz Hound",
+        "Posavian hound",
+        "Posavski Gonič"
+      ]
+    },
+    {
+      "name": "Pražský Krysařík",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Presa Canario",
+      "popularity": 1.2,
+      "aliases": [
+        "Canary Dog",
+        "Canary Island mastiffs",
+        "Canary Mastiff",
+        "Dogo Canario",
+        "Perro de Presa Canario",
+        "Perro presa de Canario",
+        "Presa",
+        "Presa Canarios"
+      ]
+    },
+    {
+      "name": "Pudelpointer",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Pug",
+      "popularity": 69.8,
+      "aliases": [
+        "carlin",
+        "Dutch Bulldog",
+        "Dutch Mastiff",
+        "mops",
+        "Mopshond",
+        "Pug dog",
+        "Puggu",
+        "Puglet",
+        "Puglets",
+        "Pugs",
+        "Retro pug",
+        "Teacup pug"
+      ]
+    },
+    {
+      "name": "Puli",
+      "popularity": 4.5,
+      "aliases": []
+    },
+    {
+      "name": "Pumi",
+      "popularity": 0.7,
+      "aliases": [
+        "Hungarian herding terrier"
+      ]
+    },
+    {
+      "name": "Pungsan",
+      "popularity": 0.8,
+      "aliases": [
+        "Poongsan",
+        "Pungsan Dog"
+      ]
+    },
+    {
+      "name": "Pyrenean Mastiff",
+      "popularity": 0.8,
+      "aliases": [
+        "Mastin del Pirineo",
+        "Mastín Pirineo"
+      ]
+    },
+    {
+      "name": "Pyrenean Mountain Dog",
+      "popularity": 13.4,
+      "aliases": [
+        "Chien de Montagne des Pyrénées",
+        "Great pyreenes",
+        "Great Pyrenee",
+        "Great Pyrenees"
+      ]
+    },
+    {
+      "name": "Pyrenean Sheepdog",
+      "popularity": 1,
+      "aliases": [
+        "Berger de Pyrenees",
+        "Berger des Pyrenees",
+        "Berger des Pyrenese",
+        "Petit Berger",
+        "Pyrenean Shepherd",
+        "Pyrenean Shepherd dog",
+        "Pyrenees Sheepdog"
+      ]
+    },
+    {
+      "name": "Rafeiro do Alentejo",
+      "popularity": 1.7,
+      "aliases": [
+        "Alentejo Herder",
+        "Alentejo Mastiff",
+        "Portuguese Mastiff",
+        "Rafeiro of Alentejo"
+      ]
+    },
+    {
+      "name": "Rajapalayam",
+      "popularity": 0.2,
+      "aliases": [
+        "Paleiyakaran",
+        "Poligar Hound",
+        "Polygar Hound",
+        "Rajapalayam dog",
+        "Rajapalayam Hound"
+      ]
+    },
+    {
+      "name": "Rampur Greyhound",
+      "popularity": 0.5,
+      "aliases": [
+        "North-Indian Greyhound",
+        "Rampur Hound"
+      ]
+    },
+    {
+      "name": "Rastreador Brasileiro",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Rat Terrier",
+      "popularity": 1.2,
+      "aliases": [
+        "American Rat Terrier",
+        "Giant Decker",
+        "Rat dog"
+      ]
+    },
+    {
+      "name": "Ratonero Murciano",
+      "popularity": 0.9,
+      "aliases": [
+        "Murcian Ratter",
+        "Ratonero Murciano de Huerta"
+      ]
+    },
+    {
+      "name": "Redbone Coonhound",
+      "popularity": 2.3,
+      "aliases": [
+        "Redbone Hound"
+      ]
+    },
+    {
+      "name": "Rhodesian Ridgeback",
+      "popularity": 16.7,
+      "aliases": [
+        "African lion dog",
+        "African lion hound",
+        "African Lionhound",
+        "Rodesian Ridgeback",
+        "Van Rooyen's Lion Dog",
+        "Van Rooyen's Lion Dogs"
+      ]
+    },
+    {
+      "name": "Rize Koyun",
+      "popularity": 0.3,
+      "aliases": [
+        "Koyun dog",
+        "Rize Koyan"
+      ]
+    },
+    {
+      "name": "Romanian Mioritic Shepherd Dog",
+      "popularity": 1.1,
+      "aliases": [
+        "Mioritic"
+      ]
+    },
+    {
+      "name": "Romanian Raven Shepherd Dog",
+      "popularity": 0.9,
+      "aliases": [
+        "Corb Shepherd"
+      ]
+    },
+    {
+      "name": "Rottweiler",
+      "popularity": 71.5,
+      "aliases": [
+        "Rott weiler",
+        "Rottie",
+        "Rottweilers",
+        "Rottweiller",
+        "Rottwieler",
+        "Rotweiler",
+        "Rotweiller",
+        "Weily"
+      ]
+    },
+    {
+      "name": "Rough Collie",
+      "popularity": 18.2,
+      "aliases": [
+        "Rough dog",
+        "Scotch collie",
+        "Scottish Collie",
+        "Tri-color collie",
+        "Tricolor collie"
+      ]
+    },
+    {
+      "name": "Russell Terrier",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Russian Spaniel",
+      "popularity": 0.7,
+      "aliases": [
+        "Rosyjski Spaniel"
+      ]
+    },
+    {
+      "name": "Russkiy Toy",
+      "popularity": 0.9,
+      "aliases": [
+        "Russian Toy"
+      ]
+    },
+    {
+      "name": "Russo-European Laika",
+      "popularity": 0.5,
+      "aliases": [
+        "Russian European Laika"
+      ]
+    },
+    {
+      "name": "Ryukyu",
+      "popularity": 0.8,
+      "aliases": [
+        "Okinawa Native Dog",
+        "Ryukyu Dog",
+        "Ryukyu Inu"
+      ]
+    },
+    {
+      "name": "Saarloos Wolfdog",
+      "popularity": 0.9,
+      "aliases": [
+        "Leendert Saarloos",
+        "perro enojón",
+        "Saarloos Wolf Dogs",
+        "Saarloos Wolf-dog",
+        "Saarloos Wolfdogs",
+        "Saarloos Wolfhond",
+        "Saarloos Wolfhound",
+        "Saarlooswolfdog",
+        "Saarlooswolfhond",
+        "Saarlooswolfhound",
+        "Sarloos",
+        "Sarloos wolfdog"
+      ]
+    },
+    {
+      "name": "Sabueso Español",
+      "popularity": 0.2,
+      "aliases": [
+        "Cantabrian Scenthound",
+        "Large Spanish Hound",
+        "Sabueso Cantabro",
+        "Sabueso Hound",
+        "Spanish Beagle",
+        "Spanish Hound"
+      ]
+    },
+    {
+      "name": "Saint Miguel Cattle Dog",
+      "popularity": 0.2,
+      "aliases": [
+        "Azores Cattle Dog",
+        "Azores Cow Dog",
+        "Cão de Fila de São Miguel",
+        "Cão fila de São Miguel",
+        "São Miguel Catch Dog",
+        "São Miguel Cattle Dog"
+      ]
+    },
+    {
+      "name": "Saint-Usuge Spaniel",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Saluki",
+      "popularity": 8.2,
+      "aliases": [
+        "Gazelle hound",
+        "Salouki"
+      ]
+    },
+    {
+      "name": "Samoyed",
+      "popularity": 23.1,
+      "aliases": [
+        "Bjelkier",
+        "Sammy",
+        "Samoiedskaïa Sabaka"
+      ]
+    },
+    {
+      "name": "Sapsali",
+      "popularity": 0.5,
+      "aliases": [
+        "Sabsal Gae",
+        "Sapsal",
+        "Sapsalgae",
+        "Sapsaree",
+        "Sapsari"
+      ]
+    },
+    {
+      "name": "Sarabi",
+      "popularity": 0.7,
+      "aliases": [
+        "Iranian Mastiff",
+        "Persian Mastiff",
+        "Sarabi Dog",
+        "Sarabi Mastiff",
+        "Sarabi Shepherd Dog"
+      ]
+    },
+    {
+      "name": "Sarail Hound",
+      "popularity": 0.4,
+      "aliases": [
+        "Bangladesh Hound",
+        "Bengal Hound",
+        "Soriala Greyhound"
+      ]
+    },
+    {
+      "name": "Schapendoes",
+      "popularity": 1.6,
+      "aliases": [
+        "Dutch Schapendoes"
+      ]
+    },
+    {
+      "name": "Schillerstövare",
+      "popularity": 0.4,
+      "aliases": [
+        "Schiller Hound"
+      ]
+    },
+    {
+      "name": "Schipperke",
+      "popularity": 4,
+      "aliases": []
+    },
+    {
+      "name": "Schnauzer",
+      "popularity": 0.8,
+      "aliases": [
+        "German Schnauzer",
+        "Schnauser",
+        "Schnautser",
+        "Schnauzers",
+        "Schnowser",
+        "Schnowtser",
+        "Schnowzer",
+        "Schnuazer",
+        "Shnauser",
+        "Shnowser",
+        "Shnowtser",
+        "Shnowzer"
+      ]
+    },
+    {
+      "name": "Schweizer Laufhund",
+      "popularity": 0.5,
+      "aliases": [
+        "Swiss Hound"
+      ]
+    },
+    {
+      "name": "Schweizerischer Niederlaufhund",
+      "popularity": 0.6,
+      "aliases": [
+        "Berner Laufhund",
+        "Berner Niederlaufhund",
+        "Schweizer Niederlaufhund",
+        "Small Swiss Hound"
+      ]
+    },
+    {
+      "name": "Scottish Deerhound",
+      "popularity": 2.2,
+      "aliases": [
+        "Deer hound",
+        "Deerhound",
+        "Deerhound, Scottish",
+        "Deerhounds",
+        "Scotch deerhounds"
+      ]
+    },
+    {
+      "name": "Scottish Terrier",
+      "popularity": 14.7,
+      "aliases": [
+        "Aberdeen Terrier",
+        "Scotch terrier",
+        "Scottie",
+        "Scottie dog",
+        "Scottish Highlands White Terrier",
+        "Scottish terriers",
+        "Scotty Dog"
+      ]
+    },
+    {
+      "name": "Sealyham Terrier",
+      "popularity": 1.9,
+      "aliases": [
+        "Sealyham"
+      ]
+    },
+    {
+      "name": "Segugio Dell'Appennino",
+      "popularity": 0.6,
+      "aliases": [
+        "Piccolo Lepraiolo Italiano",
+        "Piccolo Segugio dell'Appennino"
+      ]
+    },
+    {
+      "name": "Segugio Italiano a Pelo Forte",
+      "popularity": 0.2,
+      "aliases": [
+        "Italian Rough-haired Segugio"
+      ]
+    },
+    {
+      "name": "Segugio Italiano a Pelo Raso",
+      "popularity": 0.7,
+      "aliases": [
+        "Italian Short-haired Segugio"
+      ]
+    },
+    {
+      "name": "Segugio Maremmano",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Serbian Hound",
+      "popularity": 0.8,
+      "aliases": [
+        "Balkan Hound"
+      ]
+    },
+    {
+      "name": "Serbian Tricolour Hound",
+      "popularity": 0.2,
+      "aliases": [
+        "Serbian Tri-color Hound",
+        "Serbian tri-colour hound",
+        "Serbian tricolor hound",
+        "Yugoslavian Tricolour Hound"
+      ]
+    },
+    {
+      "name": "Serrano Bulldog",
+      "popularity": 0.9,
+      "aliases": [
+        "Buldogue Serrano"
+      ]
+    },
+    {
+      "name": "Shar Pei",
+      "popularity": 12.5,
+      "aliases": [
+        "Bone mouth",
+        "Chinese Shar Pei",
+        "Mini Pei",
+        "Mini Shar Pei",
+        "Miniature Shar Pei",
+        "Shar-Pei dog",
+        "Sharpay",
+        "Traditional shar pei",
+        "Wrinkle dog"
+      ]
+    },
+    {
+      "name": "Shetland Sheepdog",
+      "popularity": 21.7,
+      "aliases": [
+        "Bi-blue",
+        "Shelt",
+        "Sheltie",
+        "Shetland collie",
+        "Shetland sheep dog"
+      ]
+    },
+    {
+      "name": "Shiba Inu",
+      "popularity": 36.9,
+      "aliases": [
+        "Japanese Shiba Inu",
+        "Sheba Inu",
+        "Shiba",
+        "Shiba dog",
+        "Shiba Inu Dog",
+        "Shiba Inus",
+        "Shiba ken",
+        "Shibainu",
+        "Siba Inu"
+      ]
+    },
+    {
+      "name": "Shih Tzu",
+      "popularity": 61,
+      "aliases": [
+        "Schitzu",
+        "Shi Tsu",
+        "Shi Tzu",
+        "Shih Tsoo",
+        "Shih Tsu",
+        "Shih Tzus",
+        "Shiht tzu",
+        "Shihtsu",
+        "ShihTzu",
+        "Shit Tzu",
+        "Shit Zoo",
+        "Shitsu",
+        "Shitzu",
+        "Xi Shi",
+        "Xishi"
+      ]
+    },
+    {
+      "name": "Shikoku",
+      "popularity": 1.9,
+      "aliases": [
+        "Japanese wolfdog",
+        "Kochi Ken",
+        "Shikoku Ken",
+        "Shikoku-Inu"
+      ]
+    },
+    {
+      "name": "Shiloh Shepherd",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Siberian Husky",
+      "popularity": 73.8,
+      "aliases": [
+        "Arctic husky",
+        "Huskie",
+        "Husky",
+        "Husky dog",
+        "Seppala Husky",
+        "Seppala Siberian Sleddog",
+        "Seppala Siberian Sleddogs",
+        "Siberian huskies",
+        "Siberian husky breed",
+        "SiberianHusky"
+      ]
+    },
+    {
+      "name": "Silken Windhound",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Sinhala Hound",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Skye Terrier",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Sloughi",
+      "popularity": 1.8,
+      "aliases": [
+        "Arabian Greyhound"
+      ]
+    },
+    {
+      "name": "Slovak Cuvac",
+      "popularity": 1.4,
+      "aliases": [
+        "Slovac Cuvac",
+        "Slovak Chuvach",
+        "Slovakian Chuvach",
+        "Slovensky Cuvac",
+        "Tatra Chuvach",
+        "Tatra Tchouvatch"
+      ]
+    },
+    {
+      "name": "Slovak Rough-haired Pointer",
+      "popularity": 1.3,
+      "aliases": [
+        "Slovakian Rough-haired Pointer",
+        "Slovakian Wire-Haired Pointer",
+        "Slovakian Wire-haired Pointing Dog",
+        "Slovakian Wirehaired Pointer"
+      ]
+    },
+    {
+      "name": "Slovenský Kopov",
+      "popularity": 0.7,
+      "aliases": [
+        "Black Forest Hound",
+        "Kopov",
+        "Slovakian Hound"
+      ]
+    },
+    {
+      "name": "Smaland Hound",
+      "popularity": 0.7,
+      "aliases": [
+        "Smalands Hound",
+        "Smalandsstoevare",
+        "Smalandsstovare"
+      ]
+    },
+    {
+      "name": "Small Međimurje Dog",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Small Münsterländer",
+      "popularity": 0.9,
+      "aliases": [
+        "Kleiner Münsterländer",
+        "Small Muensterlaender"
+      ]
+    },
+    {
+      "name": "Smithfield",
+      "popularity": 0.3,
+      "aliases": [
+        "Smithfield Cattle dog",
+        "Smithfield collie",
+        "Smithfield dog",
+        "Smithfield Sheep Dog",
+        "Smithfield Sheepdog"
+      ]
+    },
+    {
+      "name": "Smooth Collie",
+      "popularity": 0.9,
+      "aliases": [
+        "Smooth Collies"
+      ]
+    },
+    {
+      "name": "Smooth Fox Terrier",
+      "popularity": 6.2,
+      "aliases": [
+        "Fox Terrier Smooth",
+        "Smooth-coated Fox Terrier"
+      ]
+    },
+    {
+      "name": "Soft-coated Wheaten Terrier",
+      "popularity": 5.9,
+      "aliases": [
+        "SCWT",
+        "Wheaten terrier",
+        "Wheaten Terriers",
+        "Wheaton terrier"
+      ]
+    },
+    {
+      "name": "South Russian Ovcharka",
+      "popularity": 0.2,
+      "aliases": [
+        "Russian Owtchar",
+        "South Russia Sheepdog",
+        "South Russian Ovtcharka",
+        "South Russian Sheep dog",
+        "South Russian Shepherd",
+        "South Russian Shepherd Dog",
+        "South Russian Shepherd Dogs",
+        "South-Russian sheepdog",
+        "Ukrainian Ovcharka",
+        "Ukrainian Ovtcharka",
+        "Ukrainian Vivcharka",
+        "Yuzhak"
+      ]
+    },
+    {
+      "name": "Spanish Mastiff",
+      "popularity": 0.9,
+      "aliases": [
+        "Mastín Espanol",
+        "Mastín Español de campo y trabajo",
+        "Mastín Extremeño",
+        "Mastín Ganadero",
+        "Mastín Leonés"
+      ]
+    },
+    {
+      "name": "Spanish Water Dog",
+      "popularity": 0.9,
+      "aliases": [
+        "Perro de Agua Español",
+        "Spanish water dogs"
+      ]
+    },
+    {
+      "name": "Spino Degli Iblei",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Spinone Italiano",
+      "popularity": 2,
+      "aliases": [
+        "Italian Spinone",
+        "Italiano Spinone",
+        "Spinone",
+        "Spinoni",
+        "Spinoni Italiani"
+      ]
+    },
+    {
+      "name": "Sporting Lucas Terrier",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "St. Bernard",
+      "popularity": 0.8,
+      "aliases": [
+        "Alpine Spaniel",
+        "Bernhardiner",
+        "Saint Bernard dog",
+        "Saint Bernard dogs",
+        "St brenards"
+      ]
+    },
+    {
+      "name": "St. Hubert Jura Hound",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Stabyhoun",
+      "popularity": 0.9,
+      "aliases": [
+        "Beike",
+        "Cão de aponte frisão",
+        "Frisian Pointer",
+        "Frisian Pointers",
+        "Frisian Pointing Dog",
+        "Perdiguero frisón",
+        "Stabij",
+        "Stabijhoun",
+        "Staby"
+      ]
+    },
+    {
+      "name": "Staffordshire Bull Terrier",
+      "popularity": 11.4,
+      "aliases": [
+        "Blue staffordshire bull terrier",
+        "Irish Bull Terrier",
+        "Irish Staffie",
+        "Irish Staffordshire Bull Terrier",
+        "Irish Staffordshire Terrier",
+        "Staffbull",
+        "Staffie",
+        "Staffies",
+        "Staffodshire bull terrier",
+        "Stafford Shire Bull Terrier",
+        "Staffy"
+      ]
+    },
+    {
+      "name": "Standard Schnauzer",
+      "popularity": 3.4,
+      "aliases": [
+        "Mittelschnauzer",
+        "Standard Schnuazer"
+      ]
+    },
+    {
+      "name": "Stephens Stock",
+      "popularity": 0.4,
+      "aliases": [
+        "Stephens Stock Cur",
+        "Stephens' Cur"
+      ]
+    },
+    {
+      "name": "Styrian Coarse-haired Hound",
+      "popularity": 0.4,
+      "aliases": [
+        "Steirische Rauhhaarbracke",
+        "Styrian Coarsehaired Hound",
+        "Styrian Roughhaired Mountain Hound",
+        "Wirehair Styrian Mountain"
+      ]
+    },
+    {
+      "name": "Sussex Spaniel",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Swedish Lapphund",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Swedish Vallhund",
+      "popularity": 1.3,
+      "aliases": [
+        "Länsigöötanmaanpystykorva",
+        "Spitz dos visigodos",
+        "Vaestgoetaspets",
+        "Vallhund",
+        "Vallhund sueco",
+        "Vallhund suedois",
+        "Västgötaspets"
+      ]
+    },
+    {
+      "name": "Taigan",
+      "popularity": 0.8,
+      "aliases": [
+        "Kyrgyz Taighany",
+        "Kyrgyzskaya Borzaya Taigan"
+      ]
+    },
+    {
+      "name": "Taiwan Dog",
+      "popularity": 0.7,
+      "aliases": [
+        "Formosa Mountain Dog",
+        "Formosan Dog",
+        "Formosan Mountain Dog",
+        "Huling Bale",
+        "Huling Seediq",
+        "National Dog",
+        "Taiwan Canis",
+        "Taiwanese Canis",
+        "Taiwanese Dog",
+        "Taiwanese Native Dog",
+        "Takasago Dog"
+      ]
+    },
+    {
+      "name": "Tamaskan Dog",
+      "popularity": 0.5,
+      "aliases": [
+        "British Timber Dog",
+        "Northen inuit dog",
+        "Northern Inuit",
+        "Tamasakan Dog",
+        "Tamascan",
+        "Tamascan Dog",
+        "Tamaskan",
+        "Tamaskan husky",
+        "Utonagan"
+      ]
+    },
+    {
+      "name": "Tang Dog",
+      "popularity": 0.1,
+      "aliases": [
+        "Chinese dog",
+        "Tang Gou",
+        "Tong gau",
+        "Village dog"
+      ]
+    },
+    {
+      "name": "Tarsus Çatalburun",
+      "popularity": 0.6,
+      "aliases": [
+        "Tarsus Fork-nose",
+        "Tarsus Pointer",
+        "Turkish Fork-nose",
+        "Turkish Pointer",
+        "Turkish Split-Nosed Pointer",
+        "Çatalburun",
+        "Çatalburun Pointer"
+      ]
+    },
+    {
+      "name": "Tatra Shepherd Dog",
+      "popularity": 0.5,
+      "aliases": [
+        "Owczarek Podhalanski",
+        "Polish Tatra Sheepdog",
+        "Polski Owczarek Podhalański",
+        "Polski Owerzarek Podralanski",
+        "Tatra Mountain Sheepdog"
+      ]
+    },
+    {
+      "name": "Tatranský Durič",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Teddy Roosevelt Terrier",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Telomian",
+      "popularity": 0.9,
+      "aliases": [
+        "Telemonian"
+      ]
+    },
+    {
+      "name": "Tenterfield Terrier",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Thai Bangkaew Dog",
+      "popularity": 1,
+      "aliases": [
+        "Bangkaew",
+        "Bangkaew Dog",
+        "Thai Bangkaew"
+      ]
+    },
+    {
+      "name": "Thai Ridgeback",
+      "popularity": 1.3,
+      "aliases": [
+        "Mah Thai Lang Ahn",
+        "Siamese ridgeback",
+        "Thai Lang-An",
+        "Thai Ridgeback Dog",
+        "Thai ridgebag dog"
+      ]
+    },
+    {
+      "name": "Tibetan Kyi Apso",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Tibetan Mastiff",
+      "popularity": 4.4,
+      "aliases": [
+        "Bhote Kukkur",
+        "Bhotekukur",
+        "Do-Khyi",
+        "Himalayan mastiff",
+        "Tibetan wolfhound",
+        "Tibetian dog",
+        "Tibetian mastiff",
+        "Zang Ao",
+        "Zangao"
+      ]
+    },
+    {
+      "name": "Tibetan Spaniel",
+      "popularity": 2,
+      "aliases": [
+        "Tibetian Spaniel"
+      ]
+    },
+    {
+      "name": "Tibetan Terrier",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Tonya Finosu",
+      "popularity": 0.3,
+      "aliases": [
+        "Fino of Tonya",
+        "Kobi"
+      ]
+    },
+    {
+      "name": "Tornjak",
+      "popularity": 0.9,
+      "aliases": [
+        "Bosanski Tornjak",
+        "Bosnian Mountain Dog",
+        "Bosnian Shepard",
+        "Bosnian Tornjak"
+      ]
+    },
+    {
+      "name": "Tosa",
+      "popularity": 1.3,
+      "aliases": [
+        "Japanese Fighting Dog",
+        "Japanese Mastiff",
+        "Japanese Tosa",
+        "Tosa dog",
+        "Tosa Fighting Dog",
+        "Tosa Inu",
+        "Tosa Ken",
+        "Tosa Token"
+      ]
+    },
+    {
+      "name": "Toy Fox Terrier",
+      "popularity": 5.5,
+      "aliases": [
+        "American Toy Terrier",
+        "Fox Terrier Toy"
+      ]
+    },
+    {
+      "name": "Toy Manchester Terrier",
+      "popularity": 0.7,
+      "aliases": [
+        "Manchester Terrier (Toy)"
+      ]
+    },
+    {
+      "name": "Transylvanian Hound",
+      "popularity": 1.7,
+      "aliases": [
+        "Erdélyi Kopó",
+        "Hungarian Hound",
+        "Transylvania Hound",
+        "Transylvanian Bloodhound",
+        "Transylvanian Scenthound"
+      ]
+    },
+    {
+      "name": "Treeing Cur",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Treeing Feist",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Treeing Tennessee Brindle",
+      "popularity": 1.5,
+      "aliases": [
+        "Tennessee Treeing Brindle"
+      ]
+    },
+    {
+      "name": "Treeing Walker Coonhound",
+      "popularity": 2.2,
+      "aliases": [
+        "Treeing Walker",
+        "Treeing walker coonhounds",
+        "TWC",
+        "Walker hound"
+      ]
+    },
+    {
+      "name": "Trigg Hound",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Tyrolean Hound",
+      "popularity": 0.8,
+      "aliases": [
+        "Tiroler Bracke"
+      ]
+    },
+    {
+      "name": "Valdueza",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Valencian Terrier",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Veadeiro Pampeano",
+      "popularity": 0.3,
+      "aliases": [
+        "Gaucho deer-hound",
+        "Pampas Deerhound",
+        "Pampeano Deer-hound"
+      ]
+    },
+    {
+      "name": "Vikhan",
+      "popularity": 0.6,
+      "aliases": [
+        "Vikhan Sheepdog"
+      ]
+    },
+    {
+      "name": "Villano de Las Encartaciones",
+      "popularity": 0.9,
+      "aliases": [
+        "Villano de carranza"
+      ]
+    },
+    {
+      "name": "Villanuco de Las Encartaciones",
+      "popularity": 0.6,
+      "aliases": [
+        "Basque Ratter",
+        "Enkarterriko billanuko",
+        "Ratonero Basco"
+      ]
+    },
+    {
+      "name": "Vizsla",
+      "popularity": 19.6,
+      "aliases": [
+        "Hungarian pointer",
+        "Hungarian Viszla",
+        "Hungarian vizsla",
+        "Magyar vizsla",
+        "Viszla",
+        "Vizla",
+        "Vizslak"
+      ]
+    },
+    {
+      "name": "Volkosob",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Volpino Italiano",
+      "popularity": 1.1,
+      "aliases": [
+        "Italian Volpino"
+      ]
+    },
+    {
+      "name": "Weimaraner",
+      "popularity": 24.6,
+      "aliases": [
+        "Braco de Weimar",
+        "Braque de Weimar",
+        "Grey Ghost",
+        "Weimarama",
+        "Weimaramar",
+        "Weimarana",
+        "Weimaranar",
+        "Weimaraners",
+        "Weimararner",
+        "Weimarener",
+        "Weimeraner",
+        "Weimerarner",
+        "Wiemaraner",
+        "Wiemararner",
+        "Wiemeraner",
+        "Wiemerarner"
+      ]
+    },
+    {
+      "name": "Welsh Hound",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Welsh Sheepdog",
+      "popularity": 0.9,
+      "aliases": [
+        "Welsh Collie"
+      ]
+    },
+    {
+      "name": "Welsh Springer Spaniel",
+      "popularity": 2.1,
+      "aliases": [
+        "Welsh cocker spaniel",
+        "Welsh spaniel",
+        "Welsh springer"
+      ]
+    },
+    {
+      "name": "Welsh Terrier",
+      "popularity": 2,
+      "aliases": []
+    },
+    {
+      "name": "West Country Harrier",
+      "popularity": 0.3,
+      "aliases": [
+        "Somerset Harrier"
+      ]
+    },
+    {
+      "name": "West Highland White Terrier",
+      "popularity": 14.2,
+      "aliases": [
+        "Highland White Terrier",
+        "Poltalloch Terrier",
+        "Poltallock Terrier",
+        "Roseneath Terrier",
+        "West Highland Terrier",
+        "West Highland White Terriers",
+        "West highland white terriors",
+        "Westie"
+      ]
+    },
+    {
+      "name": "West Siberian Laika",
+      "popularity": 0.5,
+      "aliases": [
+        "Zapadno-Sibirskaïa Laïka"
+      ]
+    },
+    {
+      "name": "Westphalian Dachsbracke",
+      "popularity": 0.2,
+      "aliases": [
+        "Westfälische Dachsbracke"
+      ]
+    },
+    {
+      "name": "Wetterhoun",
+      "popularity": 1.6,
+      "aliases": [
+        "Dutch Spaniel",
+        "Dutch Spaniels",
+        "Dutch Water Dog",
+        "Frisian water dog",
+        "Otterhoun"
+      ]
+    },
+    {
+      "name": "Whippet",
+      "popularity": 20.3,
+      "aliases": [
+        "English Whippet",
+        "Snap dog",
+        "Whippets",
+        "Wippet"
+      ]
+    },
+    {
+      "name": "White Shepherd",
+      "popularity": 0.6,
+      "aliases": [
+        "American White Shepherd",
+        "Berger Blanc Swiss",
+        "Snowy Shepherd",
+        "Weisse Schaeferhunde",
+        "Weisse Schaferhunde",
+        "Weisser Schweizer Schaeferhund",
+        "Weisser Schweizer Schäferhund",
+        "Weiße Schäferhunde",
+        "White Canadian Shepherd",
+        "White German Shepard",
+        "White german shepherd",
+        "White German Shepherd Dog",
+        "White Shepherd Dog"
+      ]
+    },
+    {
+      "name": "White Swiss Shepherd Dog",
+      "popularity": 0.2,
+      "aliases": [
+        "Berger Blanc Suisse",
+        "Swiss Shepherd",
+        "White swiss shepherd"
+      ]
+    },
+    {
+      "name": "Wire Fox Terrier",
+      "popularity": 6.1,
+      "aliases": [
+        "Fox Terrier Wire",
+        "Shaggy Fox Terrier",
+        "Wire Hair Fox Terrier",
+        "Wire-Haired Fox Terrier",
+        "Wired Fox Terrier",
+        "Wirehair Fox Terrier",
+        "Wirehaired Fox Terrier",
+        "Wirehaired Terrier"
+      ]
+    },
+    {
+      "name": "Wirehaired Pointing Griffon",
+      "popularity": 2.1,
+      "aliases": [
+        "French Wire-haired Pointing Griffon",
+        "French Wirehaired Pointing Griffon",
+        "Griffon Korthals",
+        "Korthals Griffon",
+        "Wire-haired Pointing Griffon"
+      ]
+    },
+    {
+      "name": "Wirehaired Vizsla",
+      "popularity": 1.3,
+      "aliases": [
+        "Drotzörü Magyar Vizsla",
+        "Hungarian Wirehaired Vizsla",
+        "Wire-haired Vizsla",
+        "Wirehaired Hungarian Vizsla"
+      ]
+    },
+    {
+      "name": "Xiasi Dog",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Xigou",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Xoloitzcuintle",
+      "popularity": 1.4,
+      "aliases": [
+        "Mexican Hairless",
+        "Mexican Hairless Dog",
+        "Tepeizeuintli",
+        "Xolo",
+        "Xoloitzcuintles",
+        "Xoloitzcuintli",
+        "Xoloitzquintle",
+        "Xoloizcuintles",
+        "Xoloizcuintli"
+      ]
+    },
+    {
+      "name": "Yakutian Laika",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Yorkshire Terrier",
+      "popularity": 66.4,
+      "aliases": [
+        "Brown Yorkie",
+        "Brown Yorkshire Terrier",
+        "Chocolate yorkie",
+        "Chocolate Yorkshire Terrier",
+        "Red Yorkie",
+        "Red Yorkshire Terrier",
+        "Scottish broken-haired terrier",
+        "Yorkie",
+        "Yorkie dog",
+        "Yorkie Terrier",
+        "Yorkie Terriers",
+        "Yorkshi terrier",
+        "Yorkshire Terriers",
+        "Yorkshire terrior",
+        "Yorkshire terrirs"
+      ]
+    },
+    {
+      "name": "Zerdava",
+      "popularity": 0.6,
+      "aliases": [
+        "Kapi Kopegi",
+        "Zerdeva"
+      ]
+    },
+    {
+      "name": "Český Fousek",
+      "popularity": 0.4,
+      "aliases": [
+        "Bohemian Wirehaired Griffon",
+        "Bohemian Wirehaired Pointer",
+        "Bohemian Wirehaired Pointing Griffon",
+        "Cesky Fouska"
+      ]
+    },
+    {
+      "name": "Šarplaninac",
+      "popularity": 0.6,
+      "aliases": [
+        "Charplaninatz",
+        "Qen i Sharrit",
+        "Sarac",
+        "Sarko",
+        "Sarplaninec",
+        "Serbian Shepherd Dog",
+        "Shar Mountain Dog",
+        "Sharko",
+        "Sharplanina",
+        "Sharplaninac",
+        "Sharplaninats",
+        "Sharplaninatz",
+        "Sharplaninec",
+        "Sharplaninets",
+        "Sharplaninetz",
+        "Sharr dog",
+        "Sharr Mountain Dog",
+        "Sharrplaninatz",
+        "Shepherd Dog Sar Planina",
+        "Shepherd Dog Shar Planina",
+        "Shepherd Dog Sharplanina",
+        "Shepherd Dog Šarplanina",
+        "Yugoslavian Shepherd Dog",
+        "Šar Mountain Dog",
+        "Šarec"
+      ]
+    }
+  ],
+  "ambiguous": [
+    {
+      "alias": "cocker spaniel",
+      "options": [
+        "American Cocker Spaniel",
+        "English Cocker Spaniel"
+      ]
+    },
+    {
+      "alias": "collie",
+      "options": [
+        "Rough Collie",
+        "Smooth Collie"
+      ]
+    },
+    {
+      "alias": "segugio italiano",
+      "options": [
+        "Segugio Italiano a Pelo Forte",
+        "Segugio Italiano a Pelo Raso"
+      ]
+    },
+    {
+      "alias": "tazi",
+      "options": [
+        "Afghan Hound",
+        "Kazakh Tazy"
+      ]
+    },
+    {
+      "alias": "anatolian mastiff",
+      "options": [
+        "Aksaray Malaklisi",
+        "Kangal Shepherd Dog"
+      ]
+    },
+    {
+      "alias": "bully dog",
+      "options": [
+        "American Bully",
+        "Bully Kutta"
+      ]
+    },
+    {
+      "alias": "belgian shepherd malinois",
+      "options": [
+        "Belgian Malinois",
+        "Belgian Shepherd"
+      ]
+    },
+    {
+      "alias": "florida cracker cur",
+      "options": [
+        "Black Mouth Cur",
+        "Florida Brown Dog"
+      ]
+    },
+    {
+      "alias": "italian mastiff",
+      "options": [
+        "Cane Corso",
+        "Neapolitan Mastiff"
+      ]
+    },
+    {
+      "alias": "portuguese watch dog",
+      "options": [
+        "Castro Laboreiro Dog",
+        "Rafeiro do Alentejo"
+      ]
+    },
+    {
+      "alias": "english toy spaniel",
+      "options": [
+        "Continental Toy Spaniel",
+        "King Charles Spaniel"
+      ]
+    },
+    {
+      "alias": "russian setter",
+      "options": [
+        "English Setter",
+        "Wirehaired Pointing Griffon"
+      ]
+    },
+    {
+      "alias": "kinnaur sheepdog",
+      "options": [
+        "Himalayan Sheepdog",
+        "Tibetan Kyi Apso"
+      ]
+    },
+    {
+      "alias": "setter",
+      "options": [
+        "Irish Red and White Setter",
+        "Irish Setter"
+      ]
+    },
+    {
+      "alias": "karaman",
+      "options": [
+        "Macedonian Shepherd Dog",
+        "Šarplaninac"
+      ]
+    },
+    {
+      "alias": "macedonian karaman",
+      "options": [
+        "Macedonian Shepherd Dog",
+        "Šarplaninac"
+      ]
+    }
+  ]
+}

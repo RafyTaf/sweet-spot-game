@@ -1,0 +1,1490 @@
+{
+  "id": "cities",
+  "title": "World Cities",
+  "prompt": "Name a world city",
+  "subtitle": "271 capitals & major cities worldwide",
+  "icon": "🏙️",
+  "entries": [
+    {
+      "name": "New York",
+      "popularity": 95.6,
+      "aliases": [
+        "New York City",
+        "NYC"
+      ]
+    },
+    {
+      "name": "London",
+      "popularity": 94.1,
+      "aliases": []
+    },
+    {
+      "name": "Paris",
+      "popularity": 93.4,
+      "aliases": []
+    },
+    {
+      "name": "Tokyo",
+      "popularity": 91.8,
+      "aliases": []
+    },
+    {
+      "name": "Los Angeles",
+      "popularity": 88.2,
+      "aliases": [
+        "LA"
+      ]
+    },
+    {
+      "name": "Rome",
+      "popularity": 86.5,
+      "aliases": [
+        "Roma"
+      ]
+    },
+    {
+      "name": "Chicago",
+      "popularity": 83.4,
+      "aliases": []
+    },
+    {
+      "name": "Sydney",
+      "popularity": 81.9,
+      "aliases": []
+    },
+    {
+      "name": "Berlin",
+      "popularity": 80.2,
+      "aliases": []
+    },
+    {
+      "name": "Beijing",
+      "popularity": 78.6,
+      "aliases": [
+        "Peking"
+      ]
+    },
+    {
+      "name": "Dubai",
+      "popularity": 77.4,
+      "aliases": []
+    },
+    {
+      "name": "Miami",
+      "popularity": 75.8,
+      "aliases": []
+    },
+    {
+      "name": "Madrid",
+      "popularity": 74.2,
+      "aliases": []
+    },
+    {
+      "name": "Barcelona",
+      "popularity": 73.1,
+      "aliases": []
+    },
+    {
+      "name": "Toronto",
+      "popularity": 71.5,
+      "aliases": []
+    },
+    {
+      "name": "Moscow",
+      "popularity": 70.4,
+      "aliases": []
+    },
+    {
+      "name": "Cairo",
+      "popularity": 68.9,
+      "aliases": []
+    },
+    {
+      "name": "Amsterdam",
+      "popularity": 67.3,
+      "aliases": []
+    },
+    {
+      "name": "Seoul",
+      "popularity": 66.1,
+      "aliases": []
+    },
+    {
+      "name": "Hong Kong",
+      "popularity": 64.8,
+      "aliases": []
+    },
+    {
+      "name": "San Francisco",
+      "popularity": 63.5,
+      "aliases": [
+        "SF"
+      ]
+    },
+    {
+      "name": "Las Vegas",
+      "popularity": 62.1,
+      "aliases": [
+        "Vegas"
+      ]
+    },
+    {
+      "name": "Rio de Janeiro",
+      "popularity": 60.8,
+      "aliases": [
+        "Rio"
+      ]
+    },
+    {
+      "name": "Athens",
+      "popularity": 58.6,
+      "aliases": []
+    },
+    {
+      "name": "Istanbul",
+      "popularity": 57.2,
+      "aliases": [
+        "Constantinople"
+      ]
+    },
+    {
+      "name": "Shanghai",
+      "popularity": 55.9,
+      "aliases": []
+    },
+    {
+      "name": "Mexico City",
+      "popularity": 54.4,
+      "aliases": [
+        "CDMX"
+      ]
+    },
+    {
+      "name": "Boston",
+      "popularity": 53.1,
+      "aliases": []
+    },
+    {
+      "name": "Seattle",
+      "popularity": 51.8,
+      "aliases": []
+    },
+    {
+      "name": "Washington, D.C.",
+      "popularity": 50.5,
+      "aliases": [
+        "Washington DC",
+        "Washington",
+        "DC"
+      ]
+    },
+    {
+      "name": "Bangkok",
+      "popularity": 49.2,
+      "aliases": []
+    },
+    {
+      "name": "Singapore",
+      "popularity": 48,
+      "aliases": []
+    },
+    {
+      "name": "Dublin",
+      "popularity": 46.8,
+      "aliases": []
+    },
+    {
+      "name": "Venice",
+      "popularity": 45.6,
+      "aliases": [
+        "Venezia"
+      ]
+    },
+    {
+      "name": "Milan",
+      "popularity": 44.3,
+      "aliases": [
+        "Milano"
+      ]
+    },
+    {
+      "name": "Mumbai",
+      "popularity": 43.1,
+      "aliases": [
+        "Bombay"
+      ]
+    },
+    {
+      "name": "New Delhi",
+      "popularity": 42,
+      "aliases": [
+        "Delhi"
+      ]
+    },
+    {
+      "name": "Buenos Aires",
+      "popularity": 40.9,
+      "aliases": []
+    },
+    {
+      "name": "São Paulo",
+      "popularity": 39.8,
+      "aliases": [
+        "Sao Paulo"
+      ]
+    },
+    {
+      "name": "Vienna",
+      "popularity": 38.7,
+      "aliases": [
+        "Wien"
+      ]
+    },
+    {
+      "name": "Montreal",
+      "popularity": 37.5,
+      "aliases": [
+        "Montréal"
+      ]
+    },
+    {
+      "name": "Vancouver",
+      "popularity": 36.4,
+      "aliases": []
+    },
+    {
+      "name": "Houston",
+      "popularity": 35.3,
+      "aliases": []
+    },
+    {
+      "name": "Dallas",
+      "popularity": 34.2,
+      "aliases": []
+    },
+    {
+      "name": "Atlanta",
+      "popularity": 33.4,
+      "aliases": []
+    },
+    {
+      "name": "Philadelphia",
+      "popularity": 32.5,
+      "aliases": [
+        "Philly"
+      ]
+    },
+    {
+      "name": "Denver",
+      "popularity": 31.6,
+      "aliases": []
+    },
+    {
+      "name": "Austin",
+      "popularity": 30.8,
+      "aliases": []
+    },
+    {
+      "name": "Phoenix",
+      "popularity": 29.9,
+      "aliases": []
+    },
+    {
+      "name": "San Diego",
+      "popularity": 29.2,
+      "aliases": []
+    },
+    {
+      "name": "Orlando",
+      "popularity": 28.5,
+      "aliases": []
+    },
+    {
+      "name": "New Orleans",
+      "popularity": 27.8,
+      "aliases": [
+        "NOLA"
+      ]
+    },
+    {
+      "name": "Melbourne",
+      "popularity": 27.1,
+      "aliases": []
+    },
+    {
+      "name": "Florence",
+      "popularity": 26.4,
+      "aliases": [
+        "Firenze"
+      ]
+    },
+    {
+      "name": "Prague",
+      "popularity": 25.2,
+      "aliases": [
+        "Praha"
+      ]
+    },
+    {
+      "name": "Lisbon",
+      "popularity": 24.5,
+      "aliases": [
+        "Lisboa"
+      ]
+    },
+    {
+      "name": "Munich",
+      "popularity": 23.8,
+      "aliases": [
+        "München"
+      ]
+    },
+    {
+      "name": "Stockholm",
+      "popularity": 23.1,
+      "aliases": []
+    },
+    {
+      "name": "Copenhagen",
+      "popularity": 22.4,
+      "aliases": [
+        "København"
+      ]
+    },
+    {
+      "name": "Zurich",
+      "popularity": 21.8,
+      "aliases": [
+        "Zürich"
+      ]
+    },
+    {
+      "name": "Geneva",
+      "popularity": 21.2,
+      "aliases": [
+        "Genève"
+      ]
+    },
+    {
+      "name": "Brussels",
+      "popularity": 20.6,
+      "aliases": [
+        "Bruxelles"
+      ]
+    },
+    {
+      "name": "Budapest",
+      "popularity": 20,
+      "aliases": []
+    },
+    {
+      "name": "Warsaw",
+      "popularity": 19.4,
+      "aliases": [
+        "Warszawa"
+      ]
+    },
+    {
+      "name": "Oslo",
+      "popularity": 18.8,
+      "aliases": []
+    },
+    {
+      "name": "Helsinki",
+      "popularity": 18.2,
+      "aliases": []
+    },
+    {
+      "name": "Reykjavik",
+      "popularity": 17.6,
+      "aliases": [
+        "Reykjavík"
+      ]
+    },
+    {
+      "name": "Edinburgh",
+      "popularity": 17.1,
+      "aliases": []
+    },
+    {
+      "name": "Manchester",
+      "popularity": 16.6,
+      "aliases": []
+    },
+    {
+      "name": "Liverpool",
+      "popularity": 16.1,
+      "aliases": []
+    },
+    {
+      "name": "Kyoto",
+      "popularity": 15.6,
+      "aliases": []
+    },
+    {
+      "name": "Osaka",
+      "popularity": 15.1,
+      "aliases": []
+    },
+    {
+      "name": "Cape Town",
+      "popularity": 14.7,
+      "aliases": []
+    },
+    {
+      "name": "Johannesburg",
+      "popularity": 14.2,
+      "aliases": [
+        "Joburg"
+      ]
+    },
+    {
+      "name": "Nairobi",
+      "popularity": 13.8,
+      "aliases": []
+    },
+    {
+      "name": "Jerusalem",
+      "popularity": 13.4,
+      "aliases": []
+    },
+    {
+      "name": "Tel Aviv",
+      "popularity": 13,
+      "aliases": []
+    },
+    {
+      "name": "Lima",
+      "popularity": 12.6,
+      "aliases": []
+    },
+    {
+      "name": "Santiago",
+      "popularity": 12.2,
+      "aliases": []
+    },
+    {
+      "name": "Bogotá",
+      "popularity": 11.8,
+      "aliases": [
+        "Bogota"
+      ]
+    },
+    {
+      "name": "Havana",
+      "popularity": 11.4,
+      "aliases": [
+        "La Habana"
+      ]
+    },
+    {
+      "name": "Manila",
+      "popularity": 11.1,
+      "aliases": []
+    },
+    {
+      "name": "Jakarta",
+      "popularity": 10.7,
+      "aliases": []
+    },
+    {
+      "name": "Hanoi",
+      "popularity": 10.4,
+      "aliases": []
+    },
+    {
+      "name": "Ho Chi Minh City",
+      "popularity": 10.1,
+      "aliases": [
+        "Saigon"
+      ]
+    },
+    {
+      "name": "Kuala Lumpur",
+      "popularity": 9.8,
+      "aliases": [
+        "KL"
+      ]
+    },
+    {
+      "name": "Taipei",
+      "popularity": 9.5,
+      "aliases": []
+    },
+    {
+      "name": "Auckland",
+      "popularity": 9.2,
+      "aliases": []
+    },
+    {
+      "name": "Wellington",
+      "popularity": 8.9,
+      "aliases": []
+    },
+    {
+      "name": "Brisbane",
+      "popularity": 8.6,
+      "aliases": []
+    },
+    {
+      "name": "Perth",
+      "popularity": 8.3,
+      "aliases": []
+    },
+    {
+      "name": "Ottawa",
+      "popularity": 8,
+      "aliases": []
+    },
+    {
+      "name": "Calgary",
+      "popularity": 7.7,
+      "aliases": []
+    },
+    {
+      "name": "Detroit",
+      "popularity": 9.6,
+      "aliases": []
+    },
+    {
+      "name": "Minneapolis",
+      "popularity": 8.8,
+      "aliases": []
+    },
+    {
+      "name": "Portland",
+      "popularity": 9.3,
+      "aliases": []
+    },
+    {
+      "name": "Nashville",
+      "popularity": 9.1,
+      "aliases": []
+    },
+    {
+      "name": "Honolulu",
+      "popularity": 9.4,
+      "aliases": []
+    },
+    {
+      "name": "Naples",
+      "popularity": 8.5,
+      "aliases": [
+        "Napoli"
+      ]
+    },
+    {
+      "name": "Seville",
+      "popularity": 7.9,
+      "aliases": [
+        "Sevilla"
+      ]
+    },
+    {
+      "name": "Valencia",
+      "popularity": 7.6,
+      "aliases": []
+    },
+    {
+      "name": "Porto",
+      "popularity": 7.4,
+      "aliases": []
+    },
+    {
+      "name": "Lyon",
+      "popularity": 7.2,
+      "aliases": []
+    },
+    {
+      "name": "Marseille",
+      "popularity": 7,
+      "aliases": []
+    },
+    {
+      "name": "Nice",
+      "popularity": 6.8,
+      "aliases": []
+    },
+    {
+      "name": "Frankfurt",
+      "popularity": 7.5,
+      "aliases": []
+    },
+    {
+      "name": "Hamburg",
+      "popularity": 7.1,
+      "aliases": []
+    },
+    {
+      "name": "Cologne",
+      "popularity": 6.6,
+      "aliases": [
+        "Köln"
+      ]
+    },
+    {
+      "name": "Krakow",
+      "popularity": 6.4,
+      "aliases": [
+        "Kraków",
+        "Cracow"
+      ]
+    },
+    {
+      "name": "Bucharest",
+      "popularity": 6.2,
+      "aliases": []
+    },
+    {
+      "name": "Sofia",
+      "popularity": 6,
+      "aliases": []
+    },
+    {
+      "name": "Belgrade",
+      "popularity": 5.8,
+      "aliases": []
+    },
+    {
+      "name": "Zagreb",
+      "popularity": 5.6,
+      "aliases": []
+    },
+    {
+      "name": "Dubrovnik",
+      "popularity": 5.5,
+      "aliases": []
+    },
+    {
+      "name": "Kyiv",
+      "popularity": 6.9,
+      "aliases": [
+        "Kiev"
+      ]
+    },
+    {
+      "name": "Saint Petersburg",
+      "popularity": 7.3,
+      "aliases": [
+        "St Petersburg",
+        "Leningrad"
+      ]
+    },
+    {
+      "name": "Casablanca",
+      "popularity": 6.7,
+      "aliases": []
+    },
+    {
+      "name": "Marrakech",
+      "popularity": 6.5,
+      "aliases": [
+        "Marrakesh"
+      ]
+    },
+    {
+      "name": "Lagos",
+      "popularity": 6.3,
+      "aliases": []
+    },
+    {
+      "name": "Accra",
+      "popularity": 5.4,
+      "aliases": []
+    },
+    {
+      "name": "Addis Ababa",
+      "popularity": 5.2,
+      "aliases": []
+    },
+    {
+      "name": "Riyadh",
+      "popularity": 6.1,
+      "aliases": []
+    },
+    {
+      "name": "Doha",
+      "popularity": 5.9,
+      "aliases": []
+    },
+    {
+      "name": "Abu Dhabi",
+      "popularity": 6.4,
+      "aliases": []
+    },
+    {
+      "name": "Amman",
+      "popularity": 5.1,
+      "aliases": []
+    },
+    {
+      "name": "Beirut",
+      "popularity": 5.7,
+      "aliases": []
+    },
+    {
+      "name": "Tehran",
+      "popularity": 6.2,
+      "aliases": []
+    },
+    {
+      "name": "Baghdad",
+      "popularity": 6,
+      "aliases": []
+    },
+    {
+      "name": "Karachi",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Lahore",
+      "popularity": 4.9,
+      "aliases": []
+    },
+    {
+      "name": "Islamabad",
+      "popularity": 5,
+      "aliases": []
+    },
+    {
+      "name": "Dhaka",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "Kathmandu",
+      "popularity": 5.6,
+      "aliases": []
+    },
+    {
+      "name": "Colombo",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "Bengaluru",
+      "popularity": 5.5,
+      "aliases": [
+        "Bangalore"
+      ]
+    },
+    {
+      "name": "Kolkata",
+      "popularity": 5.2,
+      "aliases": [
+        "Calcutta"
+      ]
+    },
+    {
+      "name": "Chennai",
+      "popularity": 4.6,
+      "aliases": [
+        "Madras"
+      ]
+    },
+    {
+      "name": "Hyderabad",
+      "popularity": 4.5,
+      "aliases": []
+    },
+    {
+      "name": "Shenzhen",
+      "popularity": 5.4,
+      "aliases": []
+    },
+    {
+      "name": "Guangzhou",
+      "popularity": 5.1,
+      "aliases": [
+        "Canton"
+      ]
+    },
+    {
+      "name": "Chengdu",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "Busan",
+      "popularity": 5,
+      "aliases": []
+    },
+    {
+      "name": "Cancun",
+      "popularity": 6.8,
+      "aliases": [
+        "Cancún"
+      ]
+    },
+    {
+      "name": "Guadalajara",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Monterrey",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "Medellín",
+      "popularity": 5.2,
+      "aliases": [
+        "Medellin"
+      ]
+    },
+    {
+      "name": "Cartagena",
+      "popularity": 4.9,
+      "aliases": []
+    },
+    {
+      "name": "Quito",
+      "popularity": 4.6,
+      "aliases": []
+    },
+    {
+      "name": "Montevideo",
+      "popularity": 4.5,
+      "aliases": []
+    },
+    {
+      "name": "Caracas",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "San Jose",
+      "popularity": 5.1,
+      "aliases": [
+        "San José"
+      ]
+    },
+    {
+      "name": "Panama City",
+      "popularity": 5,
+      "aliases": []
+    },
+    {
+      "name": "Kingston",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "San Juan",
+      "popularity": 5.4,
+      "aliases": []
+    },
+    {
+      "name": "Santo Domingo",
+      "popularity": 4.6,
+      "aliases": []
+    },
+    {
+      "name": "Glasgow",
+      "popularity": 5.9,
+      "aliases": []
+    },
+    {
+      "name": "Birmingham",
+      "popularity": 5.5,
+      "aliases": []
+    },
+    {
+      "name": "Belfast",
+      "popularity": 5.2,
+      "aliases": []
+    },
+    {
+      "name": "Cardiff",
+      "popularity": 4.9,
+      "aliases": []
+    },
+    {
+      "name": "Rotterdam",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Antwerp",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "Salzburg",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "Basel",
+      "popularity": 4.4,
+      "aliases": []
+    },
+    {
+      "name": "Bern",
+      "popularity": 4.5,
+      "aliases": [
+        "Berne"
+      ]
+    },
+    {
+      "name": "Gothenburg",
+      "popularity": 4.3,
+      "aliases": []
+    },
+    {
+      "name": "Tallinn",
+      "popularity": 4.2,
+      "aliases": []
+    },
+    {
+      "name": "Riga",
+      "popularity": 4.1,
+      "aliases": []
+    },
+    {
+      "name": "Vilnius",
+      "popularity": 4,
+      "aliases": []
+    },
+    {
+      "name": "Bratislava",
+      "popularity": 3.8,
+      "aliases": []
+    },
+    {
+      "name": "Ljubljana",
+      "popularity": 3.7,
+      "aliases": []
+    },
+    {
+      "name": "Sarajevo",
+      "popularity": 3.6,
+      "aliases": []
+    },
+    {
+      "name": "Tirana",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Skopje",
+      "popularity": 3.1,
+      "aliases": []
+    },
+    {
+      "name": "Podgorica",
+      "popularity": 2.6,
+      "aliases": []
+    },
+    {
+      "name": "Chisinau",
+      "popularity": 2.2,
+      "aliases": [
+        "Chișinău"
+      ]
+    },
+    {
+      "name": "Minsk",
+      "popularity": 3.5,
+      "aliases": []
+    },
+    {
+      "name": "Tbilisi",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Yerevan",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Baku",
+      "popularity": 3.3,
+      "aliases": []
+    },
+    {
+      "name": "Almaty",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Astana",
+      "popularity": 2.9,
+      "aliases": [
+        "Nur-Sultan"
+      ]
+    },
+    {
+      "name": "Tashkent",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Samarkand",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Bishkek",
+      "popularity": 2,
+      "aliases": []
+    },
+    {
+      "name": "Dushanbe",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Ashgabat",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Ulaanbaatar",
+      "popularity": 2.5,
+      "aliases": [
+        "Ulan Bator"
+      ]
+    },
+    {
+      "name": "Phnom Penh",
+      "popularity": 3.3,
+      "aliases": []
+    },
+    {
+      "name": "Vientiane",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "Yangon",
+      "popularity": 2.8,
+      "aliases": [
+        "Rangoon"
+      ]
+    },
+    {
+      "name": "Naypyidaw",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Pyongyang",
+      "popularity": 3.9,
+      "aliases": []
+    },
+    {
+      "name": "Kabul",
+      "popularity": 3.8,
+      "aliases": []
+    },
+    {
+      "name": "Damascus",
+      "popularity": 3.5,
+      "aliases": []
+    },
+    {
+      "name": "Muscat",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Kuwait City",
+      "popularity": 3.1,
+      "aliases": []
+    },
+    {
+      "name": "Manama",
+      "popularity": 2.3,
+      "aliases": []
+    },
+    {
+      "name": "Sanaa",
+      "popularity": 1.9,
+      "aliases": [
+        "Sana'a"
+      ]
+    },
+    {
+      "name": "Algiers",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Tunis",
+      "popularity": 3,
+      "aliases": []
+    },
+    {
+      "name": "Tripoli",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Khartoum",
+      "popularity": 2.6,
+      "aliases": []
+    },
+    {
+      "name": "Dakar",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Abidjan",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Kinshasa",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Luanda",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "Kampala",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Kigali",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Dar es Salaam",
+      "popularity": 2.3,
+      "aliases": []
+    },
+    {
+      "name": "Harare",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Lusaka",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Gaborone",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Windhoek",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Maputo",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Antananarivo",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Timbuktu",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Bamako",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Niamey",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "N'Djamena",
+      "popularity": 1,
+      "aliases": [
+        "Ndjamena"
+      ]
+    },
+    {
+      "name": "Nouakchott",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Ouagadougou",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Conakry",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Freetown",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Monrovia",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Abuja",
+      "popularity": 2.3,
+      "aliases": []
+    },
+    {
+      "name": "Yaoundé",
+      "popularity": 1.2,
+      "aliases": [
+        "Yaounde"
+      ]
+    },
+    {
+      "name": "Libreville",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Brazzaville",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Bujumbura",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Asmara",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Mogadishu",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Djibouti City",
+      "popularity": 1.2,
+      "aliases": []
+    },
+    {
+      "name": "La Paz",
+      "popularity": 3.3,
+      "aliases": []
+    },
+    {
+      "name": "Asunción",
+      "popularity": 2.1,
+      "aliases": [
+        "Asuncion"
+      ]
+    },
+    {
+      "name": "Georgetown",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Paramaribo",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Belmopan",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Tegucigalpa",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Managua",
+      "popularity": 2,
+      "aliases": []
+    },
+    {
+      "name": "San Salvador",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Guatemala City",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Port-au-Prince",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Nassau",
+      "popularity": 3.5,
+      "aliases": []
+    },
+    {
+      "name": "Bridgetown",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Port of Spain",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Suva",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Port Moresby",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Thimphu",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Malé",
+      "popularity": 1.5,
+      "aliases": [
+        "Male"
+      ]
+    },
+    {
+      "name": "Bandar Seri Begawan",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Dili",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Valletta",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Nicosia",
+      "popularity": 2.6,
+      "aliases": []
+    },
+    {
+      "name": "Tórshavn",
+      "popularity": 0.6,
+      "aliases": [
+        "Torshavn"
+      ]
+    },
+    {
+      "name": "Nuuk",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Vaduz",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Andorra la Vella",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "San Marino",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Port Louis",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Victoria",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Praia",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Mbabane",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Maseru",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Moroni",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Funafuti",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Palikir",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Tarawa",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Apia",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Nuku'alofa",
+      "popularity": 0.5,
+      "aliases": [
+        "Nukualofa"
+      ]
+    },
+    {
+      "name": "Honiara",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Port Vila",
+      "popularity": 0.6,
+      "aliases": []
+    }
+  ],
+  "ambiguous": []
+}

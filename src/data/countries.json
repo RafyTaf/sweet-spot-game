@@ -1,0 +1,2004 @@
+{
+  "id": "countries",
+  "title": "Countries",
+  "prompt": "Name a country",
+  "subtitle": "195 UN member & observer states",
+  "icon": "🌍",
+  "entries": [
+    {
+      "name": "Afghanistan",
+      "popularity": 18.9,
+      "aliases": [
+        "Affghanistan",
+        "Affghanisthan",
+        "Affghaunistan",
+        "Afghania",
+        "Afghanisthan",
+        "Afghaunistan",
+        "Afghaunistaun",
+        "Afġānistān",
+        "Islamic Republic of Afghanistan"
+      ]
+    },
+    {
+      "name": "Albania",
+      "popularity": 3.7,
+      "aliases": [
+        "People's Republic of Albania",
+        "People's Socialist Republic of Albania",
+        "Republic of Albania",
+        "Republika Popullore e Shqiperise",
+        "Republika Popullore Socialiste e Shqiperise",
+        "Shqipnia",
+        "Shqipëri",
+        "Shqipëria",
+        "Shqipërisë"
+      ]
+    },
+    {
+      "name": "Algeria",
+      "popularity": 2.2,
+      "aliases": [
+        "Algérie",
+        "Djazaïr",
+        "Dzayer",
+        "People's Democratic Republic of Algeria"
+      ]
+    },
+    {
+      "name": "Andorra",
+      "popularity": 2.4,
+      "aliases": [
+        "Principality of Andorra",
+        "Principality of the Valleys of Andorra",
+        "Principat d'Andorra"
+      ]
+    },
+    {
+      "name": "Angola",
+      "popularity": 1.5,
+      "aliases": [
+        "Ngola",
+        "Republic of Angola",
+        "República de Angola"
+      ]
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "popularity": 0.3,
+      "aliases": [
+        "Antigua-Barbuda"
+      ]
+    },
+    {
+      "name": "Argentina",
+      "popularity": 64.5,
+      "aliases": [
+        "Argentine Republic",
+        "Republic of Argentina",
+        "Republica Argentina"
+      ]
+    },
+    {
+      "name": "Armenia",
+      "popularity": 3.1,
+      "aliases": [
+        "Hayastan",
+        "Hayastani Hanrapetut’yun",
+        "Republic of Armenia"
+      ]
+    },
+    {
+      "name": "Australia",
+      "popularity": 79.5,
+      "aliases": [
+        "Aussieland",
+        "Commonwealth of Australia",
+        "Down Under",
+        "New Holland",
+        "New Hollandia",
+        "Nova Hollandia",
+        "Stralia",
+        "Straya",
+        "Stria"
+      ]
+    },
+    {
+      "name": "Austria",
+      "popularity": 34.1,
+      "aliases": [
+        "Oesterreich",
+        "Osterreich",
+        "Republic of Austria"
+      ]
+    },
+    {
+      "name": "Azerbaijan",
+      "popularity": 3,
+      "aliases": [
+        "Azərbaycan Respublikası",
+        "Republic of Azerbaijan"
+      ]
+    },
+    {
+      "name": "Bahamas",
+      "popularity": 4.8,
+      "aliases": [
+        "Bahama Islands",
+        "Bahamas, The",
+        "Commonwealth of The Bahamas"
+      ]
+    },
+    {
+      "name": "Bahrain",
+      "popularity": 2.2,
+      "aliases": [
+        "Bahrein Islands",
+        "Dawlat al-Bahrain",
+        "Kingdom of Bahrain",
+        "Mamlakat al-Baḥrayn"
+      ]
+    },
+    {
+      "name": "Bangladesh",
+      "popularity": 11.6,
+      "aliases": [
+        "Bangla Desh",
+        "Country of Bengal",
+        "Gônôprôjatôntri Bangladesh",
+        "Land of Bengal",
+        "People's Republic of Bangladesh"
+      ]
+    },
+    {
+      "name": "Barbados",
+      "popularity": 4.6,
+      "aliases": [
+        "BAR",
+        "Barbadoes"
+      ]
+    },
+    {
+      "name": "Belarus",
+      "popularity": 4,
+      "aliases": [
+        "Belorussia",
+        "Bielaruś",
+        "Bielorussia",
+        "Byeloruss",
+        "Byelorussia",
+        "Republic of Belarus",
+        "Respublika Belarus'",
+        "Respublika Bielaruś",
+        "White Russia",
+        "White Ruthenia"
+      ]
+    },
+    {
+      "name": "Belgium",
+      "popularity": 35.2,
+      "aliases": [
+        "Belgie",
+        "Belgien",
+        "Belgique",
+        "Kingdom of Belgium",
+        "Koninkrijk België",
+        "Königreich Belgien",
+        "Royaume de Belgique"
+      ]
+    },
+    {
+      "name": "Belize",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Benin",
+      "popularity": 1.4,
+      "aliases": [
+        "Republic of Benin",
+        "République du Bénin"
+      ]
+    },
+    {
+      "name": "Bhutan",
+      "popularity": 2.3,
+      "aliases": [
+        "BHU",
+        "Kingdom of Bhutan"
+      ]
+    },
+    {
+      "name": "Bolivia",
+      "popularity": 6.1,
+      "aliases": [
+        "Bolivia, Plurinational State of",
+        "Buliwya",
+        "Buliwya Mamallaqta",
+        "Estado Plurinacional de Bolivia",
+        "Plurinational State of Bolivia",
+        "Republic of Bolivia",
+        "Tetã Volívia",
+        "Wuliwya",
+        "Wuliwya Suyu"
+      ]
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "popularity": 3.8,
+      "aliases": [
+        "B&H",
+        "Bosnia and Hercegovina",
+        "Bosnia-Herzegovina"
+      ]
+    },
+    {
+      "name": "Botswana",
+      "popularity": 1.6,
+      "aliases": [
+        "Lefatshe la Botswana",
+        "Republic of Botswana"
+      ]
+    },
+    {
+      "name": "Brazil",
+      "popularity": 82.6,
+      "aliases": [
+        "Brasil",
+        "Federative Republic of Brazil",
+        "República Federativa do Brasil"
+      ]
+    },
+    {
+      "name": "Brunei",
+      "popularity": 0.7,
+      "aliases": [
+        "Brunei Darussalam",
+        "Nation of Brunei",
+        "Nation of Brunei, Abode of Peace",
+        "Nation of Brunei, the Abode of Peace",
+        "Negara Brunei Darussalam",
+        "the Abode of Peace"
+      ]
+    },
+    {
+      "name": "Bulgaria",
+      "popularity": 9.7,
+      "aliases": [
+        "Bulgarian Republic",
+        "Republic of Bulgaria"
+      ]
+    },
+    {
+      "name": "Burkina Faso",
+      "popularity": 1,
+      "aliases": [
+        "Republic of Burkina Faso"
+      ]
+    },
+    {
+      "name": "Burundi",
+      "popularity": 1.2,
+      "aliases": [
+        "Gouvernement du Burundi",
+        "Republic of Burundi",
+        "Republika y'Uburundi",
+        "République du Burundi"
+      ]
+    },
+    {
+      "name": "Cambodia",
+      "popularity": 10.4,
+      "aliases": [
+        "Camboya",
+        "Campuchia",
+        "Kambodzha",
+        "Kamboja",
+        "Kampuchea",
+        "Kingdom of Cambodia"
+      ]
+    },
+    {
+      "name": "Cameroon",
+      "popularity": 1.8,
+      "aliases": [
+        "Republic of Cameroon",
+        "République du Cameroun"
+      ]
+    },
+    {
+      "name": "Canada",
+      "popularity": 84.3,
+      "aliases": []
+    },
+    {
+      "name": "Cape Verde",
+      "popularity": 1.7,
+      "aliases": [
+        "Cabo Verde",
+        "Cape Verde Islands",
+        "Republic of Cabo Verde",
+        "Republic of Cape Verde",
+        "República de Cabo Verde"
+      ]
+    },
+    {
+      "name": "Central African Republic",
+      "popularity": 0.8,
+      "aliases": [
+        "Central Africa",
+        "République centrafricaine"
+      ]
+    },
+    {
+      "name": "Chad",
+      "popularity": 1.7,
+      "aliases": [
+        "CHA",
+        "Republic of Chad",
+        "République du Tchad",
+        "Tchad"
+      ]
+    },
+    {
+      "name": "Chile",
+      "popularity": 30.8,
+      "aliases": [
+        "CHI",
+        "Republic of Chile",
+        "República de Chile"
+      ]
+    },
+    {
+      "name": "China",
+      "popularity": 87.9,
+      "aliases": [
+        "China PR",
+        "Mainland China",
+        "People's Republic of China",
+        "PR China",
+        "PRC",
+        "Zhongguo",
+        "Zhonghua",
+        "Zhōnghuá Rénmín Gònghéguó"
+      ]
+    },
+    {
+      "name": "Colombia",
+      "popularity": 40.5,
+      "aliases": [
+        "Republic of Colombia",
+        "República de Colombia"
+      ]
+    },
+    {
+      "name": "Comoros",
+      "popularity": 1.2,
+      "aliases": [
+        "al-Ittiḥād al-Qumurī",
+        "Juzur al-Qamar",
+        "Juzur al-Qumur",
+        "Massiwa ya komori",
+        "ouvoimoja wakomori",
+        "Udzima wa Komori",
+        "Union des Comores",
+        "Union of the Comoros"
+      ]
+    },
+    {
+      "name": "Costa Rica",
+      "popularity": 16.7,
+      "aliases": [
+        "Republic of Costa Rica",
+        "República de Costa Rica"
+      ]
+    },
+    {
+      "name": "Croatia",
+      "popularity": 24.8,
+      "aliases": [
+        "Hrvatska",
+        "Republic of Croatia",
+        "Republika Hrvatska"
+      ]
+    },
+    {
+      "name": "Cuba",
+      "popularity": 29.1,
+      "aliases": [
+        "Republic of Cuba",
+        "República de Cuba"
+      ]
+    },
+    {
+      "name": "Cyprus",
+      "popularity": 6.9,
+      "aliases": [
+        "Greek Administration of Southern Cyprus",
+        "Greek Cypriot State",
+        "Kýpros",
+        "Kıbrıs",
+        "Kıbrıs Cumhuriyeti",
+        "Republic of Cyprus"
+      ]
+    },
+    {
+      "name": "Czechia",
+      "popularity": 24.1,
+      "aliases": [
+        "Czech Republic",
+        "Česko",
+        "Česká republika"
+      ]
+    },
+    {
+      "name": "Democratic Republic of the Congo",
+      "popularity": 1.5,
+      "aliases": [
+        "COD",
+        "Congo, the Democratic Republic of the",
+        "Congo-Kinshasa",
+        "Congo-Zaire",
+        "Dem. Rep. Congo",
+        "Dem. Republic of Congo",
+        "Dem. Republic of the Congo",
+        "Democratic Republic of Congo",
+        "DR Congo",
+        "DRC",
+        "Zaire"
+      ]
+    },
+    {
+      "name": "Denmark",
+      "popularity": 33.4,
+      "aliases": [
+        "Danish Commonwealth",
+        "Danish Realm",
+        "Danmark",
+        "Danmarkar Ríki",
+        "Danmarkip Naalagaaffik",
+        "Danmarks Rige",
+        "Kingdom of Denmark",
+        "Kongeriget Danmark",
+        "Kongsríki Danmarkar",
+        "Kunngeqarfik Danmarki",
+        "Realm of Denmark"
+      ]
+    },
+    {
+      "name": "Djibouti",
+      "popularity": 1.2,
+      "aliases": [
+        "Gabuuti",
+        "Gabuutih Ummuuno",
+        "Jabuuti",
+        "Jamhuuriyadda Jabuuti",
+        "Jībūtī",
+        "Republic of Djibouti",
+        "République de Djibouti"
+      ]
+    },
+    {
+      "name": "Dominica",
+      "popularity": 0.8,
+      "aliases": [
+        "Commonwealth of Dominica",
+        "Dominique",
+        "Island of Dominica",
+        "Wai'tu kubuli"
+      ]
+    },
+    {
+      "name": "Dominican Republic",
+      "popularity": 15.6,
+      "aliases": [
+        "Dominicana",
+        "DomRep",
+        "Republica Dominicana"
+      ]
+    },
+    {
+      "name": "Ecuador",
+      "popularity": 17.2,
+      "aliases": [
+        "Republic of Ecuador",
+        "Republic of Equator",
+        "Republic of the Equator",
+        "República del Ecuador",
+        "The Ecuadorian State"
+      ]
+    },
+    {
+      "name": "Egypt",
+      "popularity": 71.4,
+      "aliases": [
+        "Arab Rep. Egypt",
+        "Arab Republic of Egypt",
+        "Misr",
+        "Rep. Egypt",
+        "Republic of Egypt"
+      ]
+    },
+    {
+      "name": "El Salvador",
+      "popularity": 5.4,
+      "aliases": [
+        "ESA",
+        "Republic of El Salvador",
+        "República de El Salvador",
+        "Salvador"
+      ]
+    },
+    {
+      "name": "Equatorial Guinea",
+      "popularity": 1.1,
+      "aliases": [
+        "GEQ",
+        "Republic of Equatorial Guinea",
+        "República da Guiné Equatorial",
+        "República de Guinea Ecuatorial",
+        "République de Guinée équatoriale"
+      ]
+    },
+    {
+      "name": "Eritrea",
+      "popularity": 0.8,
+      "aliases": [
+        "Dawlat Iritriyá",
+        "Ertrā",
+        "Iritriyā",
+        "State of Eritrea"
+      ]
+    },
+    {
+      "name": "Estonia",
+      "popularity": 8.1,
+      "aliases": [
+        "Eesti",
+        "Eesti Vabariik",
+        "Estland",
+        "Republic of Estonia"
+      ]
+    },
+    {
+      "name": "Eswatini",
+      "popularity": 0.7,
+      "aliases": [
+        "Kingdom of Eswatini",
+        "Kingdom of Swaziland",
+        "Ngwane",
+        "Swatini",
+        "Swaziland",
+        "Umbuso weSwatini",
+        "weSwatini"
+      ]
+    },
+    {
+      "name": "Ethiopia",
+      "popularity": 12.9,
+      "aliases": [
+        "Federal Democratic Republic of Ethiopia"
+      ]
+    },
+    {
+      "name": "Fiji",
+      "popularity": 4.3,
+      "aliases": [
+        "Fijī Gaṇarājya",
+        "Matanitu ko Viti",
+        "Matanitu Tugalala o Viti",
+        "Republic of Fiji",
+        "Republic of the Fiji Islands",
+        "Viti"
+      ]
+    },
+    {
+      "name": "Finland",
+      "popularity": 32.2,
+      "aliases": [
+        "Finnia",
+        "Land of Thousand Lakes",
+        "Republic of Finland",
+        "Republiken Finland",
+        "Suomen tasavalta",
+        "Suomi"
+      ]
+    },
+    {
+      "name": "France",
+      "popularity": 91.2,
+      "aliases": [
+        "French Republic",
+        "République française"
+      ]
+    },
+    {
+      "name": "Gabon",
+      "popularity": 1,
+      "aliases": [
+        "GAB",
+        "Gabonese Republic",
+        "Republique Gabonaise"
+      ]
+    },
+    {
+      "name": "Gambia",
+      "popularity": 1.2,
+      "aliases": [
+        "Islamic Republic of the Gambia",
+        "Republic of the Gambia"
+      ]
+    },
+    {
+      "name": "Georgia",
+      "popularity": 3.2,
+      "aliases": [
+        "Georgia (country)",
+        "Georgia (Sakartvelo)",
+        "Republic of Georgia",
+        "Sakartvelo"
+      ]
+    },
+    {
+      "name": "Germany",
+      "popularity": 85.1,
+      "aliases": [
+        "BRD",
+        "Bundesrepublik Deutschland",
+        "DEU",
+        "Federal Republic of Germany",
+        "FRG"
+      ]
+    },
+    {
+      "name": "Ghana",
+      "popularity": 13.3,
+      "aliases": [
+        "Republic of Ghana"
+      ]
+    },
+    {
+      "name": "Greece",
+      "popularity": 68.9,
+      "aliases": [
+        "Elláda",
+        "Greek Republic",
+        "Hellas, Greece",
+        "Hellenic Republic"
+      ]
+    },
+    {
+      "name": "Grenada",
+      "popularity": 1.4,
+      "aliases": [
+        "GRN"
+      ]
+    },
+    {
+      "name": "Guatemala",
+      "popularity": 5.8,
+      "aliases": [
+        "GTM",
+        "Republic of Guatemala"
+      ]
+    },
+    {
+      "name": "Guinea",
+      "popularity": 0.9,
+      "aliases": [
+        "GUI",
+        "Guinea-Conakry",
+        "Republic of Guinea",
+        "République de Guinée"
+      ]
+    },
+    {
+      "name": "Guinea-Bissau",
+      "popularity": 0.9,
+      "aliases": [
+        "GBS",
+        "Republic of Guinea-Bissau",
+        "República da Guiné-Bissau"
+      ]
+    },
+    {
+      "name": "Guyana",
+      "popularity": 2.1,
+      "aliases": [
+        "Co-operative Republic of Guyana",
+        "Republic of Guyana"
+      ]
+    },
+    {
+      "name": "Haiti",
+      "popularity": 5,
+      "aliases": [
+        "Ayiti",
+        "HAI",
+        "Haitian Republic",
+        "Hayti",
+        "Repiblik Ayiti",
+        "Republic of Haiti",
+        "République d'Haïti"
+      ]
+    },
+    {
+      "name": "Honduras",
+      "popularity": 5.6,
+      "aliases": [
+        "HON",
+        "Honduran Republic",
+        "Republic of Honduras",
+        "República de Honduras"
+      ]
+    },
+    {
+      "name": "Hungary",
+      "popularity": 23.4,
+      "aliases": []
+    },
+    {
+      "name": "Iceland",
+      "popularity": 31.5,
+      "aliases": [
+        "Icelandic republic",
+        "Isl.",
+        "Island",
+        "Republic of Iceland",
+        "Ysland"
+      ]
+    },
+    {
+      "name": "India",
+      "popularity": 77.1,
+      "aliases": [
+        "Al Hind",
+        "Bharat Ganarajya",
+        "Bharat Ganrajya",
+        "Bharata",
+        "Bharatvarsh",
+        "Bhārat",
+        "Hindoostan",
+        "Hindustan",
+        "Indostan",
+        "Republic of India",
+        "Tenjiku",
+        "Tianzhu"
+      ]
+    },
+    {
+      "name": "Indonesia",
+      "popularity": 36.4,
+      "aliases": [
+        "Republic of Indonesia",
+        "Republik Indonesia"
+      ]
+    },
+    {
+      "name": "Iran",
+      "popularity": 20.1,
+      "aliases": [
+        "Iran, Islamic Republic of",
+        "IRI",
+        "Islamic Rep. Iran",
+        "Islamic Republic of Iran",
+        "Jomhuri-ye Eslāmi-ye Irān",
+        "Persia"
+      ]
+    },
+    {
+      "name": "Iraq",
+      "popularity": 19.5,
+      "aliases": [
+        "Jumhūriyyat al-‘Irāq",
+        "Republic of Iraq"
+      ]
+    },
+    {
+      "name": "Ireland",
+      "popularity": 61.8,
+      "aliases": [
+        "Irish Republic",
+        "Poblacht na hÉireann",
+        "Republic of Ireland",
+        "Southern Ireland",
+        "Éire"
+      ]
+    },
+    {
+      "name": "Israel",
+      "popularity": 43.2,
+      "aliases": [
+        "Medīnat Yisrā'el",
+        "State of Israel",
+        "Yisrael"
+      ]
+    },
+    {
+      "name": "Italy",
+      "popularity": 86.4,
+      "aliases": [
+        "Italian Republic",
+        "Repubblica italiana",
+        "Republic of Italy"
+      ]
+    },
+    {
+      "name": "Ivory Coast",
+      "popularity": 1.9,
+      "aliases": [
+        "Cote d'Ivoire",
+        "Cote d'lvoire",
+        "Cote Ivoire",
+        "Republic of Cote d'Ivoire",
+        "Republic of Ivory Coast",
+        "Republic of the Ivory Coast",
+        "République de Côte d'Ivoire"
+      ]
+    },
+    {
+      "name": "Jamaica",
+      "popularity": 28.4,
+      "aliases": [
+        "Commonwealth of Jamaica"
+      ]
+    },
+    {
+      "name": "Japan",
+      "popularity": 88.5,
+      "aliases": [
+        "Iapan",
+        "Iapon",
+        "Land of Rising Sun",
+        "Land of the Rising Sun",
+        "Nihon",
+        "Nihon-koku",
+        "Nippon",
+        "Nippon-koku",
+        "State of Japan"
+      ]
+    },
+    {
+      "name": "Jordan",
+      "popularity": 14.2,
+      "aliases": [
+        "al-Mamlakah al-Urdunīyah al-Hāshimīyah",
+        "Giordania",
+        "Hashemite Kingdom of Jordan",
+        "HKJ",
+        "Kingdom of Jordan",
+        "State of Jordan",
+        "Yarden"
+      ]
+    },
+    {
+      "name": "Kazakhstan",
+      "popularity": 4.1,
+      "aliases": [
+        "Qazaqstan",
+        "Qazaqstan Respublïkası",
+        "Republic of Kazakhstan",
+        "Republic of Qazaqstan",
+        "Respublika Kazakhstan"
+      ]
+    },
+    {
+      "name": "Kenya",
+      "popularity": 26.1,
+      "aliases": [
+        "Jamhuri ya Kenya",
+        "Republic of Kenya"
+      ]
+    },
+    {
+      "name": "Kiribati",
+      "popularity": 0.5,
+      "aliases": [
+        "Independent and Sovereign Republic of Kiribati",
+        "Republic of Kiribati",
+        "Ribaberiki Kiribati"
+      ]
+    },
+    {
+      "name": "Kuwait",
+      "popularity": 2.3,
+      "aliases": [
+        "Dawlat al-Kuwait",
+        "State of Kuwait"
+      ]
+    },
+    {
+      "name": "Kyrgyzstan",
+      "popularity": 0.4,
+      "aliases": [
+        "Kyrgyz Republic",
+        "Kyrgyz Respublikasy"
+      ]
+    },
+    {
+      "name": "Laos",
+      "popularity": 2.7,
+      "aliases": [
+        "Lao",
+        "Lao PDR",
+        "Lao People's Democratic Republic",
+        "Sathalanalat Paxathipatai Paxaxon Lao"
+      ]
+    },
+    {
+      "name": "Latvia",
+      "popularity": 8.4,
+      "aliases": [
+        "Latveja",
+        "Latvejas Republika",
+        "Latvian Republic",
+        "Latvija",
+        "Latvijas Republika",
+        "Republic of Latvia"
+      ]
+    },
+    {
+      "name": "Lebanon",
+      "popularity": 13.8,
+      "aliases": [
+        "Al-Jumhūrīyah Al-Libnānīyah",
+        "Lebanese Republic",
+        "Lubnan",
+        "Republic of Lebanon",
+        "State of Lebanon"
+      ]
+    },
+    {
+      "name": "Lesotho",
+      "popularity": 0.4,
+      "aliases": [
+        "Kingdom of Lesotho",
+        "Muso oa Lesotho",
+        "The Mountain Kingdom"
+      ]
+    },
+    {
+      "name": "Liberia",
+      "popularity": 1,
+      "aliases": [
+        "Liber",
+        "Republic of Liberia"
+      ]
+    },
+    {
+      "name": "Libya",
+      "popularity": 2,
+      "aliases": [
+        "Dawlat Libya",
+        "LBA",
+        "State of Libya"
+      ]
+    },
+    {
+      "name": "Liechtenstein",
+      "popularity": 2.3,
+      "aliases": [
+        "Fürstentum Liechtenstein",
+        "Principality of Liechtenstein"
+      ]
+    },
+    {
+      "name": "Lithuania",
+      "popularity": 8.7,
+      "aliases": [
+        "Lietuvos Respublika",
+        "Republic of Lithuania"
+      ]
+    },
+    {
+      "name": "Luxembourg",
+      "popularity": 7.8,
+      "aliases": [
+        "Grand Duchy of Luxembourg",
+        "Grand-Duché de Luxembourg",
+        "Groussherzogtum Lëtzebuerg",
+        "Großherzogtum Luxemburg"
+      ]
+    },
+    {
+      "name": "Madagascar",
+      "popularity": 12,
+      "aliases": [
+        "Malagascar",
+        "Malagaskar",
+        "Repoblikan'i Madagasikara",
+        "Republic of Madagascar",
+        "République de Madagascar"
+      ]
+    },
+    {
+      "name": "Malawi",
+      "popularity": 0.9,
+      "aliases": [
+        "Republic of Malawi"
+      ]
+    },
+    {
+      "name": "Malaysia",
+      "popularity": 21.3,
+      "aliases": [
+        "Federation of Malaysia",
+        "Malaysia Federation"
+      ]
+    },
+    {
+      "name": "Maldives",
+      "popularity": 3.1,
+      "aliases": [
+        "Dhivehi Raajjeyge Jumhooriyya",
+        "Maldive Islands",
+        "MDV",
+        "Republic of Maldives",
+        "Republic of the Maldives"
+      ]
+    },
+    {
+      "name": "Mali",
+      "popularity": 1.8,
+      "aliases": [
+        "Republic of Mali",
+        "République du Mali"
+      ]
+    },
+    {
+      "name": "Malta",
+      "popularity": 7.2,
+      "aliases": [
+        "Repubblika ta' Malta",
+        "Republic of Malta"
+      ]
+    },
+    {
+      "name": "Marshall Islands",
+      "popularity": 1.2,
+      "aliases": [
+        "Aolepān Aorōkin M̧ajeļ",
+        "Republic of the Marshall Islands"
+      ]
+    },
+    {
+      "name": "Mauritania",
+      "popularity": 0.6,
+      "aliases": [
+        "Agawej",
+        "Gannaar",
+        "Islamic Republic of Mauritania",
+        "Mauretania",
+        "Moritani",
+        "Muritanya",
+        "Murutaane"
+      ]
+    },
+    {
+      "name": "Mauritius",
+      "popularity": 1.9,
+      "aliases": [
+        "Maurice",
+        "Moris",
+        "MRI",
+        "Republic of Mauritius",
+        "République de Maurice"
+      ]
+    },
+    {
+      "name": "Mexico",
+      "popularity": 78.4,
+      "aliases": [
+        "Estados Unidos Mexicanos",
+        "Mexican Republic",
+        "Mexican United States",
+        "Mexicanos",
+        "MXN",
+        "United Mexican States",
+        "United States of Mexico",
+        "US of M"
+      ]
+    },
+    {
+      "name": "Micronesia",
+      "popularity": 1.4,
+      "aliases": [
+        "Fed. Sts. Micronesia",
+        "Fed. Sts. of Micronesia",
+        "Federated States of Micronesia",
+        "Federated States of Micronesia, FSM",
+        "FSM",
+        "Micronesia, Federated States of"
+      ]
+    },
+    {
+      "name": "Moldova",
+      "popularity": 3.3,
+      "aliases": [
+        "Moldova, Republic of",
+        "Republic of Moldova",
+        "Republica Moldova"
+      ]
+    },
+    {
+      "name": "Monaco",
+      "popularity": 7.5,
+      "aliases": [
+        "Fort-Hercule",
+        "Mùnegu",
+        "Principality and Diocese of Monaco",
+        "Principality of Monaco",
+        "Principato di Monaco",
+        "Principauté de Monaco",
+        "Prinçipatu de Mùnegu"
+      ]
+    },
+    {
+      "name": "Mongolia",
+      "popularity": 4.2,
+      "aliases": [
+        "Mongol State",
+        "State of Mongolia"
+      ]
+    },
+    {
+      "name": "Montenegro",
+      "popularity": 3.5,
+      "aliases": [
+        "Cernogoria",
+        "Crna Gora",
+        "Republic of Montenegro"
+      ]
+    },
+    {
+      "name": "Morocco",
+      "popularity": 27.6,
+      "aliases": [
+        "Al-Mamlakah al-Maġribiyah",
+        "al-Maġrib",
+        "Kingdom of Morocco",
+        "Lmaġrib",
+        "Maroc",
+        "Marocco"
+      ]
+    },
+    {
+      "name": "Mozambique",
+      "popularity": 1.5,
+      "aliases": [
+        "Moçambique",
+        "Republic of Mozambique",
+        "República de Moçambique"
+      ]
+    },
+    {
+      "name": "Myanmar",
+      "popularity": 2.8,
+      "aliases": [
+        "Birmania",
+        "Burma",
+        "MMR",
+        "Pyidaunzu Thanmăda Myăma Nainngandaw",
+        "Republic of the Union of Myanmar",
+        "Union of Burma"
+      ]
+    },
+    {
+      "name": "Namibia",
+      "popularity": 1.5,
+      "aliases": [
+        "Namibië",
+        "Republic of Namibia"
+      ]
+    },
+    {
+      "name": "Nauru",
+      "popularity": 1,
+      "aliases": [
+        "Naoero",
+        "Pleasant Island",
+        "Republic of Naoero",
+        "Republic of Nauru",
+        "Ripublik Naoero"
+      ]
+    },
+    {
+      "name": "Nepal",
+      "popularity": 10.8,
+      "aliases": [
+        "Bal-bo",
+        "Bal-po'i yul",
+        "Bal-yul",
+        "Balbo",
+        "Balpo",
+        "Balpo-yul",
+        "Federal Democratic Republic of Nepal",
+        "Loktāntrik Ganatantra Nepāl",
+        "Naipala",
+        "Naipál",
+        "Ne-pel",
+        "Necbal",
+        "Nehpal",
+        "Nei-pal",
+        "Nekbal",
+        "Nekpal",
+        "Nepall",
+        "Nepaul",
+        "Nercerri",
+        "Ni-po-lo",
+        "Ni-po-louo",
+        "Niepal",
+        "Nipal",
+        "Népaal",
+        "Pa-eul-pou",
+        "Pa-le-pou",
+        "Pa-lo-pou",
+        "Pai-pou",
+        "Palpa",
+        "Palpou"
+      ]
+    },
+    {
+      "name": "Netherlands",
+      "popularity": 57.6,
+      "aliases": [
+        "Holland",
+        "Kingdom of Netherlands",
+        "Kingdom of the Netherlands",
+        "Nederland",
+        "Nederlanden"
+      ]
+    },
+    {
+      "name": "New Zealand",
+      "popularity": 45.5,
+      "aliases": [
+        "Aotearoa",
+        "Aotearoa New Zealand",
+        "Dominion of New Zealand",
+        "NZL"
+      ]
+    },
+    {
+      "name": "Nicaragua",
+      "popularity": 5.2,
+      "aliases": [
+        "NCA",
+        "NIC",
+        "Republic of Nicaragua",
+        "República de Nicaragua"
+      ]
+    },
+    {
+      "name": "Niger",
+      "popularity": 1.6,
+      "aliases": [
+        "Nijar",
+        "Republic Niger",
+        "Republic of Niger",
+        "Republic of the Niger"
+      ]
+    },
+    {
+      "name": "Nigeria",
+      "popularity": 26.8,
+      "aliases": [
+        "Federal Republic of Nigeria",
+        "Naija",
+        "Naíjíríà",
+        "Nijeriya"
+      ]
+    },
+    {
+      "name": "North Korea",
+      "popularity": 18.4,
+      "aliases": [
+        "Chosŏn Minjujuŭi Inmin Konghwaguk",
+        "Democratic People's Republic of Korea",
+        "DPR Korea",
+        "DPRK",
+        "Korea, Democratic People's Republic of",
+        "N. Korea"
+      ]
+    },
+    {
+      "name": "North Macedonia",
+      "popularity": 3.4,
+      "aliases": [
+        "Former Yugoslav Republic of Macedonia",
+        "FYR Macedonia",
+        "Macedonia",
+        "Macedonia, The Former Yugoslav Republic of",
+        "Makedonia",
+        "MKD",
+        "Republic of Macedonia",
+        "Republic of North Macedonia"
+      ]
+    },
+    {
+      "name": "Norway",
+      "popularity": 52.3,
+      "aliases": [
+        "Kingdom of Norway",
+        "Kongeriket Noreg",
+        "Kongeriket Norge",
+        "Noreg",
+        "Norge"
+      ]
+    },
+    {
+      "name": "Oman",
+      "popularity": 2.4,
+      "aliases": [
+        "omn",
+        "Sultanate of Oman",
+        "Uman"
+      ]
+    },
+    {
+      "name": "Pakistan",
+      "popularity": 20.7,
+      "aliases": [
+        "Hồi Quốc",
+        "Islamic Republic of Pakistan",
+        "Islāmī Jumhūriya'eh Pākistān",
+        "Republic of Pakistan",
+        "Tây Hồi"
+      ]
+    },
+    {
+      "name": "Palau",
+      "popularity": 0.2,
+      "aliases": [
+        "Belau",
+        "Beluu er a Belau",
+        "Peeloo",
+        "Pelew",
+        "Pelew islands",
+        "Pellew",
+        "Republic of Belau",
+        "Republic of Palau"
+      ]
+    },
+    {
+      "name": "Palestine",
+      "popularity": 3.9,
+      "aliases": [
+        "Dawlat Filasṭin",
+        "Palestine, State of",
+        "PSE",
+        "State of Palestine"
+      ]
+    },
+    {
+      "name": "Panama",
+      "popularity": 16.1,
+      "aliases": [
+        "Republic of Panama",
+        "República de Panamá"
+      ]
+    },
+    {
+      "name": "Papua New Guinea",
+      "popularity": 2.5,
+      "aliases": [
+        "Independen Stet bilong Papua Niugini",
+        "Independent State of Papua New Guinea"
+      ]
+    },
+    {
+      "name": "Paraguay",
+      "popularity": 6.3,
+      "aliases": [
+        "Heart of South America",
+        "Republic of Paraguay",
+        "República del Paraguay",
+        "Tetã Paraguái"
+      ]
+    },
+    {
+      "name": "Peru",
+      "popularity": 29.9,
+      "aliases": [
+        "Republic of Peru",
+        "Republica del Peru"
+      ]
+    },
+    {
+      "name": "Philippines",
+      "popularity": 37.6,
+      "aliases": [
+        "Philippine Islands",
+        "Republic of the Philippines",
+        "Repúblika ng Pilipinas"
+      ]
+    },
+    {
+      "name": "Poland",
+      "popularity": 48.2,
+      "aliases": [
+        "Republic of Poland",
+        "Rzeczpospolita Polska"
+      ]
+    },
+    {
+      "name": "Portugal",
+      "popularity": 56.1,
+      "aliases": [
+        "POR",
+        "Portuguesa",
+        "Portuguese Republic",
+        "República Portuguesa"
+      ]
+    },
+    {
+      "name": "Qatar",
+      "popularity": 14.7,
+      "aliases": [
+        "Dawlat Qaṭar",
+        "qat",
+        "State of Qatar"
+      ]
+    },
+    {
+      "name": "Republic of the Congo",
+      "popularity": 0.5,
+      "aliases": [
+        "Congo",
+        "Congo Republic",
+        "Congo-Brazzaville",
+        "Rep. Congo",
+        "Republic of Congo",
+        "Republique du Congo"
+      ]
+    },
+    {
+      "name": "Romania",
+      "popularity": 22.6,
+      "aliases": [
+        "Roumania",
+        "Rumania"
+      ]
+    },
+    {
+      "name": "Russia",
+      "popularity": 75.8,
+      "aliases": [
+        "Russian Federation"
+      ]
+    },
+    {
+      "name": "Rwanda",
+      "popularity": 1.7,
+      "aliases": [
+        "Republic of Rwanda",
+        "Repubulika y'u Rwanda",
+        "République du Rwanda",
+        "The Land of a Thousand Hills"
+      ]
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "popularity": 1.1,
+      "aliases": [
+        "Federation of Saint Christopher and Nevis",
+        "Federation of Saint Kitts and Nevis",
+        "Kitts & Nevis",
+        "Saint Christopher and Nevis",
+        "St Kitts & Nevis"
+      ]
+    },
+    {
+      "name": "Saint Lucia",
+      "popularity": 1.3,
+      "aliases": [
+        "Hewanorra",
+        "Iyonola",
+        "lca",
+        "St Lucia"
+      ]
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "popularity": 1.3,
+      "aliases": [
+        "Saint Vincent",
+        "St Vincent",
+        "St Vincent and the Grenadines",
+        "vct"
+      ]
+    },
+    {
+      "name": "Samoa",
+      "popularity": 2.2,
+      "aliases": [
+        "Independent State of Samoa",
+        "Western Samoa"
+      ]
+    },
+    {
+      "name": "San Marino",
+      "popularity": 2.1,
+      "aliases": [
+        "Most Serene Republic of San Marino",
+        "Repubblica di San Marino",
+        "Republic of San Marino"
+      ]
+    },
+    {
+      "name": "Saudi Arabia",
+      "popularity": 41.8,
+      "aliases": [
+        "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah",
+        "Kingdom of Saudi Arabia",
+        "Saudi"
+      ]
+    },
+    {
+      "name": "Senegal",
+      "popularity": 1.9,
+      "aliases": [
+        "Republic of Senegal",
+        "République du Sénégal"
+      ]
+    },
+    {
+      "name": "Serbia",
+      "popularity": 10.1,
+      "aliases": [
+        "Republic of Serbia",
+        "Republika Srbija",
+        "Srbija"
+      ]
+    },
+    {
+      "name": "Seychelles",
+      "popularity": 2,
+      "aliases": [
+        "Repiblik Sesel",
+        "Republic of Seychelles",
+        "République des Seychelles",
+        "SEY"
+      ]
+    },
+    {
+      "name": "Sierra Leone",
+      "popularity": 0.5,
+      "aliases": [
+        "Republic of Sierra Leone",
+        "SLE"
+      ]
+    },
+    {
+      "name": "Singapore",
+      "popularity": 22,
+      "aliases": [
+        "Garden City",
+        "Lion City",
+        "Republic of Singapore",
+        "Republik Singapura",
+        "S'pore",
+        "Singapore City",
+        "Singapura"
+      ]
+    },
+    {
+      "name": "Slovakia",
+      "popularity": 9.4,
+      "aliases": [
+        "Slovak Republic",
+        "Slovenská republika",
+        "SVK"
+      ]
+    },
+    {
+      "name": "Slovenia",
+      "popularity": 9,
+      "aliases": [
+        "Republic of Slovenia",
+        "Republika Slovenija",
+        "slo",
+        "Slovenija",
+        "svn"
+      ]
+    },
+    {
+      "name": "Solomon Islands",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Somalia",
+      "popularity": 2.6,
+      "aliases": [
+        "aṣ-Ṣūmāl",
+        "Federal Republic of Somalia",
+        "Jamhuuriyadda Federaalka Soomaaliya",
+        "Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya"
+      ]
+    },
+    {
+      "name": "South Africa",
+      "popularity": 46.9,
+      "aliases": [
+        "Republic of South Africa",
+        "RSA",
+        "Suid-Afrika",
+        "zaf"
+      ]
+    },
+    {
+      "name": "South Korea",
+      "popularity": 66.2,
+      "aliases": [
+        "Choson",
+        "Daehan Minguk",
+        "Daehanminguk",
+        "Hanguk",
+        "Korea (South)",
+        "Korea Republic",
+        "Korea, Republic of",
+        "Rep. Korea",
+        "Republic of Korea",
+        "S. Korea",
+        "Silla"
+      ]
+    },
+    {
+      "name": "South Sudan",
+      "popularity": 0.9,
+      "aliases": [
+        "Republic of South Sudan",
+        "Southern Sudan"
+      ]
+    },
+    {
+      "name": "Spain",
+      "popularity": 81.2,
+      "aliases": [
+        "Kingdom of Spain",
+        "Reino de España"
+      ]
+    },
+    {
+      "name": "Sri Lanka",
+      "popularity": 11.2,
+      "aliases": [
+        "Ceylan",
+        "Ceylon",
+        "Democratic Socialist Republic of Sri Lanka",
+        "ilaṅkai",
+        "Lanka, Sri",
+        "lke",
+        "Serendib",
+        "SRI",
+        "Srilanka",
+        "Taprobane"
+      ]
+    },
+    {
+      "name": "Sudan",
+      "popularity": 2,
+      "aliases": [
+        "al-Sudan",
+        "as-Sudan",
+        "Jumhūrīyat as-Sūdān",
+        "North Sudan",
+        "Republic of Sudan",
+        "Republic of the Sudan",
+        "Soudan",
+        "SUD"
+      ]
+    },
+    {
+      "name": "Suriname",
+      "popularity": 1.8,
+      "aliases": [
+        "Dutch Guiana",
+        "Republic of Surinam",
+        "Republic of Suriname",
+        "Republiek Suriname",
+        "Sarnam",
+        "Sranangron",
+        "Surinam",
+        "Surrinam"
+      ]
+    },
+    {
+      "name": "Sweden",
+      "popularity": 54.8,
+      "aliases": [
+        "Kingdom of Sweden",
+        "Konungariket Sverige",
+        "Swedish Kingdom"
+      ]
+    },
+    {
+      "name": "Switzerland",
+      "popularity": 59.4,
+      "aliases": [
+        "Confoederatio Helvetica",
+        "Schweiz",
+        "Suisse",
+        "Svizra",
+        "Svizzera",
+        "Swiss",
+        "Swiss Confederation"
+      ]
+    },
+    {
+      "name": "Syria",
+      "popularity": 2.6,
+      "aliases": [
+        "Syrian Arab Republic",
+        "Sūriyā"
+      ]
+    },
+    {
+      "name": "São Tomé and Príncipe",
+      "popularity": 0.4,
+      "aliases": [
+        "Democratic Republic of São Tomé and Príncipe",
+        "República Democrática de São Tomé e Príncipe",
+        "São Tomé og Príncipe"
+      ]
+    },
+    {
+      "name": "Tajikistan",
+      "popularity": 0.4,
+      "aliases": [
+        "Republic of Tajikistan",
+        "Toçikiston",
+        "Çumhuriyi Toçikiston"
+      ]
+    },
+    {
+      "name": "Tanzania",
+      "popularity": 12.4,
+      "aliases": [
+        "Jamhuri ya Muungano wa Tanzania",
+        "Tanzania, United Republic of",
+        "tza",
+        "United Republic of Tanganyika and Zanzibar",
+        "United Republic of Tanzania"
+      ]
+    },
+    {
+      "name": "Thailand",
+      "popularity": 51,
+      "aliases": [
+        "Kingdom of Siam",
+        "Kingdom of Thailand",
+        "Prathet",
+        "Prathet Thai",
+        "Ratcha Anachak Thai",
+        "Siam",
+        "Thai"
+      ]
+    },
+    {
+      "name": "Timor-Leste",
+      "popularity": 0.9,
+      "aliases": [
+        "Democratic Republic of Timor-Leste",
+        "East Timor",
+        "República Democrática de Timor-Leste",
+        "Repúblika Demokrátika Timór-Leste",
+        "Timor",
+        "Timor Lorosae"
+      ]
+    },
+    {
+      "name": "Togo",
+      "popularity": 0.2,
+      "aliases": [
+        "République Togolaise",
+        "Togolese",
+        "Togolese Republic"
+      ]
+    },
+    {
+      "name": "Tonga",
+      "popularity": 0.9,
+      "aliases": [
+        "Friendly Islands",
+        "Kingdom of Tonga",
+        "Tonga Islands"
+      ]
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "popularity": 4.5,
+      "aliases": [
+        "Republic of Trinidad and Tobago"
+      ]
+    },
+    {
+      "name": "Tunisia",
+      "popularity": 2.1,
+      "aliases": [
+        "al-Jumhūriyyah at-Tūnisiyyah",
+        "Republic of Tunisia",
+        "Tunisian Republic"
+      ]
+    },
+    {
+      "name": "Turkmenistan",
+      "popularity": 0.4,
+      "aliases": [
+        "Turkmenia"
+      ]
+    },
+    {
+      "name": "Tuvalu",
+      "popularity": 0.9,
+      "aliases": [
+        "Ellice Islands",
+        "TUV"
+      ]
+    },
+    {
+      "name": "Türkiye",
+      "popularity": 49.6,
+      "aliases": [
+        "Republic of Turkey",
+        "Republic of Türkiye",
+        "Turkey",
+        "Türkiye Cumhuriyeti"
+      ]
+    },
+    {
+      "name": "Uganda",
+      "popularity": 1.8,
+      "aliases": [
+        "Jamhuri ya Uganda",
+        "Ouganda",
+        "Pearl of Africa",
+        "Republic of Uganda",
+        "Ugandah"
+      ]
+    },
+    {
+      "name": "Ukraine",
+      "popularity": 44.1,
+      "aliases": [
+        "Ukr.",
+        "Ukrainia",
+        "Ukrayina",
+        "Ukraïna"
+      ]
+    },
+    {
+      "name": "United Arab Emirates",
+      "popularity": 15.2,
+      "aliases": [
+        "Emirates",
+        "UAE"
+      ]
+    },
+    {
+      "name": "United Kingdom",
+      "popularity": 89.8,
+      "aliases": [
+        "G B",
+        "Great Britain",
+        "Great Britain and Northern Ireland",
+        "U K",
+        "UK"
+      ]
+    },
+    {
+      "name": "United States",
+      "popularity": 95.4,
+      "aliases": [
+        "America",
+        "Merica",
+        "Murica",
+        "the States",
+        "U. S.",
+        "U. S. A.",
+        "United States of America",
+        "US",
+        "US of A",
+        "US of America",
+        "USA"
+      ]
+    },
+    {
+      "name": "Uruguay",
+      "popularity": 6.6,
+      "aliases": [
+        "Eastern Republic of Uruguay",
+        "Oriental Republic of Uruguay",
+        "República Oriental del Uruguay",
+        "URU"
+      ]
+    },
+    {
+      "name": "Uzbekistan",
+      "popularity": 2.9,
+      "aliases": [
+        "O‘zbekiston Respublikasi",
+        "Republic of Uzbekistan"
+      ]
+    },
+    {
+      "name": "Vanuatu",
+      "popularity": 1.4,
+      "aliases": [
+        "Republic of Vanuatu",
+        "Ripablik blong Vanuatu",
+        "République de Vanuatu",
+        "vut"
+      ]
+    },
+    {
+      "name": "Vatican City",
+      "popularity": 3.6,
+      "aliases": [
+        "Città del Vaticano",
+        "Holy See",
+        "Holy See (Vatican City State)",
+        "Papal State",
+        "State of Vatican City",
+        "Stato della Città del Vaticano",
+        "Status Civitatis Vaticanae",
+        "Vatican",
+        "Vatican City State"
+      ]
+    },
+    {
+      "name": "Venezuela",
+      "popularity": 17.8,
+      "aliases": [
+        "Bolivarian Republic of Venezuela",
+        "BR Venezuela",
+        "Republic of Venezuela",
+        "República Bolivariana de Venezuela",
+        "Venezuela, Bolivarian Republic of"
+      ]
+    },
+    {
+      "name": "Vietnam",
+      "popularity": 38.9,
+      "aliases": [
+        "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+        "Socialist Republic of Viet Nam",
+        "Socialist Republic of Vietnam",
+        "SRV",
+        "VIE",
+        "Viet Nam",
+        "VNM"
+      ]
+    },
+    {
+      "name": "Yemen",
+      "popularity": 2.5,
+      "aliases": [
+        "al-Jumhūriyyah al-Yamaniyyah",
+        "Rep. Yemen",
+        "Republic of Yemen",
+        "Yemeni Republic"
+      ]
+    },
+    {
+      "name": "Zambia",
+      "popularity": 1.6,
+      "aliases": [
+        "Republic of Zambia",
+        "Zed"
+      ]
+    },
+    {
+      "name": "Zimbabwe",
+      "popularity": 1.7,
+      "aliases": [
+        "Republic of Zimbabwe",
+        "Rhodesia",
+        "Southern Rhodesia",
+        "Zimbabwe Rhodesia"
+      ]
+    }
+  ],
+  "ambiguous": []
+}

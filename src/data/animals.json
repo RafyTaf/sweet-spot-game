@@ -1,0 +1,1755 @@
+{
+  "id": "animals",
+  "title": "Animals",
+  "prompt": "Name an animal",
+  "subtitle": "331 animals across land, air & sea",
+  "icon": "🦊",
+  "entries": [
+    {
+      "name": "Dog",
+      "popularity": 96.2,
+      "aliases": []
+    },
+    {
+      "name": "Cat",
+      "popularity": 95.4,
+      "aliases": []
+    },
+    {
+      "name": "Lion",
+      "popularity": 92.8,
+      "aliases": []
+    },
+    {
+      "name": "Elephant",
+      "popularity": 91.2,
+      "aliases": []
+    },
+    {
+      "name": "Tiger",
+      "popularity": 89.6,
+      "aliases": []
+    },
+    {
+      "name": "Bear",
+      "popularity": 87.4,
+      "aliases": []
+    },
+    {
+      "name": "Horse",
+      "popularity": 85.9,
+      "aliases": []
+    },
+    {
+      "name": "Wolf",
+      "popularity": 83.5,
+      "aliases": []
+    },
+    {
+      "name": "Monkey",
+      "popularity": 82.1,
+      "aliases": []
+    },
+    {
+      "name": "Giraffe",
+      "popularity": 80.4,
+      "aliases": []
+    },
+    {
+      "name": "Zebra",
+      "popularity": 78.6,
+      "aliases": []
+    },
+    {
+      "name": "Shark",
+      "popularity": 77.2,
+      "aliases": []
+    },
+    {
+      "name": "Dolphin",
+      "popularity": 75.8,
+      "aliases": []
+    },
+    {
+      "name": "Whale",
+      "popularity": 74.1,
+      "aliases": []
+    },
+    {
+      "name": "Snake",
+      "popularity": 72.5,
+      "aliases": []
+    },
+    {
+      "name": "Eagle",
+      "popularity": 70.8,
+      "aliases": []
+    },
+    {
+      "name": "Rabbit",
+      "popularity": 69.4,
+      "aliases": [
+        "Bunny"
+      ]
+    },
+    {
+      "name": "Deer",
+      "popularity": 67.8,
+      "aliases": []
+    },
+    {
+      "name": "Fox",
+      "popularity": 66.2,
+      "aliases": []
+    },
+    {
+      "name": "Cow",
+      "popularity": 64.9,
+      "aliases": [
+        "Cattle"
+      ]
+    },
+    {
+      "name": "Pig",
+      "popularity": 63.5,
+      "aliases": []
+    },
+    {
+      "name": "Chicken",
+      "popularity": 62.1,
+      "aliases": []
+    },
+    {
+      "name": "Frog",
+      "popularity": 60.7,
+      "aliases": []
+    },
+    {
+      "name": "Penguin",
+      "popularity": 58.9,
+      "aliases": []
+    },
+    {
+      "name": "Kangaroo",
+      "popularity": 57.4,
+      "aliases": []
+    },
+    {
+      "name": "Panda",
+      "popularity": 56.1,
+      "aliases": [
+        "Giant Panda"
+      ]
+    },
+    {
+      "name": "Koala",
+      "popularity": 54.6,
+      "aliases": []
+    },
+    {
+      "name": "Gorilla",
+      "popularity": 53.2,
+      "aliases": []
+    },
+    {
+      "name": "Cheetah",
+      "popularity": 51.8,
+      "aliases": []
+    },
+    {
+      "name": "Hippopotamus",
+      "popularity": 50.4,
+      "aliases": [
+        "Hippo"
+      ]
+    },
+    {
+      "name": "Rhinoceros",
+      "popularity": 49.1,
+      "aliases": [
+        "Rhino"
+      ]
+    },
+    {
+      "name": "Crocodile",
+      "popularity": 47.8,
+      "aliases": [
+        "Croc"
+      ]
+    },
+    {
+      "name": "Alligator",
+      "popularity": 46.5,
+      "aliases": [
+        "Gator"
+      ]
+    },
+    {
+      "name": "Turtle",
+      "popularity": 45.2,
+      "aliases": []
+    },
+    {
+      "name": "Owl",
+      "popularity": 44,
+      "aliases": []
+    },
+    {
+      "name": "Duck",
+      "popularity": 42.8,
+      "aliases": []
+    },
+    {
+      "name": "Sheep",
+      "popularity": 41.6,
+      "aliases": []
+    },
+    {
+      "name": "Goat",
+      "popularity": 40.5,
+      "aliases": []
+    },
+    {
+      "name": "Mouse",
+      "popularity": 39.4,
+      "aliases": []
+    },
+    {
+      "name": "Squirrel",
+      "popularity": 38.3,
+      "aliases": []
+    },
+    {
+      "name": "Leopard",
+      "popularity": 37.1,
+      "aliases": []
+    },
+    {
+      "name": "Jaguar",
+      "popularity": 36,
+      "aliases": []
+    },
+    {
+      "name": "Chimpanzee",
+      "popularity": 34.9,
+      "aliases": [
+        "Chimp"
+      ]
+    },
+    {
+      "name": "Camel",
+      "popularity": 33.8,
+      "aliases": []
+    },
+    {
+      "name": "Moose",
+      "popularity": 32.7,
+      "aliases": []
+    },
+    {
+      "name": "Bison",
+      "popularity": 31.6,
+      "aliases": [
+        "Buffalo"
+      ]
+    },
+    {
+      "name": "Octopus",
+      "popularity": 30.8,
+      "aliases": []
+    },
+    {
+      "name": "Seal",
+      "popularity": 29.9,
+      "aliases": []
+    },
+    {
+      "name": "Bat",
+      "popularity": 29.1,
+      "aliases": []
+    },
+    {
+      "name": "Parrot",
+      "popularity": 28.3,
+      "aliases": []
+    },
+    {
+      "name": "Spider",
+      "popularity": 27.6,
+      "aliases": []
+    },
+    {
+      "name": "Butterfly",
+      "popularity": 26.9,
+      "aliases": []
+    },
+    {
+      "name": "Bee",
+      "popularity": 26.2,
+      "aliases": [
+        "Honeybee"
+      ]
+    },
+    {
+      "name": "Otter",
+      "popularity": 25.1,
+      "aliases": [
+        "Sea Otter",
+        "River Otter"
+      ]
+    },
+    {
+      "name": "Flamingo",
+      "popularity": 24.4,
+      "aliases": []
+    },
+    {
+      "name": "Raccoon",
+      "popularity": 23.7,
+      "aliases": []
+    },
+    {
+      "name": "Hedgehog",
+      "popularity": 23,
+      "aliases": []
+    },
+    {
+      "name": "Sloth",
+      "popularity": 22.3,
+      "aliases": []
+    },
+    {
+      "name": "Chameleon",
+      "popularity": 21.6,
+      "aliases": []
+    },
+    {
+      "name": "Walrus",
+      "popularity": 20.9,
+      "aliases": []
+    },
+    {
+      "name": "Pelican",
+      "popularity": 20.2,
+      "aliases": []
+    },
+    {
+      "name": "Peacock",
+      "popularity": 19.6,
+      "aliases": [
+        "Peafowl"
+      ]
+    },
+    {
+      "name": "Beaver",
+      "popularity": 19,
+      "aliases": []
+    },
+    {
+      "name": "Skunk",
+      "popularity": 18.4,
+      "aliases": []
+    },
+    {
+      "name": "Badger",
+      "popularity": 17.8,
+      "aliases": []
+    },
+    {
+      "name": "Coyote",
+      "popularity": 17.2,
+      "aliases": []
+    },
+    {
+      "name": "Hyena",
+      "popularity": 16.7,
+      "aliases": []
+    },
+    {
+      "name": "Ostrich",
+      "popularity": 16.1,
+      "aliases": []
+    },
+    {
+      "name": "Llama",
+      "popularity": 15.6,
+      "aliases": []
+    },
+    {
+      "name": "Alpaca",
+      "popularity": 15.1,
+      "aliases": []
+    },
+    {
+      "name": "Porcupine",
+      "popularity": 14.6,
+      "aliases": []
+    },
+    {
+      "name": "Armadillo",
+      "popularity": 14.1,
+      "aliases": []
+    },
+    {
+      "name": "Meerkat",
+      "popularity": 13.6,
+      "aliases": []
+    },
+    {
+      "name": "Lemur",
+      "popularity": 13.2,
+      "aliases": []
+    },
+    {
+      "name": "Orangutan",
+      "popularity": 12.8,
+      "aliases": []
+    },
+    {
+      "name": "Baboon",
+      "popularity": 12.4,
+      "aliases": []
+    },
+    {
+      "name": "Platypus",
+      "popularity": 12,
+      "aliases": [
+        "Duck-billed Platypus"
+      ]
+    },
+    {
+      "name": "Jellyfish",
+      "popularity": 11.6,
+      "aliases": []
+    },
+    {
+      "name": "Lobster",
+      "popularity": 11.2,
+      "aliases": []
+    },
+    {
+      "name": "Crab",
+      "popularity": 10.9,
+      "aliases": []
+    },
+    {
+      "name": "Starfish",
+      "popularity": 10.5,
+      "aliases": [
+        "Sea Star"
+      ]
+    },
+    {
+      "name": "Seahorse",
+      "popularity": 10.2,
+      "aliases": []
+    },
+    {
+      "name": "Ferret",
+      "popularity": 9.8,
+      "aliases": []
+    },
+    {
+      "name": "Hamster",
+      "popularity": 9.5,
+      "aliases": []
+    },
+    {
+      "name": "Guinea Pig",
+      "popularity": 9.2,
+      "aliases": []
+    },
+    {
+      "name": "Gerbil",
+      "popularity": 8.9,
+      "aliases": []
+    },
+    {
+      "name": "Chinchilla",
+      "popularity": 8.6,
+      "aliases": []
+    },
+    {
+      "name": "Iguana",
+      "popularity": 8.3,
+      "aliases": []
+    },
+    {
+      "name": "Gecko",
+      "popularity": 8,
+      "aliases": []
+    },
+    {
+      "name": "Komodo Dragon",
+      "popularity": 7.8,
+      "aliases": []
+    },
+    {
+      "name": "Tortoise",
+      "popularity": 7.5,
+      "aliases": []
+    },
+    {
+      "name": "Salamander",
+      "popularity": 7.2,
+      "aliases": []
+    },
+    {
+      "name": "Toad",
+      "popularity": 7,
+      "aliases": []
+    },
+    {
+      "name": "Newt",
+      "popularity": 6.7,
+      "aliases": []
+    },
+    {
+      "name": "Swan",
+      "popularity": 8.5,
+      "aliases": []
+    },
+    {
+      "name": "Goose",
+      "popularity": 8.2,
+      "aliases": []
+    },
+    {
+      "name": "Turkey",
+      "popularity": 7.9,
+      "aliases": []
+    },
+    {
+      "name": "Pigeon",
+      "popularity": 7.6,
+      "aliases": []
+    },
+    {
+      "name": "Crow",
+      "popularity": 7.4,
+      "aliases": []
+    },
+    {
+      "name": "Raven",
+      "popularity": 7.1,
+      "aliases": []
+    },
+    {
+      "name": "Hawk",
+      "popularity": 7.3,
+      "aliases": []
+    },
+    {
+      "name": "Falcon",
+      "popularity": 6.9,
+      "aliases": []
+    },
+    {
+      "name": "Vulture",
+      "popularity": 6.6,
+      "aliases": []
+    },
+    {
+      "name": "Seagull",
+      "popularity": 6.8,
+      "aliases": [
+        "Gull"
+      ]
+    },
+    {
+      "name": "Hummingbird",
+      "popularity": 6.5,
+      "aliases": []
+    },
+    {
+      "name": "Woodpecker",
+      "popularity": 6.3,
+      "aliases": []
+    },
+    {
+      "name": "Toucan",
+      "popularity": 6.1,
+      "aliases": []
+    },
+    {
+      "name": "Puffin",
+      "popularity": 5.9,
+      "aliases": []
+    },
+    {
+      "name": "Emu",
+      "popularity": 5.7,
+      "aliases": []
+    },
+    {
+      "name": "Stork",
+      "popularity": 5.5,
+      "aliases": []
+    },
+    {
+      "name": "Heron",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Albatross",
+      "popularity": 5.1,
+      "aliases": []
+    },
+    {
+      "name": "Scorpion",
+      "popularity": 6.4,
+      "aliases": []
+    },
+    {
+      "name": "Ant",
+      "popularity": 8.7,
+      "aliases": []
+    },
+    {
+      "name": "Mosquito",
+      "popularity": 7.7,
+      "aliases": []
+    },
+    {
+      "name": "Dragonfly",
+      "popularity": 6.2,
+      "aliases": []
+    },
+    {
+      "name": "Ladybug",
+      "popularity": 6,
+      "aliases": [
+        "Ladybird"
+      ]
+    },
+    {
+      "name": "Grasshopper",
+      "popularity": 5.8,
+      "aliases": []
+    },
+    {
+      "name": "Cricket",
+      "popularity": 5.6,
+      "aliases": []
+    },
+    {
+      "name": "Praying Mantis",
+      "popularity": 5.4,
+      "aliases": [
+        "Mantis"
+      ]
+    },
+    {
+      "name": "Firefly",
+      "popularity": 5.2,
+      "aliases": [
+        "Lightning Bug"
+      ]
+    },
+    {
+      "name": "Beetle",
+      "popularity": 5,
+      "aliases": []
+    },
+    {
+      "name": "Wasp",
+      "popularity": 4.9,
+      "aliases": []
+    },
+    {
+      "name": "Caterpillar",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "Snail",
+      "popularity": 5.9,
+      "aliases": []
+    },
+    {
+      "name": "Slug",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "Squid",
+      "popularity": 6.1,
+      "aliases": []
+    },
+    {
+      "name": "Stingray",
+      "popularity": 5.8,
+      "aliases": []
+    },
+    {
+      "name": "Manta Ray",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Manatee",
+      "popularity": 5.7,
+      "aliases": [
+        "Sea Cow"
+      ]
+    },
+    {
+      "name": "Narwhal",
+      "popularity": 5.6,
+      "aliases": []
+    },
+    {
+      "name": "Orca",
+      "popularity": 8.4,
+      "aliases": [
+        "Killer Whale"
+      ]
+    },
+    {
+      "name": "Beluga",
+      "popularity": 5.2,
+      "aliases": [
+        "Beluga Whale"
+      ]
+    },
+    {
+      "name": "Sea Lion",
+      "popularity": 6.5,
+      "aliases": []
+    },
+    {
+      "name": "Clownfish",
+      "popularity": 5.5,
+      "aliases": []
+    },
+    {
+      "name": "Goldfish",
+      "popularity": 7.2,
+      "aliases": []
+    },
+    {
+      "name": "Salmon",
+      "popularity": 6.9,
+      "aliases": []
+    },
+    {
+      "name": "Tuna",
+      "popularity": 6.3,
+      "aliases": []
+    },
+    {
+      "name": "Swordfish",
+      "popularity": 5.1,
+      "aliases": []
+    },
+    {
+      "name": "Piranha",
+      "popularity": 5.4,
+      "aliases": []
+    },
+    {
+      "name": "Eel",
+      "popularity": 5,
+      "aliases": []
+    },
+    {
+      "name": "Barracuda",
+      "popularity": 4.6,
+      "aliases": []
+    },
+    {
+      "name": "Pufferfish",
+      "popularity": 4.8,
+      "aliases": [
+        "Blowfish"
+      ]
+    },
+    {
+      "name": "Catfish",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "Trout",
+      "popularity": 4.5,
+      "aliases": []
+    },
+    {
+      "name": "Wolverine",
+      "popularity": 5.5,
+      "aliases": []
+    },
+    {
+      "name": "Lynx",
+      "popularity": 5.2,
+      "aliases": []
+    },
+    {
+      "name": "Bobcat",
+      "popularity": 5.4,
+      "aliases": []
+    },
+    {
+      "name": "Cougar",
+      "popularity": 6.7,
+      "aliases": [
+        "Mountain Lion",
+        "Puma"
+      ]
+    },
+    {
+      "name": "Panther",
+      "popularity": 7.1,
+      "aliases": []
+    },
+    {
+      "name": "Ocelot",
+      "popularity": 4.4,
+      "aliases": []
+    },
+    {
+      "name": "Caracal",
+      "popularity": 4.1,
+      "aliases": []
+    },
+    {
+      "name": "Antelope",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Gazelle",
+      "popularity": 5.1,
+      "aliases": []
+    },
+    {
+      "name": "Elk",
+      "popularity": 6,
+      "aliases": []
+    },
+    {
+      "name": "Reindeer",
+      "popularity": 6.6,
+      "aliases": [
+        "Caribou"
+      ]
+    },
+    {
+      "name": "Donkey",
+      "popularity": 7.5,
+      "aliases": []
+    },
+    {
+      "name": "Mule",
+      "popularity": 4.9,
+      "aliases": []
+    },
+    {
+      "name": "Ox",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "Yak",
+      "popularity": 4.6,
+      "aliases": []
+    },
+    {
+      "name": "Boar",
+      "popularity": 5,
+      "aliases": [
+        "Wild Boar"
+      ]
+    },
+    {
+      "name": "Warthog",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "Anteater",
+      "popularity": 5.2,
+      "aliases": []
+    },
+    {
+      "name": "Aardvark",
+      "popularity": 4.5,
+      "aliases": []
+    },
+    {
+      "name": "Mole",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Gopher",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "Groundhog",
+      "popularity": 5.4,
+      "aliases": [
+        "Woodchuck"
+      ]
+    },
+    {
+      "name": "Chipmunk",
+      "popularity": 6.2,
+      "aliases": []
+    },
+    {
+      "name": "Prairie Dog",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "Weasel",
+      "popularity": 4.9,
+      "aliases": []
+    },
+    {
+      "name": "Mink",
+      "popularity": 4.4,
+      "aliases": []
+    },
+    {
+      "name": "Mongoose",
+      "popularity": 4.6,
+      "aliases": []
+    },
+    {
+      "name": "Opossum",
+      "popularity": 5.1,
+      "aliases": [
+        "Possum"
+      ]
+    },
+    {
+      "name": "Wombat",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "Tasmanian Devil",
+      "popularity": 5,
+      "aliases": []
+    },
+    {
+      "name": "Wallaby",
+      "popularity": 4.3,
+      "aliases": []
+    },
+    {
+      "name": "Capybara",
+      "popularity": 6.8,
+      "aliases": []
+    },
+    {
+      "name": "Red Panda",
+      "popularity": 6.4,
+      "aliases": []
+    },
+    {
+      "name": "Polar Bear",
+      "popularity": 8.1,
+      "aliases": []
+    },
+    {
+      "name": "Grizzly Bear",
+      "popularity": 7.4,
+      "aliases": []
+    },
+    {
+      "name": "Rat",
+      "popularity": 7.8,
+      "aliases": []
+    },
+    {
+      "name": "Shrimp",
+      "popularity": 5.2,
+      "aliases": [
+        "Prawn"
+      ]
+    },
+    {
+      "name": "Clam",
+      "popularity": 4.5,
+      "aliases": []
+    },
+    {
+      "name": "Oyster",
+      "popularity": 4.4,
+      "aliases": []
+    },
+    {
+      "name": "Mussel",
+      "popularity": 4.1,
+      "aliases": []
+    },
+    {
+      "name": "Scallop",
+      "popularity": 4,
+      "aliases": []
+    },
+    {
+      "name": "Axolotl",
+      "popularity": 3.9,
+      "aliases": []
+    },
+    {
+      "name": "Pangolin",
+      "popularity": 3.6,
+      "aliases": []
+    },
+    {
+      "name": "Okapi",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Tapir",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Quokka",
+      "popularity": 3.5,
+      "aliases": []
+    },
+    {
+      "name": "Echidna",
+      "popularity": 3.1,
+      "aliases": []
+    },
+    {
+      "name": "Sugar Glider",
+      "popularity": 3.3,
+      "aliases": []
+    },
+    {
+      "name": "Fennec Fox",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Snow Leopard",
+      "popularity": 3.8,
+      "aliases": []
+    },
+    {
+      "name": "Clouded Leopard",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Serval",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Civet",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Genet",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Fossa",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Binturong",
+      "popularity": 1.5,
+      "aliases": [
+        "Bearcat"
+      ]
+    },
+    {
+      "name": "Coati",
+      "popularity": 1.8,
+      "aliases": [
+        "Coatimundi"
+      ]
+    },
+    {
+      "name": "Kinkajou",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Tarsier",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Aye-aye",
+      "popularity": 2.1,
+      "aliases": [
+        "Aye Aye"
+      ]
+    },
+    {
+      "name": "Loris",
+      "popularity": 1.6,
+      "aliases": [
+        "Slow Loris"
+      ]
+    },
+    {
+      "name": "Gibbon",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Mandrill",
+      "popularity": 2.6,
+      "aliases": []
+    },
+    {
+      "name": "Marmoset",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Tamarin",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Capuchin",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Howler Monkey",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Proboscis Monkey",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Dugong",
+      "popularity": 2,
+      "aliases": []
+    },
+    {
+      "name": "Vaquita",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Nautilus",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Cuttlefish",
+      "popularity": 3.1,
+      "aliases": []
+    },
+    {
+      "name": "Horseshoe Crab",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Mantis Shrimp",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Sea Urchin",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Sea Cucumber",
+      "popularity": 2.6,
+      "aliases": []
+    },
+    {
+      "name": "Anemone",
+      "popularity": 2.9,
+      "aliases": [
+        "Sea Anemone"
+      ]
+    },
+    {
+      "name": "Coral",
+      "popularity": 3.3,
+      "aliases": []
+    },
+    {
+      "name": "Anglerfish",
+      "popularity": 3.5,
+      "aliases": []
+    },
+    {
+      "name": "Coelacanth",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Sturgeon",
+      "popularity": 2.3,
+      "aliases": []
+    },
+    {
+      "name": "Lamprey",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Hagfish",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Moray Eel",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Lionfish",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Sunfish",
+      "popularity": 2.4,
+      "aliases": [
+        "Mola Mola"
+      ]
+    },
+    {
+      "name": "Blobfish",
+      "popularity": 3,
+      "aliases": []
+    },
+    {
+      "name": "Gharial",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Caiman",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Tuatara",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Basilisk",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Monitor Lizard",
+      "popularity": 2.6,
+      "aliases": []
+    },
+    {
+      "name": "Gila Monster",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Skink",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "Anole",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Cobra",
+      "popularity": 3.9,
+      "aliases": []
+    },
+    {
+      "name": "Python",
+      "popularity": 3.8,
+      "aliases": []
+    },
+    {
+      "name": "Boa Constrictor",
+      "popularity": 3.5,
+      "aliases": [
+        "Boa"
+      ]
+    },
+    {
+      "name": "Rattlesnake",
+      "popularity": 3.7,
+      "aliases": []
+    },
+    {
+      "name": "Anaconda",
+      "popularity": 3.6,
+      "aliases": []
+    },
+    {
+      "name": "Viper",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Mamba",
+      "popularity": 2.9,
+      "aliases": [
+        "Black Mamba"
+      ]
+    },
+    {
+      "name": "Cassowary",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Kiwi",
+      "popularity": 3.7,
+      "aliases": []
+    },
+    {
+      "name": "Shoebill",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "Secretary Bird",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Kookaburra",
+      "popularity": 3,
+      "aliases": []
+    },
+    {
+      "name": "Cockatoo",
+      "popularity": 3.3,
+      "aliases": []
+    },
+    {
+      "name": "Macaw",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Magpie",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Kingfisher",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Cormorant",
+      "popularity": 2,
+      "aliases": []
+    },
+    {
+      "name": "Osprey",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Condor",
+      "popularity": 3.1,
+      "aliases": []
+    },
+    {
+      "name": "Pheasant",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Quail",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Partridge",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Grouse",
+      "popularity": 2,
+      "aliases": []
+    },
+    {
+      "name": "Crane",
+      "popularity": 3.1,
+      "aliases": []
+    },
+    {
+      "name": "Ibis",
+      "popularity": 2.3,
+      "aliases": []
+    },
+    {
+      "name": "Egret",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Spoonbill",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Plover",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Sandpiper",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "Wren",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Finch",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Robin",
+      "popularity": 3.6,
+      "aliases": []
+    },
+    {
+      "name": "Cardinal",
+      "popularity": 3.5,
+      "aliases": []
+    },
+    {
+      "name": "Blue Jay",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Sparrow",
+      "popularity": 3.5,
+      "aliases": []
+    },
+    {
+      "name": "Swallow",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Starling",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Oriole",
+      "popularity": 2.3,
+      "aliases": []
+    },
+    {
+      "name": "Cicada",
+      "popularity": 3.1,
+      "aliases": []
+    },
+    {
+      "name": "Termite",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Flea",
+      "popularity": 3.3,
+      "aliases": []
+    },
+    {
+      "name": "Tick",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Centipede",
+      "popularity": 3.5,
+      "aliases": []
+    },
+    {
+      "name": "Millipede",
+      "popularity": 3,
+      "aliases": []
+    },
+    {
+      "name": "Tarantula",
+      "popularity": 3.7,
+      "aliases": []
+    },
+    {
+      "name": "Tardigrade",
+      "popularity": 2.6,
+      "aliases": [
+        "Water Bear"
+      ]
+    },
+    {
+      "name": "Leech",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Earthworm",
+      "popularity": 3.4,
+      "aliases": [
+        "Worm"
+      ]
+    },
+    {
+      "name": "Saiga",
+      "popularity": 0.7,
+      "aliases": [
+        "Saiga Antelope"
+      ]
+    },
+    {
+      "name": "Dik-dik",
+      "popularity": 1.4,
+      "aliases": [
+        "Dik Dik"
+      ]
+    },
+    {
+      "name": "Kudu",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Oryx",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Impala",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Wildebeest",
+      "popularity": 3.2,
+      "aliases": [
+        "Gnu"
+      ]
+    },
+    {
+      "name": "Ibex",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Chamois",
+      "popularity": 1.2,
+      "aliases": []
+    },
+    {
+      "name": "Musk Ox",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "Bongo",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Gerenuk",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Babirusa",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Peccary",
+      "popularity": 1.3,
+      "aliases": [
+        "Javelina"
+      ]
+    },
+    {
+      "name": "Hyrax",
+      "popularity": 1.1,
+      "aliases": [
+        "Rock Hyrax"
+      ]
+    },
+    {
+      "name": "Tenrec",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Solenodon",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Numbat",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Bilby",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Bandicoot",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Quoll",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Pika",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Marmot",
+      "popularity": 2.3,
+      "aliases": []
+    },
+    {
+      "name": "Vole",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Shrew",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Lemming",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Jerboa",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Dhole",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Jackal",
+      "popularity": 3.1,
+      "aliases": []
+    },
+    {
+      "name": "Marten",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Stoat",
+      "popularity": 1.5,
+      "aliases": [
+        "Ermine"
+      ]
+    },
+    {
+      "name": "Fisher",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Sable",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Zorilla",
+      "popularity": 0.3,
+      "aliases": []
+    },
+    {
+      "name": "Aardwolf",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Kakapo",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Hoatzin",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Potoo",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Lyrebird",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Bowerbird",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Caecilian",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Hellbender",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Olm",
+      "popularity": 0.4,
+      "aliases": []
+    },
+    {
+      "name": "Siren",
+      "popularity": 0.6,
+      "aliases": []
+    }
+  ],
+  "ambiguous": []
+}

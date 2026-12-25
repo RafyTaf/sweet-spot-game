@@ -1,0 +1,1297 @@
+{
+  "id": "sports",
+  "title": "Sports",
+  "prompt": "Name a sport",
+  "subtitle": "226 sports from Olympic to obscure",
+  "icon": "🏆",
+  "entries": [
+    {
+      "name": "Soccer",
+      "popularity": 95.8,
+      "aliases": [
+        "Association Football"
+      ]
+    },
+    {
+      "name": "Basketball",
+      "popularity": 94.6,
+      "aliases": []
+    },
+    {
+      "name": "American Football",
+      "popularity": 93.2,
+      "aliases": [
+        "Football",
+        "Gridiron Football"
+      ]
+    },
+    {
+      "name": "Baseball",
+      "popularity": 91.4,
+      "aliases": []
+    },
+    {
+      "name": "Tennis",
+      "popularity": 89.2,
+      "aliases": []
+    },
+    {
+      "name": "Golf",
+      "popularity": 86.5,
+      "aliases": []
+    },
+    {
+      "name": "Ice Hockey",
+      "popularity": 84.1,
+      "aliases": [
+        "Hockey"
+      ]
+    },
+    {
+      "name": "Swimming",
+      "popularity": 81.8,
+      "aliases": []
+    },
+    {
+      "name": "Boxing",
+      "popularity": 79.4,
+      "aliases": []
+    },
+    {
+      "name": "Volleyball",
+      "popularity": 77.2,
+      "aliases": []
+    },
+    {
+      "name": "Cricket",
+      "popularity": 74.6,
+      "aliases": []
+    },
+    {
+      "name": "Rugby",
+      "popularity": 71.8,
+      "aliases": [
+        "Rugby Union",
+        "Rugby League"
+      ]
+    },
+    {
+      "name": "Track and Field",
+      "popularity": 69.5,
+      "aliases": [
+        "Athletics",
+        "Running"
+      ]
+    },
+    {
+      "name": "Gymnastics",
+      "popularity": 67.2,
+      "aliases": []
+    },
+    {
+      "name": "Wrestling",
+      "popularity": 64.8,
+      "aliases": []
+    },
+    {
+      "name": "Cycling",
+      "popularity": 62.4,
+      "aliases": [
+        "Biking"
+      ]
+    },
+    {
+      "name": "Skiing",
+      "popularity": 60.1,
+      "aliases": [
+        "Alpine Skiing"
+      ]
+    },
+    {
+      "name": "Snowboarding",
+      "popularity": 57.6,
+      "aliases": []
+    },
+    {
+      "name": "Surfing",
+      "popularity": 55.4,
+      "aliases": []
+    },
+    {
+      "name": "Skateboarding",
+      "popularity": 53.8,
+      "aliases": []
+    },
+    {
+      "name": "Bowling",
+      "popularity": 52.1,
+      "aliases": [
+        "Ten-Pin Bowling"
+      ]
+    },
+    {
+      "name": "Table Tennis",
+      "popularity": 50.4,
+      "aliases": [
+        "Ping Pong",
+        "Ping-Pong"
+      ]
+    },
+    {
+      "name": "Badminton",
+      "popularity": 48.6,
+      "aliases": []
+    },
+    {
+      "name": "Mixed Martial Arts",
+      "popularity": 47.2,
+      "aliases": [
+        "MMA"
+      ]
+    },
+    {
+      "name": "Karate",
+      "popularity": 45.8,
+      "aliases": []
+    },
+    {
+      "name": "Softball",
+      "popularity": 44.3,
+      "aliases": []
+    },
+    {
+      "name": "Figure Skating",
+      "popularity": 42.9,
+      "aliases": []
+    },
+    {
+      "name": "Formula 1",
+      "popularity": 41.5,
+      "aliases": [
+        "Auto Racing",
+        "Motorsport",
+        "F1",
+        "Racing"
+      ]
+    },
+    {
+      "name": "Pickleball",
+      "popularity": 40.2,
+      "aliases": []
+    },
+    {
+      "name": "Horse Racing",
+      "popularity": 38.9,
+      "aliases": []
+    },
+    {
+      "name": "Field Hockey",
+      "popularity": 37.4,
+      "aliases": []
+    },
+    {
+      "name": "Lacrosse",
+      "popularity": 36.1,
+      "aliases": []
+    },
+    {
+      "name": "Archery",
+      "popularity": 34.8,
+      "aliases": []
+    },
+    {
+      "name": "Fencing",
+      "popularity": 33.5,
+      "aliases": []
+    },
+    {
+      "name": "Rowing",
+      "popularity": 32.2,
+      "aliases": [
+        "Crew"
+      ]
+    },
+    {
+      "name": "Diving",
+      "popularity": 31,
+      "aliases": []
+    },
+    {
+      "name": "Weightlifting",
+      "popularity": 29.8,
+      "aliases": [
+        "Olympic Weightlifting"
+      ]
+    },
+    {
+      "name": "Judo",
+      "popularity": 28.6,
+      "aliases": []
+    },
+    {
+      "name": "Taekwondo",
+      "popularity": 27.5,
+      "aliases": []
+    },
+    {
+      "name": "Rock Climbing",
+      "popularity": 26.4,
+      "aliases": [
+        "Climbing",
+        "Sport Climbing"
+      ]
+    },
+    {
+      "name": "Water Polo",
+      "popularity": 25.1,
+      "aliases": []
+    },
+    {
+      "name": "Curling",
+      "popularity": 24.3,
+      "aliases": []
+    },
+    {
+      "name": "Squash",
+      "popularity": 23.5,
+      "aliases": []
+    },
+    {
+      "name": "Handball",
+      "popularity": 22.7,
+      "aliases": [
+        "Team Handball"
+      ]
+    },
+    {
+      "name": "Triathlon",
+      "popularity": 21.9,
+      "aliases": []
+    },
+    {
+      "name": "Polo",
+      "popularity": 21.2,
+      "aliases": []
+    },
+    {
+      "name": "Kickboxing",
+      "popularity": 20.5,
+      "aliases": []
+    },
+    {
+      "name": "Muay Thai",
+      "popularity": 19.8,
+      "aliases": []
+    },
+    {
+      "name": "Brazilian Jiu-Jitsu",
+      "popularity": 19.1,
+      "aliases": [
+        "BJJ",
+        "Jiu-Jitsu",
+        "Jiu Jitsu"
+      ]
+    },
+    {
+      "name": "Kung Fu",
+      "popularity": 18.5,
+      "aliases": [
+        "Wushu"
+      ]
+    },
+    {
+      "name": "Darts",
+      "popularity": 17.9,
+      "aliases": []
+    },
+    {
+      "name": "Billiards",
+      "popularity": 17.3,
+      "aliases": [
+        "Pool"
+      ]
+    },
+    {
+      "name": "Snooker",
+      "popularity": 16.7,
+      "aliases": []
+    },
+    {
+      "name": "Cheerleading",
+      "popularity": 16.1,
+      "aliases": []
+    },
+    {
+      "name": "NASCAR",
+      "popularity": 15.6,
+      "aliases": [
+        "Stock Car Racing"
+      ]
+    },
+    {
+      "name": "Motocross",
+      "popularity": 15,
+      "aliases": []
+    },
+    {
+      "name": "BMX",
+      "popularity": 14.5,
+      "aliases": [
+        "BMX Racing"
+      ]
+    },
+    {
+      "name": "Kayaking",
+      "popularity": 14,
+      "aliases": []
+    },
+    {
+      "name": "Canoeing",
+      "popularity": 13.5,
+      "aliases": []
+    },
+    {
+      "name": "Sailing",
+      "popularity": 13,
+      "aliases": [
+        "Yachting"
+      ]
+    },
+    {
+      "name": "Bobsled",
+      "popularity": 12.6,
+      "aliases": [
+        "Bobsleigh"
+      ]
+    },
+    {
+      "name": "Luge",
+      "popularity": 12.1,
+      "aliases": []
+    },
+    {
+      "name": "Speed Skating",
+      "popularity": 11.7,
+      "aliases": []
+    },
+    {
+      "name": "Cross-Country Skiing",
+      "popularity": 11.3,
+      "aliases": [
+        "Nordic Skiing"
+      ]
+    },
+    {
+      "name": "Racquetball",
+      "popularity": 10.9,
+      "aliases": []
+    },
+    {
+      "name": "Ultimate Frisbee",
+      "popularity": 10.5,
+      "aliases": [
+        "Ultimate"
+      ]
+    },
+    {
+      "name": "Disc Golf",
+      "popularity": 10.2,
+      "aliases": [
+        "Frisbee Golf"
+      ]
+    },
+    {
+      "name": "Australian Rules Football",
+      "popularity": 9.7,
+      "aliases": [
+        "AFL",
+        "Aussie Rules"
+      ]
+    },
+    {
+      "name": "Dodgeball",
+      "popularity": 9.4,
+      "aliases": []
+    },
+    {
+      "name": "Kickball",
+      "popularity": 9,
+      "aliases": []
+    },
+    {
+      "name": "Flag Football",
+      "popularity": 8.7,
+      "aliases": []
+    },
+    {
+      "name": "Beach Volleyball",
+      "popularity": 8.4,
+      "aliases": []
+    },
+    {
+      "name": "Futsal",
+      "popularity": 8.1,
+      "aliases": []
+    },
+    {
+      "name": "Padel",
+      "popularity": 7.8,
+      "aliases": [
+        "Padel Tennis"
+      ]
+    },
+    {
+      "name": "Croquet",
+      "popularity": 7.5,
+      "aliases": []
+    },
+    {
+      "name": "Bocce",
+      "popularity": 7.2,
+      "aliases": [
+        "Bocce Ball"
+      ]
+    },
+    {
+      "name": "Cornhole",
+      "popularity": 7,
+      "aliases": []
+    },
+    {
+      "name": "Horseshoes",
+      "popularity": 6.7,
+      "aliases": []
+    },
+    {
+      "name": "Shuffleboard",
+      "popularity": 6.4,
+      "aliases": []
+    },
+    {
+      "name": "Sumo",
+      "popularity": 8.9,
+      "aliases": [
+        "Sumo Wrestling"
+      ]
+    },
+    {
+      "name": "Kendo",
+      "popularity": 6.2,
+      "aliases": []
+    },
+    {
+      "name": "Aikido",
+      "popularity": 6,
+      "aliases": []
+    },
+    {
+      "name": "Capoeira",
+      "popularity": 5.8,
+      "aliases": []
+    },
+    {
+      "name": "Krav Maga",
+      "popularity": 5.6,
+      "aliases": []
+    },
+    {
+      "name": "Powerlifting",
+      "popularity": 7.4,
+      "aliases": []
+    },
+    {
+      "name": "Bodybuilding",
+      "popularity": 7.1,
+      "aliases": []
+    },
+    {
+      "name": "CrossFit",
+      "popularity": 6.9,
+      "aliases": []
+    },
+    {
+      "name": "Marathon",
+      "popularity": 7.6,
+      "aliases": []
+    },
+    {
+      "name": "Decathlon",
+      "popularity": 6.3,
+      "aliases": []
+    },
+    {
+      "name": "Heptathlon",
+      "popularity": 5.2,
+      "aliases": []
+    },
+    {
+      "name": "Pentathlon",
+      "popularity": 5.4,
+      "aliases": [
+        "Modern Pentathlon"
+      ]
+    },
+    {
+      "name": "Biathlon",
+      "popularity": 6.5,
+      "aliases": []
+    },
+    {
+      "name": "Skeleton",
+      "popularity": 6.1,
+      "aliases": []
+    },
+    {
+      "name": "Ski Jumping",
+      "popularity": 6.8,
+      "aliases": []
+    },
+    {
+      "name": "Freestyle Skiing",
+      "popularity": 5.9,
+      "aliases": []
+    },
+    {
+      "name": "Ice Skating",
+      "popularity": 7.3,
+      "aliases": []
+    },
+    {
+      "name": "Roller Derby",
+      "popularity": 6.6,
+      "aliases": []
+    },
+    {
+      "name": "Roller Skating",
+      "popularity": 5.7,
+      "aliases": []
+    },
+    {
+      "name": "Inline Skating",
+      "popularity": 5.1,
+      "aliases": []
+    },
+    {
+      "name": "Equestrian",
+      "popularity": 6.4,
+      "aliases": [
+        "Dressage",
+        "Show Jumping"
+      ]
+    },
+    {
+      "name": "Rodeo",
+      "popularity": 6.2,
+      "aliases": [
+        "Bull Riding"
+      ]
+    },
+    {
+      "name": "Shooting",
+      "popularity": 6,
+      "aliases": [
+        "Sport Shooting",
+        "Skeet Shooting",
+        "Trap Shooting"
+      ]
+    },
+    {
+      "name": "Paintball",
+      "popularity": 5.8,
+      "aliases": []
+    },
+    {
+      "name": "Airsoft",
+      "popularity": 5,
+      "aliases": []
+    },
+    {
+      "name": "Laser Tag",
+      "popularity": 4.7,
+      "aliases": []
+    },
+    {
+      "name": "Parkour",
+      "popularity": 5.9,
+      "aliases": [
+        "Freerunning"
+      ]
+    },
+    {
+      "name": "Bouldering",
+      "popularity": 5.5,
+      "aliases": []
+    },
+    {
+      "name": "Mountaineering",
+      "popularity": 4.8,
+      "aliases": []
+    },
+    {
+      "name": "Skydiving",
+      "popularity": 5.4,
+      "aliases": []
+    },
+    {
+      "name": "Paragliding",
+      "popularity": 4.6,
+      "aliases": []
+    },
+    {
+      "name": "Hang Gliding",
+      "popularity": 4.4,
+      "aliases": []
+    },
+    {
+      "name": "Windsurfing",
+      "popularity": 5.2,
+      "aliases": []
+    },
+    {
+      "name": "Kitesurfing",
+      "popularity": 4.9,
+      "aliases": [
+        "Kiteboarding"
+      ]
+    },
+    {
+      "name": "Wakeboarding",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Water Skiing",
+      "popularity": 5.6,
+      "aliases": [
+        "Waterskiing"
+      ]
+    },
+    {
+      "name": "Paddleboarding",
+      "popularity": 5.1,
+      "aliases": [
+        "Stand-Up Paddleboarding",
+        "SUP"
+      ]
+    },
+    {
+      "name": "Rafting",
+      "popularity": 4.7,
+      "aliases": [
+        "Whitewater Rafting"
+      ]
+    },
+    {
+      "name": "Scuba Diving",
+      "popularity": 5,
+      "aliases": []
+    },
+    {
+      "name": "Freediving",
+      "popularity": 4.3,
+      "aliases": []
+    },
+    {
+      "name": "Synchronized Swimming",
+      "popularity": 5.8,
+      "aliases": [
+        "Artistic Swimming"
+      ]
+    },
+    {
+      "name": "Trampoline",
+      "popularity": 4.8,
+      "aliases": [
+        "Trampolining"
+      ]
+    },
+    {
+      "name": "Rhythmic Gymnastics",
+      "popularity": 4.6,
+      "aliases": []
+    },
+    {
+      "name": "Racketlon",
+      "popularity": 1.2,
+      "aliases": []
+    },
+    {
+      "name": "Gaelic Football",
+      "popularity": 4.5,
+      "aliases": []
+    },
+    {
+      "name": "Hurling",
+      "popularity": 4.4,
+      "aliases": []
+    },
+    {
+      "name": "Netball",
+      "popularity": 5.2,
+      "aliases": []
+    },
+    {
+      "name": "Rounders",
+      "popularity": 4.1,
+      "aliases": []
+    },
+    {
+      "name": "Jai Alai",
+      "popularity": 4.2,
+      "aliases": []
+    },
+    {
+      "name": "Chess",
+      "popularity": 6.7,
+      "aliases": []
+    },
+    {
+      "name": "Esports",
+      "popularity": 5.3,
+      "aliases": []
+    },
+    {
+      "name": "Fishing",
+      "popularity": 5.5,
+      "aliases": [
+        "Sport Fishing",
+        "Angling"
+      ]
+    },
+    {
+      "name": "Arm Wrestling",
+      "popularity": 4.9,
+      "aliases": []
+    },
+    {
+      "name": "Tug of War",
+      "popularity": 4.6,
+      "aliases": []
+    },
+    {
+      "name": "Jump Rope",
+      "popularity": 4.2,
+      "aliases": []
+    },
+    {
+      "name": "Breakdancing",
+      "popularity": 4.8,
+      "aliases": [
+        "Breaking"
+      ]
+    },
+    {
+      "name": "Ballroom Dancing",
+      "popularity": 4.3,
+      "aliases": [
+        "DanceSport"
+      ]
+    },
+    {
+      "name": "Rally Racing",
+      "popularity": 4.7,
+      "aliases": [
+        "Rallying"
+      ]
+    },
+    {
+      "name": "Drag Racing",
+      "popularity": 4.5,
+      "aliases": []
+    },
+    {
+      "name": "Kart Racing",
+      "popularity": 4.4,
+      "aliases": [
+        "Go-Karting",
+        "Karting"
+      ]
+    },
+    {
+      "name": "IndyCar",
+      "popularity": 4.9,
+      "aliases": []
+    },
+    {
+      "name": "MotoGP",
+      "popularity": 4.6,
+      "aliases": [
+        "Motorcycle Racing"
+      ]
+    },
+    {
+      "name": "Sepak Takraw",
+      "popularity": 2.8,
+      "aliases": [
+        "Kick Volleyball"
+      ]
+    },
+    {
+      "name": "Kabaddi",
+      "popularity": 3.4,
+      "aliases": []
+    },
+    {
+      "name": "Bandy",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Korfball",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Pétanque",
+      "popularity": 2.5,
+      "aliases": [
+        "Petanque"
+      ]
+    },
+    {
+      "name": "Lawn Bowls",
+      "popularity": 3.1,
+      "aliases": [
+        "Bowls"
+      ]
+    },
+    {
+      "name": "Floorball",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Ringette",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Broomball",
+      "popularity": 1.8,
+      "aliases": []
+    },
+    {
+      "name": "Underwater Hockey",
+      "popularity": 2.1,
+      "aliases": [
+        "Octopush"
+      ]
+    },
+    {
+      "name": "Underwater Rugby",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Canoe Polo",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Dragon Boat Racing",
+      "popularity": 2.6,
+      "aliases": [
+        "Dragon Boating"
+      ]
+    },
+    {
+      "name": "Outrigger Canoeing",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Orienteering",
+      "popularity": 3,
+      "aliases": []
+    },
+    {
+      "name": "Fell Running",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Racewalking",
+      "popularity": 2.7,
+      "aliases": [
+        "Race Walking"
+      ]
+    },
+    {
+      "name": "Steeplechase",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Hammer Throw",
+      "popularity": 3.2,
+      "aliases": []
+    },
+    {
+      "name": "Javelin",
+      "popularity": 3.6,
+      "aliases": [
+        "Javelin Throw"
+      ]
+    },
+    {
+      "name": "Shot Put",
+      "popularity": 3.8,
+      "aliases": []
+    },
+    {
+      "name": "Discus",
+      "popularity": 3.5,
+      "aliases": [
+        "Discus Throw"
+      ]
+    },
+    {
+      "name": "Pole Vault",
+      "popularity": 3.9,
+      "aliases": []
+    },
+    {
+      "name": "High Jump",
+      "popularity": 3.7,
+      "aliases": []
+    },
+    {
+      "name": "Long Jump",
+      "popularity": 3.7,
+      "aliases": []
+    },
+    {
+      "name": "Triple Jump",
+      "popularity": 3,
+      "aliases": []
+    },
+    {
+      "name": "Caber Toss",
+      "popularity": 1.9,
+      "aliases": []
+    },
+    {
+      "name": "Log Rolling",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Woodchopping",
+      "popularity": 1.3,
+      "aliases": [
+        "Timbersports"
+      ]
+    },
+    {
+      "name": "Buzkashi",
+      "popularity": 1.2,
+      "aliases": []
+    },
+    {
+      "name": "Pato",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Shinty",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Camogie",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Basque Pelota",
+      "popularity": 1.3,
+      "aliases": [
+        "Pelota"
+      ]
+    },
+    {
+      "name": "Fives",
+      "popularity": 0.9,
+      "aliases": [
+        "Eton Fives",
+        "Rugby Fives"
+      ]
+    },
+    {
+      "name": "Real Tennis",
+      "popularity": 1.4,
+      "aliases": [
+        "Court Tennis"
+      ]
+    },
+    {
+      "name": "Jeu de Paume",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Teqball",
+      "popularity": 2,
+      "aliases": []
+    },
+    {
+      "name": "Footgolf",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Bossaball",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Fistball",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Tchoukball",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Kin-Ball",
+      "popularity": 0.7,
+      "aliases": [
+        "Kinball"
+      ]
+    },
+    {
+      "name": "Quidditch",
+      "popularity": 2.3,
+      "aliases": [
+        "Quadball"
+      ]
+    },
+    {
+      "name": "Spikeball",
+      "popularity": 3.5,
+      "aliases": [
+        "Roundnet"
+      ]
+    },
+    {
+      "name": "Wiffle Ball",
+      "popularity": 3.4,
+      "aliases": [
+        "Wiffleball"
+      ]
+    },
+    {
+      "name": "Stickball",
+      "popularity": 2.6,
+      "aliases": []
+    },
+    {
+      "name": "Pesäpallo",
+      "popularity": 0.6,
+      "aliases": [
+        "Pesapallo"
+      ]
+    },
+    {
+      "name": "Kho Kho",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Mallakhamba",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Sambo",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Savate",
+      "popularity": 1.3,
+      "aliases": []
+    },
+    {
+      "name": "Wing Chun",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Silat",
+      "popularity": 1.1,
+      "aliases": [
+        "Pencak Silat"
+      ]
+    },
+    {
+      "name": "Eskrima",
+      "popularity": 1.2,
+      "aliases": [
+        "Kali",
+        "Arnis"
+      ]
+    },
+    {
+      "name": "Hapkido",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Kyudo",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Iaido",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Naginata",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Sanda",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Lethwei",
+      "popularity": 1,
+      "aliases": []
+    },
+    {
+      "name": "Glima",
+      "popularity": 0.5,
+      "aliases": []
+    },
+    {
+      "name": "Pankration",
+      "popularity": 1.4,
+      "aliases": []
+    },
+    {
+      "name": "Chess Boxing",
+      "popularity": 2.1,
+      "aliases": [
+        "Chessboxing"
+      ]
+    },
+    {
+      "name": "Cycle Ball",
+      "popularity": 0.8,
+      "aliases": []
+    },
+    {
+      "name": "Artistic Cycling",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Cyclocross",
+      "popularity": 2.3,
+      "aliases": [
+        "Cyclo-cross"
+      ]
+    },
+    {
+      "name": "Track Cycling",
+      "popularity": 2.8,
+      "aliases": []
+    },
+    {
+      "name": "Mountain Biking",
+      "popularity": 3.9,
+      "aliases": [
+        "MTB"
+      ]
+    },
+    {
+      "name": "Skijoring",
+      "popularity": 0.9,
+      "aliases": []
+    },
+    {
+      "name": "Telemark Skiing",
+      "popularity": 1.2,
+      "aliases": []
+    },
+    {
+      "name": "Ice Climbing",
+      "popularity": 2.5,
+      "aliases": []
+    },
+    {
+      "name": "Ice Yachting",
+      "popularity": 0.6,
+      "aliases": []
+    },
+    {
+      "name": "Canyoning",
+      "popularity": 1.7,
+      "aliases": []
+    },
+    {
+      "name": "Coasteering",
+      "popularity": 0.7,
+      "aliases": []
+    },
+    {
+      "name": "Surf Lifesaving",
+      "popularity": 1.1,
+      "aliases": []
+    },
+    {
+      "name": "Bodyboarding",
+      "popularity": 2.4,
+      "aliases": []
+    },
+    {
+      "name": "Skimboarding",
+      "popularity": 2.7,
+      "aliases": []
+    },
+    {
+      "name": "Wakesurfing",
+      "popularity": 2.2,
+      "aliases": []
+    },
+    {
+      "name": "Flyboarding",
+      "popularity": 1.6,
+      "aliases": []
+    },
+    {
+      "name": "Wingsuit Flying",
+      "popularity": 2.1,
+      "aliases": []
+    },
+    {
+      "name": "BASE Jumping",
+      "popularity": 2.9,
+      "aliases": []
+    },
+    {
+      "name": "Gliding",
+      "popularity": 2,
+      "aliases": [
+        "Soaring"
+      ]
+    },
+    {
+      "name": "Aerobatics",
+      "popularity": 1.5,
+      "aliases": []
+    },
+    {
+      "name": "Drone Racing",
+      "popularity": 2.4,
+      "aliases": []
+    }
+  ],
+  "ambiguous": []
+}

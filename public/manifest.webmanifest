@@ -1,0 +1,30 @@
+{
+  "name": "Hit the Sweet Spot",
+  "short_name": "Sweet Spot",
+  "description": "Daily open-ended trivia where you aim for the middle-popularity sweet spot — not too obvious, not too obscure.",
+  "start_url": "/sweet-spot-game/",
+  "scope": "/sweet-spot-game/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "icons": [
+    {
+      "src": "/sweet-spot-game/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/sweet-spot-game/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/sweet-spot-game/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

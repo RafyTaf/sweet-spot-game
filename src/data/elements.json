@@ -1,0 +1,841 @@
+{
+  "id": "elements",
+  "title": "Chemical Elements",
+  "prompt": "Name a chemical element",
+  "subtitle": "All 118 elements on the periodic table",
+  "icon": "⚛️",
+  "entries": [
+    {
+      "name": "Hydrogen",
+      "popularity": 94.2,
+      "aliases": [
+        "H"
+      ]
+    },
+    {
+      "name": "Oxygen",
+      "popularity": 95.8,
+      "aliases": [
+        "O"
+      ]
+    },
+    {
+      "name": "Carbon",
+      "popularity": 91.5,
+      "aliases": [
+        "C"
+      ]
+    },
+    {
+      "name": "Gold",
+      "popularity": 93.4,
+      "aliases": [
+        "Au"
+      ]
+    },
+    {
+      "name": "Helium",
+      "popularity": 88.6,
+      "aliases": [
+        "He"
+      ]
+    },
+    {
+      "name": "Iron",
+      "popularity": 87.2,
+      "aliases": [
+        "Fe"
+      ]
+    },
+    {
+      "name": "Silver",
+      "popularity": 85.4,
+      "aliases": [
+        "Ag"
+      ]
+    },
+    {
+      "name": "Nitrogen",
+      "popularity": 83.1,
+      "aliases": [
+        "N"
+      ]
+    },
+    {
+      "name": "Copper",
+      "popularity": 80.5,
+      "aliases": [
+        "Cu"
+      ]
+    },
+    {
+      "name": "Sodium",
+      "popularity": 78.2,
+      "aliases": [
+        "Na"
+      ]
+    },
+    {
+      "name": "Calcium",
+      "popularity": 76.4,
+      "aliases": [
+        "Ca"
+      ]
+    },
+    {
+      "name": "Chlorine",
+      "popularity": 74.1,
+      "aliases": [
+        "Cl"
+      ]
+    },
+    {
+      "name": "Aluminum",
+      "popularity": 72.8,
+      "aliases": [
+        "Aluminium",
+        "Al"
+      ]
+    },
+    {
+      "name": "Mercury",
+      "popularity": 70.3,
+      "aliases": [
+        "Hg",
+        "Quicksilver"
+      ]
+    },
+    {
+      "name": "Potassium",
+      "popularity": 68.7,
+      "aliases": [
+        "K"
+      ]
+    },
+    {
+      "name": "Lead",
+      "popularity": 66.5,
+      "aliases": [
+        "Pb"
+      ]
+    },
+    {
+      "name": "Uranium",
+      "popularity": 64.2,
+      "aliases": [
+        "U"
+      ]
+    },
+    {
+      "name": "Platinum",
+      "popularity": 61.9,
+      "aliases": [
+        "Pt"
+      ]
+    },
+    {
+      "name": "Neon",
+      "popularity": 58.6,
+      "aliases": [
+        "Ne"
+      ]
+    },
+    {
+      "name": "Zinc",
+      "popularity": 56.4,
+      "aliases": [
+        "Zn"
+      ]
+    },
+    {
+      "name": "Lithium",
+      "popularity": 54.1,
+      "aliases": [
+        "Li"
+      ]
+    },
+    {
+      "name": "Magnesium",
+      "popularity": 51.8,
+      "aliases": [
+        "Mg"
+      ]
+    },
+    {
+      "name": "Silicon",
+      "popularity": 49.5,
+      "aliases": [
+        "Si"
+      ]
+    },
+    {
+      "name": "Sulfur",
+      "popularity": 47.3,
+      "aliases": [
+        "Sulphur",
+        "S"
+      ]
+    },
+    {
+      "name": "Titanium",
+      "popularity": 45.2,
+      "aliases": [
+        "Ti"
+      ]
+    },
+    {
+      "name": "Nickel",
+      "popularity": 43,
+      "aliases": [
+        "Ni"
+      ]
+    },
+    {
+      "name": "Phosphorus",
+      "popularity": 40.8,
+      "aliases": [
+        "P"
+      ]
+    },
+    {
+      "name": "Tin",
+      "popularity": 38.6,
+      "aliases": [
+        "Sn"
+      ]
+    },
+    {
+      "name": "Plutonium",
+      "popularity": 36.4,
+      "aliases": [
+        "Pu"
+      ]
+    },
+    {
+      "name": "Fluorine",
+      "popularity": 34.5,
+      "aliases": [
+        "F"
+      ]
+    },
+    {
+      "name": "Iodine",
+      "popularity": 32.8,
+      "aliases": [
+        "I"
+      ]
+    },
+    {
+      "name": "Argon",
+      "popularity": 30.9,
+      "aliases": [
+        "Ar"
+      ]
+    },
+    {
+      "name": "Cobalt",
+      "popularity": 28.7,
+      "aliases": [
+        "Co"
+      ]
+    },
+    {
+      "name": "Chromium",
+      "popularity": 26.8,
+      "aliases": [
+        "Cr"
+      ]
+    },
+    {
+      "name": "Boron",
+      "popularity": 24.9,
+      "aliases": [
+        "B"
+      ]
+    },
+    {
+      "name": "Tungsten",
+      "popularity": 23.4,
+      "aliases": [
+        "W",
+        "Wolfram"
+      ]
+    },
+    {
+      "name": "Krypton",
+      "popularity": 22.1,
+      "aliases": [
+        "Kr"
+      ]
+    },
+    {
+      "name": "Radium",
+      "popularity": 20.8,
+      "aliases": [
+        "Ra"
+      ]
+    },
+    {
+      "name": "Arsenic",
+      "popularity": 19.6,
+      "aliases": [
+        "As"
+      ]
+    },
+    {
+      "name": "Manganese",
+      "popularity": 18.4,
+      "aliases": [
+        "Mn"
+      ]
+    },
+    {
+      "name": "Beryllium",
+      "popularity": 17.2,
+      "aliases": [
+        "Be"
+      ]
+    },
+    {
+      "name": "Xenon",
+      "popularity": 16.3,
+      "aliases": [
+        "Xe"
+      ]
+    },
+    {
+      "name": "Radon",
+      "popularity": 15.4,
+      "aliases": [
+        "Rn"
+      ]
+    },
+    {
+      "name": "Bromine",
+      "popularity": 14.6,
+      "aliases": [
+        "Br"
+      ]
+    },
+    {
+      "name": "Barium",
+      "popularity": 13.8,
+      "aliases": [
+        "Ba"
+      ]
+    },
+    {
+      "name": "Cadmium",
+      "popularity": 13,
+      "aliases": [
+        "Cd"
+      ]
+    },
+    {
+      "name": "Palladium",
+      "popularity": 12.2,
+      "aliases": [
+        "Pd"
+      ]
+    },
+    {
+      "name": "Gallium",
+      "popularity": 11.5,
+      "aliases": [
+        "Ga"
+      ]
+    },
+    {
+      "name": "Cesium",
+      "popularity": 10.8,
+      "aliases": [
+        "Caesium",
+        "Cs"
+      ]
+    },
+    {
+      "name": "Bismuth",
+      "popularity": 10.2,
+      "aliases": [
+        "Bi"
+      ]
+    },
+    {
+      "name": "Selenium",
+      "popularity": 11.8,
+      "aliases": [
+        "Se"
+      ]
+    },
+    {
+      "name": "Strontium",
+      "popularity": 11.3,
+      "aliases": [
+        "Sr"
+      ]
+    },
+    {
+      "name": "Vanadium",
+      "popularity": 10.9,
+      "aliases": [
+        "V"
+      ]
+    },
+    {
+      "name": "Antimony",
+      "popularity": 10.6,
+      "aliases": [
+        "Sb"
+      ]
+    },
+    {
+      "name": "Germanium",
+      "popularity": 10.4,
+      "aliases": [
+        "Ge"
+      ]
+    },
+    {
+      "name": "Molybdenum",
+      "popularity": 10.1,
+      "aliases": [
+        "Mo"
+      ]
+    },
+    {
+      "name": "Rhodium",
+      "popularity": 6.6,
+      "aliases": [
+        "Rh"
+      ]
+    },
+    {
+      "name": "Iridium",
+      "popularity": 6.2,
+      "aliases": [
+        "Ir"
+      ]
+    },
+    {
+      "name": "Osmium",
+      "popularity": 5.8,
+      "aliases": [
+        "Os"
+      ]
+    },
+    {
+      "name": "Zirconium",
+      "popularity": 5.4,
+      "aliases": [
+        "Zr"
+      ]
+    },
+    {
+      "name": "Rubidium",
+      "popularity": 5.1,
+      "aliases": [
+        "Rb"
+      ]
+    },
+    {
+      "name": "Francium",
+      "popularity": 4.8,
+      "aliases": [
+        "Fr"
+      ]
+    },
+    {
+      "name": "Indium",
+      "popularity": 4.5,
+      "aliases": [
+        "In"
+      ]
+    },
+    {
+      "name": "Thallium",
+      "popularity": 4.2,
+      "aliases": [
+        "Tl"
+      ]
+    },
+    {
+      "name": "Tellurium",
+      "popularity": 3.9,
+      "aliases": [
+        "Te"
+      ]
+    },
+    {
+      "name": "Polonium",
+      "popularity": 3.7,
+      "aliases": [
+        "Po"
+      ]
+    },
+    {
+      "name": "Astatine",
+      "popularity": 3.5,
+      "aliases": [
+        "At"
+      ]
+    },
+    {
+      "name": "Scandium",
+      "popularity": 3.3,
+      "aliases": [
+        "Sc"
+      ]
+    },
+    {
+      "name": "Yttrium",
+      "popularity": 3.1,
+      "aliases": [
+        "Y"
+      ]
+    },
+    {
+      "name": "Niobium",
+      "popularity": 2.9,
+      "aliases": [
+        "Nb"
+      ]
+    },
+    {
+      "name": "Tantalum",
+      "popularity": 2.8,
+      "aliases": [
+        "Ta"
+      ]
+    },
+    {
+      "name": "Rhenium",
+      "popularity": 2.6,
+      "aliases": [
+        "Re"
+      ]
+    },
+    {
+      "name": "Ruthenium",
+      "popularity": 2.5,
+      "aliases": [
+        "Ru"
+      ]
+    },
+    {
+      "name": "Hafnium",
+      "popularity": 2.4,
+      "aliases": [
+        "Hf"
+      ]
+    },
+    {
+      "name": "Thorium",
+      "popularity": 2.7,
+      "aliases": [
+        "Th"
+      ]
+    },
+    {
+      "name": "Neodymium",
+      "popularity": 3.6,
+      "aliases": [
+        "Nd"
+      ]
+    },
+    {
+      "name": "Lanthanum",
+      "popularity": 2.2,
+      "aliases": [
+        "La"
+      ]
+    },
+    {
+      "name": "Cerium",
+      "popularity": 2.1,
+      "aliases": [
+        "Ce"
+      ]
+    },
+    {
+      "name": "Americium",
+      "popularity": 2.3,
+      "aliases": [
+        "Am"
+      ]
+    },
+    {
+      "name": "Californium",
+      "popularity": 2,
+      "aliases": [
+        "Cf"
+      ]
+    },
+    {
+      "name": "Einsteinium",
+      "popularity": 2.4,
+      "aliases": [
+        "Es"
+      ]
+    },
+    {
+      "name": "Curium",
+      "popularity": 1.9,
+      "aliases": [
+        "Cm"
+      ]
+    },
+    {
+      "name": "Actinium",
+      "popularity": 1.8,
+      "aliases": [
+        "Ac"
+      ]
+    },
+    {
+      "name": "Technetium",
+      "popularity": 1.8,
+      "aliases": [
+        "Tc"
+      ]
+    },
+    {
+      "name": "Promethium",
+      "popularity": 1.6,
+      "aliases": [
+        "Pm"
+      ]
+    },
+    {
+      "name": "Samarium",
+      "popularity": 1.5,
+      "aliases": [
+        "Sm"
+      ]
+    },
+    {
+      "name": "Europium",
+      "popularity": 1.7,
+      "aliases": [
+        "Eu"
+      ]
+    },
+    {
+      "name": "Gadolinium",
+      "popularity": 1.5,
+      "aliases": [
+        "Gd"
+      ]
+    },
+    {
+      "name": "Terbium",
+      "popularity": 1.4,
+      "aliases": [
+        "Tb"
+      ]
+    },
+    {
+      "name": "Dysprosium",
+      "popularity": 1.3,
+      "aliases": [
+        "Dy"
+      ]
+    },
+    {
+      "name": "Holmium",
+      "popularity": 1.2,
+      "aliases": [
+        "Ho"
+      ]
+    },
+    {
+      "name": "Erbium",
+      "popularity": 1.3,
+      "aliases": [
+        "Er"
+      ]
+    },
+    {
+      "name": "Thulium",
+      "popularity": 1.1,
+      "aliases": [
+        "Tm"
+      ]
+    },
+    {
+      "name": "Ytterbium",
+      "popularity": 1.2,
+      "aliases": [
+        "Yb"
+      ]
+    },
+    {
+      "name": "Lutetium",
+      "popularity": 1.1,
+      "aliases": [
+        "Lu"
+      ]
+    },
+    {
+      "name": "Praseodymium",
+      "popularity": 1,
+      "aliases": [
+        "Pr"
+      ]
+    },
+    {
+      "name": "Protactinium",
+      "popularity": 1,
+      "aliases": [
+        "Pa"
+      ]
+    },
+    {
+      "name": "Neptunium",
+      "popularity": 1.6,
+      "aliases": [
+        "Np"
+      ]
+    },
+    {
+      "name": "Berkelium",
+      "popularity": 1.2,
+      "aliases": [
+        "Bk"
+      ]
+    },
+    {
+      "name": "Fermium",
+      "popularity": 1.1,
+      "aliases": [
+        "Fm"
+      ]
+    },
+    {
+      "name": "Mendelevium",
+      "popularity": 1,
+      "aliases": [
+        "Md"
+      ]
+    },
+    {
+      "name": "Nobelium",
+      "popularity": 1,
+      "aliases": [
+        "No"
+      ]
+    },
+    {
+      "name": "Lawrencium",
+      "popularity": 0.9,
+      "aliases": [
+        "Lr"
+      ]
+    },
+    {
+      "name": "Rutherfordium",
+      "popularity": 0.9,
+      "aliases": [
+        "Rf"
+      ]
+    },
+    {
+      "name": "Dubnium",
+      "popularity": 0.8,
+      "aliases": [
+        "Db"
+      ]
+    },
+    {
+      "name": "Seaborgium",
+      "popularity": 0.8,
+      "aliases": [
+        "Sg"
+      ]
+    },
+    {
+      "name": "Bohrium",
+      "popularity": 0.7,
+      "aliases": [
+        "Bh"
+      ]
+    },
+    {
+      "name": "Hassium",
+      "popularity": 0.7,
+      "aliases": [
+        "Hs"
+      ]
+    },
+    {
+      "name": "Meitnerium",
+      "popularity": 0.6,
+      "aliases": [
+        "Mt"
+      ]
+    },
+    {
+      "name": "Darmstadtium",
+      "popularity": 0.5,
+      "aliases": [
+        "Ds"
+      ]
+    },
+    {
+      "name": "Roentgenium",
+      "popularity": 0.5,
+      "aliases": [
+        "Rg"
+      ]
+    },
+    {
+      "name": "Copernicium",
+      "popularity": 0.6,
+      "aliases": [
+        "Cn"
+      ]
+    },
+    {
+      "name": "Nihonium",
+      "popularity": 0.4,
+      "aliases": [
+        "Nh"
+      ]
+    },
+    {
+      "name": "Flerovium",
+      "popularity": 0.4,
+      "aliases": [
+        "Fl"
+      ]
+    },
+    {
+      "name": "Moscovium",
+      "popularity": 0.5,
+      "aliases": [
+        "Mc"
+      ]
+    },
+    {
+      "name": "Livermorium",
+      "popularity": 0.3,
+      "aliases": [
+        "Lv"
+      ]
+    },
+    {
+      "name": "Tennessine",
+      "popularity": 0.3,
+      "aliases": [
+        "Ts"
+      ]
+    },
+    {
+      "name": "Oganesson",
+      "popularity": 0.6,
+      "aliases": [
+        "Og"
+      ]
+    }
+  ],
+  "ambiguous": []
+}
