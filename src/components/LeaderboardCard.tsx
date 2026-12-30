@@ -6,6 +6,7 @@ import {
   type DailyLeaderboardData,
   type LeaderboardRow,
 } from '../engine/social';
+import { sound } from '../engine/sound';
 import { PilotAvatar } from './CosmeticBadge';
 
 interface LeaderboardCardProps {
@@ -16,17 +17,12 @@ interface LeaderboardCardProps {
   compact?: boolean;
 }
 
-function rankDisplay(rank: number): string {
-  if (rank === 1) return '🥇';
-  if (rank === 2) return '🥈';
-  if (rank === 3) return '🥉';
-  return `#${rank}`;
-}
-
 function RowItem({ row }: { row: LeaderboardRow }) {
   const banner = getBannerTheme(row.bannerId);
   const titleItem = getCosmetic(row.titleId, 'title');
   const titleMeta = RARITY_META[titleItem.rarity];
+  const medalClass =
+    row.rank === 1 ? 'rank-gold' : row.rank === 2 ? 'rank-silver' : row.rank === 3 ? 'rank-bronze' : '';
 
   return (
     <div
@@ -34,30 +30,20 @@ function RowItem({ row }: { row: LeaderboardRow }) {
       style={{
         background: banner.bg,
         borderColor: row.isUser ? banner.accent : banner.border,
-        boxShadow: row.isUser ? `0 0 0 1px ${banner.border}` : undefined,
       }}
     >
-      <div
-        className="lb-banner-bar"
-        style={{ background: banner.accent }}
-        aria-hidden="true"
-      />
-      <div className="lb-rank">{rankDisplay(row.rank)}</div>
+      <div className="lb-banner-bar" style={{ background: banner.accent }} aria-hidden="true" />
+      <div className={`lb-rank ${medalClass}`}>{row.rank}</div>
       <PilotAvatar avatarId={row.avatarId} borderId={row.borderId} size={34} />
       <div className="lb-name-col">
         <div className="lb-handle">
           <span>{row.handle}</span>
-          {row.isUser && <span className="lb-you-tag">YOU</span>}
+          {row.isUser && <span className="lb-you-tag">You</span>}
         </div>
         <div className="lb-sub-row">
           <span className="lb-title-chip" style={{ color: titleMeta.color }}>
             {titleItem.titleText}
           </span>
-          {row.bullseyes > 0 && (
-            <span className="lb-sub">
-              · 🎯 {row.bullseyes}
-            </span>
-          )}
         </div>
       </div>
       <div className="lb-score">{row.score}</div>
@@ -70,22 +56,18 @@ export function LeaderboardCard({
   data,
   onPlayDaily,
   onManageFriends,
-  compact = false,
 }: LeaderboardCardProps) {
   const [filter, setFilter] = useState<'everyone' | 'friends'>('everyone');
 
   return (
-    <section className={`card ${compact ? 'card-compact' : ''}`} style={{ textAlign: 'left' }}>
-      <div className="lb-header">
+    <section className="panel" style={{ textAlign: 'left' }}>
+      <div className="panel-head">
         <div>
-          <div className="lb-title">Daily Leaderboard</div>
-          <div className="lb-date">
+          <h2 className="panel-title">Leaderboard</h2>
+          <span className="panel-sub">
             {formatDateLabel(dateKey)} · {data.totalPlayers} pilots
-          </div>
+          </span>
         </div>
-        <span className="preview-pill" title="Seeded daily preview until live backend is connected">
-          Preview
-        </span>
       </div>
 
       <div className="segmented-toggle" role="tablist" aria-label="Leaderboard filter">
@@ -94,18 +76,24 @@ export function LeaderboardCard({
           role="tab"
           aria-selected={filter === 'everyone'}
           className={`seg-btn ${filter === 'everyone' ? 'active' : ''}`}
-          onClick={() => setFilter('everyone')}
+          onClick={() => {
+            sound.playUiTap();
+            setFilter('everyone');
+          }}
         >
-          🌍 Everyone
+          Everyone
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={filter === 'friends'}
           className={`seg-btn ${filter === 'friends' ? 'active' : ''}`}
-          onClick={() => setFilter('friends')}
+          onClick={() => {
+            sound.playUiTap();
+            setFilter('friends');
+          }}
         >
-          👥 Friends ({data.friendsRanked.length})
+          Friends ({data.friendsRanked.length})
         </button>
       </div>
 
@@ -120,7 +108,7 @@ export function LeaderboardCard({
           {data.userRow && !data.userInTopTen && (
             <>
               <div className="lb-divider">
-                <span>Your Placement</span>
+                <span>Your Rank</span>
               </div>
               <RowItem row={data.userRow} />
             </>
@@ -128,9 +116,9 @@ export function LeaderboardCard({
 
           {!data.userRow && onPlayDaily && (
             <div className="lb-cta-row">
-              <span>Finish today’s Daily Flight to claim your rank.</span>
+              <span>Fly today’s Daily to rank</span>
               <button type="button" className="lb-mini-btn" onClick={onPlayDaily}>
-                Fly Daily
+                Play
               </button>
             </div>
           )}
@@ -144,23 +132,20 @@ export function LeaderboardCard({
               ))}
             </div>
           ) : (
-            <div className="lb-empty">
-              No friends on today’s board yet. Add friends or finish your Daily Flight!
-            </div>
+            <div className="empty-state">No friends on today’s board yet.</div>
           )}
 
           {data.friendsPending.length > 0 && (
             <div className="lb-pending">
-              <span>Still to fly today:</span>{' '}
-              {data.friendsPending.map((f) => f.handle).join(', ')}
+              Pending: {data.friendsPending.map((f) => f.handle).join(', ')}
             </div>
           )}
 
           {onManageFriends && (
             <div className="lb-cta-row" style={{ marginTop: 10 }}>
-              <span>Compare scores with your squadron.</span>
+              <span>Manage your squadron</span>
               <button type="button" className="lb-mini-btn" onClick={onManageFriends}>
-                Manage Friends
+                Friends
               </button>
             </div>
           )}

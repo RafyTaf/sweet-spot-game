@@ -1,8 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AuctionHouseView } from './components/AuctionHouseView';
-import { PilotAvatar, PlanePreviewSvg, RarityPill } from './components/CosmeticBadge';
+import { CrateSprite, PilotAvatar } from './components/CosmeticBadge';
 import { CrateRevealModal } from './components/CrateRevealModal';
 import { FriendsView } from './components/FriendsView';
+import {
+  ArrowRightIcon,
+  CloseIcon,
+  HangarIcon,
+  MarketIcon,
+  PlaneIcon,
+  SparkIcon,
+  TrophyIcon,
+  UsersIcon,
+  VolumeOffIcon,
+  VolumeOnIcon,
+} from './components/Icons';
 import { LeaderboardCard } from './components/LeaderboardCard';
 import { PlaneFlightCanvas, type FlightPhase } from './components/PlaneFlightCanvas';
 import { ProfileView } from './components/ProfileView';
@@ -10,6 +22,7 @@ import { SummaryScreen } from './components/SummaryScreen';
 import { CATEGORIES, CATEGORY_BY_ID, type CategoryEntry } from './data';
 import {
   COSMETIC_BY_ID,
+  COSMETIC_CATALOG,
   DEFAULT_EQUIPPED,
   INITIAL_RUN_RARITY,
   RARITY_META,
@@ -65,6 +78,7 @@ import {
   type UserProfile,
 } from './engine/social';
 import { sound } from './engine/sound';
+import { preloadCoreSprites } from './engine/sprites';
 
 type Screen = 'home' | 'play' | 'summary' | 'leaderboard' | 'market' | 'friends' | 'profile';
 type RunMode = 'daily' | 'sortie' | 'practice';
@@ -88,12 +102,13 @@ export function App() {
   const [roundIdx, setRoundIdx] = useState(0);
   const [results, setResults] = useState<RoundResult[]>([]);
   const [rarityState, setRarityState] = useState<RunRarityState>(INITIAL_RUN_RARITY);
-  const [rarityBanner, setRarityBanner] = useState<string | null>(null);
   const [flightPhase, setFlightPhase] = useState<FlightPhase>('cruising');
   const [lastCreditsEarned, setLastCreditsEarned] = useState(0);
   const [lastEarnedCrateId, setLastEarnedCrateId] = useState<string | null>(null);
+  const [showSpectrum, setShowSpectrum] = useState(false);
+  const [showPractice, setShowPractice] = useState(false);
 
-  // Crate reveal modal state
+  // Crate reveal modal
   const [activeCrate, setActiveCrate] = useState<OwnedCrate | null>(null);
 
   // Round gameplay state
@@ -108,6 +123,24 @@ export function App() {
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
+  // Preload all lightweight Blender 3D WebP sprites once on mount
+  useEffect(() => {
+    const skinIds = COSMETIC_CATALOG.filter((c) => c.slot === 'planeSkin').map((c) => c.id);
+    preloadCoreSprites(skinIds);
+  }, []);
+
+  // Manage subtle continuous cruise engine hum while in flight
+  useEffect(() => {
+    if (screen === 'play' && !muted) {
+      sound.startCruise();
+    } else {
+      sound.stopCruise();
+    }
+    return () => {
+      if (screen !== 'play') sound.stopCruise();
+    };
+  }, [screen, muted]);
+
   const updateEconomy = useCallback((next: EconomyState) => {
     setEconomy(next);
     localMarketAdapter.save(next);
@@ -119,11 +152,6 @@ export function App() {
   const categoryIndex = useMemo<MatcherIndex>(
     () => buildIndex(currentCategory),
     [currentCategory]
-  );
-
-  const totalAnswersCount = useMemo(
-    () => CATEGORIES.reduce((sum, c) => sum + c.entries.length, 0),
-    []
   );
 
   const userDailyScore = useMemo(() => {
@@ -174,12 +202,12 @@ export function App() {
   const handleAddFriend = useCallback(
     (rawHandle: string): string | null => {
       const record = createFriendRecord(rawHandle);
-      if (!record) return 'Enter a valid handle (letters, numbers, _ or -).';
+      if (!record) return 'Enter a valid handle.';
       if (record.id === profile.handle.trim().toLowerCase()) {
-        return 'That’s your own handle!';
+        return 'That’s your own handle.';
       }
       if (friends.some((f) => f.id === record.id)) {
-        return `${record.handle} is already in your squadron.`;
+        return `${record.handle} is already added.`;
       }
       const next = [record, ...friends];
       setFriends(next);
@@ -206,7 +234,7 @@ export function App() {
     setTieOptions(null);
     setLockedAnswer(null);
     setLockedEval(null);
-    setRarityBanner(null);
+    setShowSpectrum(false);
     setFlightPhase('cruising');
   }, []);
 
@@ -218,7 +246,6 @@ export function App() {
 
     if (existing && existing.completed) {
       setResults(existing.results);
-      // Reconstruct rarity from completed results
       let rState = INITIAL_RUN_RARITY;
       for (const res of existing.results) {
         rState = stepRunRarity(rState, res.evaluation.tier, res.evaluation.score).next;
@@ -276,7 +303,6 @@ export function App() {
     setScreen('play');
   };
 
-  // Focus input when entering cruising phase
   useEffect(() => {
     if (screen === 'play' && flightPhase === 'cruising') {
       const id = window.setTimeout(() => inputRef.current?.focus(), 60);
@@ -290,30 +316,26 @@ export function App() {
       const evaluation = evaluateAnswer(entry ? entry.popularity : null, currentRound.zone);
       const timeUsed = ROUND_SECONDS - timeLeft;
 
-      if (entry) {
-        sound.playLockIn();
-      }
+      if (entry) sound.playLockIn();
 
       const step = stepRunRarity(rarityState, evaluation.tier, evaluation.score);
 
       setLockedAnswer(entry);
       setLockedEval(evaluation);
       setRarityState(step.next);
-      setRarityBanner(step.label);
       setErrorMsg(null);
       setTypoSuggestion(null);
       setTieOptions(null);
       setFlightPhase('revealing');
 
-      // Play tier sound right as plane meets bridge (~850ms)
       window.setTimeout(() => {
         sound.playTier(evaluation.tier);
         if (step.event === 'instant-upgrade' || step.event === 'charge-upgrade') {
-          window.setTimeout(() => sound.playRarityUp(), 260);
+          window.setTimeout(() => sound.playRarityUp(), 240);
         } else if (step.event === 'downgrade') {
-          window.setTimeout(() => sound.playRarityDown(), 260);
+          window.setTimeout(() => sound.playRarityDown(), 240);
         }
-      }, 780);
+      }, 760);
 
       const roundResult: RoundResult = {
         roundIndex: currentRound.roundIndex,
@@ -361,7 +383,7 @@ export function App() {
     setErrorMsg(msg);
     setShake(true);
     sound.playError();
-    window.setTimeout(() => setShake(false), 380);
+    window.setTimeout(() => setShake(false), 360);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -390,7 +412,7 @@ export function App() {
     } else {
       setTypoSuggestion(null);
       setTieOptions(null);
-      triggerError(`"${trimmed}" isn’t in ${currentCategory.title}. Try another!`);
+      triggerError(`Not in ${currentCategory.title}`);
     }
   };
 
@@ -401,19 +423,31 @@ export function App() {
     if (errorMsg) setErrorMsg(null);
   };
 
-  const handleNextRound = () => {
+  const handleNextRound = useCallback(() => {
+    sound.playUiTap();
     if (roundIdx + 1 >= rounds.length) {
-      // Launch the climactic Final Flight barrier break!
       sound.playBarrierBreak();
       setFlightPhase('finale');
     } else {
       setRoundIdx((i) => i + 1);
       resetRoundUI();
     }
-  };
+  }, [roundIdx, rounds.length, resetRoundUI]);
+
+  // Allow Enter key to advance smoothly when settled
+  useEffect(() => {
+    if (screen !== 'play' || flightPhase !== 'settled') return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleNextRound();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [screen, flightPhase, handleNextRound]);
 
   const handleFinaleComplete = useCallback(() => {
-    // Award Sky Credits + Supply Drop crate matching final plane rarity!
     const totalScore = results.reduce((s, r) => s + r.evaluation.score, 0);
     const bullseyes = results.filter((r) => r.evaluation.tier === 'dead-center').length;
     const rewardMode = runMode === 'daily' ? 'daily' : 'sortie';
@@ -446,24 +480,23 @@ export function App() {
     [economy, updateEconomy]
   );
 
-  // Auction House handlers
+  // Market handlers
   const handleBuyListing = (listingId: string) => {
     const res = buyAuctionListing(economy, listingId);
     if (!res) {
-      setMarketStatus('Not enough Sky Credits for that listing.');
+      setMarketStatus('Not enough credits.');
       return;
     }
     updateEconomy(res.nextState);
-    setMarketStatus(`Purchased ${res.item.name}! Head to your Hangar to equip it.`);
+    setMarketStatus(`Bought ${res.item.name}.`);
   };
 
   const handleCreateListing = (itemId: string, price: number) => {
     const next = createUserListing(economy, itemId, price, profile.handle);
     if (!next) {
-      setMarketStatus('Cannot list that item (you need at least 1 extra copy of starter gear).');
+      setMarketStatus('Need an extra copy to list starter gear.');
       return;
     }
-    // If player listed their last copy of an equipped item, fall back to default starter
     const item = COSMETIC_BY_ID[itemId];
     if (item && (next.ownedCounts[itemId] ?? 0) === 0 && profile.equipped[item.slot] === itemId) {
       handleUpdateProfile({
@@ -475,20 +508,20 @@ export function App() {
       });
     }
     updateEconomy(next);
-    setMarketStatus(`Listed ${item?.name ?? 'item'} on the Auction House for ${Math.round(price)} ✦!`);
+    setMarketStatus(`Listed ${item?.name ?? 'item'} for ${Math.round(price)} ✦.`);
   };
 
   const handleCancelListing = (listingId: string) => {
     const next = cancelUserListing(economy, listingId);
     if (!next) return;
     updateEconomy(next);
-    setMarketStatus('Listing canceled and item returned to your Hangar.');
+    setMarketStatus('Listing canceled.');
   };
 
   const handleBuyShopCrate = (rarity: Rarity) => {
     const res = buyShopCrate(economy, rarity);
     if (!res) {
-      setMarketStatus('Not enough Sky Credits for that Supply Drop.');
+      setMarketStatus('Not enough credits.');
       return;
     }
     updateEconomy(res.nextState);
@@ -504,7 +537,7 @@ export function App() {
       ...economy,
       listings: [...userListings, ...freshNpc],
     });
-    setMarketStatus('Refreshed Auction House listings.');
+    setMarketStatus('Market refreshed.');
   };
 
   const handleCheckSales = () => {
@@ -512,9 +545,10 @@ export function App() {
     updateEconomy(nextState);
     if (newSales.length > 0) {
       const total = newSales.reduce((s, x) => s + x.price, 0);
-      setMarketStatus(`Sold ${newSales.length} item${newSales.length > 1 ? 's' : ''} for +${total} ✦!`);
+      sound.playPurchase();
+      setMarketStatus(`Sold ${newSales.length} item${newSales.length > 1 ? 's' : ''} for +${total} ✦.`);
     } else {
-      setMarketStatus('No buyers snapped up your listings yet — try pricing closer to market value or check again!');
+      setMarketStatus('No buyers yet — try again or lower price.');
     }
   };
 
@@ -531,132 +565,287 @@ export function App() {
     ? economy.crates.find((c) => c.id === lastEarnedCrateId) ?? null
     : null;
 
+  // ===== FULL-BLEED GAMEPLAY VIEWPORT =====
+  if (screen === 'play') {
+    return (
+      <div className="play-shell">
+        <PlaneFlightCanvas
+          phase={flightPhase}
+          zone={currentRound.zone}
+          targetPopularity={lockedAnswer ? lockedAnswer.popularity : null}
+          evaluation={lockedEval}
+          rarityState={rarityState}
+          skinId={profile.equipped.planeSkin}
+          contrailId={profile.equipped.contrail}
+          effectId={profile.equipped.effect}
+          roundKey={`${runMode}-${roundIdx}-${currentRound.categoryId}-${currentRound.zone.bullseye}`}
+          onRevealComplete={() => setFlightPhase('settled')}
+          onFinaleComplete={handleFinaleComplete}
+        />
+
+        {/* Minimal Floating Top HUD */}
+        <div className="play-top-hud">
+          <div className="round-dots" aria-label={`Round ${roundIdx + 1} of ${rounds.length}`}>
+            {rounds.map((r, i) => {
+              const done = results[i];
+              const cls = done
+                ? `tier-${done.evaluation.tier}`
+                : i === roundIdx
+                  ? 'active'
+                  : '';
+              return <div key={r.roundIndex} className={`round-dot ${cls}`} />;
+            })}
+          </div>
+
+          <div className="play-hud-right">
+            <span className="hud-score">{runningScore}</span>
+            <span className={`hud-timer ${timeLeft <= 7 && flightPhase === 'cruising' ? 'urgent' : ''}`}>
+              {flightPhase === 'cruising' ? `${timeLeft}s` : ''}
+            </span>
+            <button
+              type="button"
+              className="hud-icon-btn"
+              onClick={() => setMuted(sound.toggleMute())}
+              aria-label={muted ? 'Unmute' : 'Mute'}
+            >
+              {muted ? <VolumeOffIcon size={16} /> : <VolumeOnIcon size={16} />}
+            </button>
+            <button
+              type="button"
+              className="hud-icon-btn"
+              onClick={() => setScreen('home')}
+              aria-label="Exit flight"
+            >
+              <CloseIcon size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Clean Floating Prompt Over Upper Sky */}
+        {flightPhase !== 'finale' && (
+          <div className="play-prompt-overlay">
+            <div className="play-prompt-text">{currentCategory.prompt}</div>
+            <div className="play-aim-line">
+              Aim {currentRound.zone.min}–{currentRound.zone.max}%
+            </div>
+          </div>
+        )}
+
+        {/* Bottom Dock: Input while cruising, clean Result drawer when settled */}
+        <div className="play-bottom-dock">
+          {flightPhase === 'cruising' && (
+            <form className="play-input-form" onSubmit={handleSubmit}>
+              {typoSuggestion && (
+                <button
+                  type="button"
+                  className="typo-bar"
+                  onClick={() => lockInAnswer(typoSuggestion)}
+                >
+                  <span>Did you mean <strong>{typoSuggestion.name}</strong>?</span>
+                  <span className="typo-go">Confirm</span>
+                </button>
+              )}
+
+              {tieOptions && (
+                <div className="tie-chips">
+                  {tieOptions.map((opt) => (
+                    <button
+                      key={opt.name}
+                      type="button"
+                      className="tie-chip"
+                      onClick={() => lockInAnswer(opt)}
+                    >
+                      {opt.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {errorMsg && <div className="play-err">{errorMsg}</div>}
+
+              <div className="play-input-row">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  className={`play-input ${shake ? 'shake' : ''}`}
+                  placeholder="Type an answer…"
+                  value={inputVal}
+                  onChange={(e) => handleInputChange(e.target.value)}
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="words"
+                  spellCheck={false}
+                  enterKeyHint="go"
+                  autoFocus
+                />
+                <button
+                  type="submit"
+                  className="play-go-btn"
+                  disabled={!inputVal.trim() && !typoSuggestion}
+                >
+                  {typoSuggestion ? 'Yes' : 'Go'}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {flightPhase === 'settled' && lockedEval && (
+            <div className="play-result-sheet">
+              <div className="play-result-top">
+                <div style={{ minWidth: 0 }}>
+                  <div className="play-result-name">
+                    {lockedAnswer ? lockedAnswer.name : 'Time Up'}
+                    {lockedAnswer && (
+                      <span className="play-result-pct">
+                        {lockedAnswer.popularity.toFixed(1)}%
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div className={`play-result-pts tier-${lockedEval.tier}`}>
+                  +{lockedEval.score}
+                </div>
+              </div>
+
+              {showSpectrum && spectrum && (
+                <div className="spectrum-grid compact">
+                  <div className="spectrum-col">
+                    <div className="spectrum-title">Rare</div>
+                    {spectrum.obscure.map((item) => (
+                      <div key={item.name} className="spectrum-item">
+                        <span>{item.name}</span>
+                        <span>{item.popularity.toFixed(0)}%</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="spectrum-col sweet">
+                    <div className="spectrum-title">Sweet Spot</div>
+                    {spectrum.sweetSpot.map((item) => (
+                      <div key={item.name} className="spectrum-item">
+                        <span>{item.name}</span>
+                        <span>{item.popularity.toFixed(0)}%</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="spectrum-col">
+                    <div className="spectrum-title">Obvious</div>
+                    {spectrum.obvious.map((item) => (
+                      <div key={item.name} className="spectrum-item">
+                        <span>{item.name}</span>
+                        <span>{item.popularity.toFixed(0)}%</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="play-result-actions">
+                <button
+                  type="button"
+                  className="play-examples-btn"
+                  onClick={() => setShowSpectrum((v) => !v)}
+                >
+                  {showSpectrum ? 'Hide' : 'Examples'}
+                </button>
+                <button type="button" className="primary-btn" onClick={handleNextRound}>
+                  <span>{roundIdx + 1 >= rounds.length ? 'Claim Drop' : 'Next'}</span>
+                  <ArrowRightIcon size={16} />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ===== LOBBY & MENU SCREENS =====
   return (
     <div className="app-shell">
       <header className="topbar">
         <button
           type="button"
           className="brand"
-          onClick={() => setScreen('home')}
-          aria-label="Hit the Sweet Spot Home"
+          onClick={() => {
+            sound.playUiTap();
+            setScreen('home');
+          }}
         >
-          <span className="brand-dot" aria-hidden="true" />
-          <span>Hit the Sweet Spot</span>
+          <PlaneIcon size={18} />
+          <span>Sweet Spot</span>
         </button>
 
         <div className="topbar-actions">
           <button
             type="button"
             className="credits-top-btn"
-            onClick={() => setScreen('market')}
-            title="Sky Credits — open Auction House"
+            onClick={() => {
+              sound.playUiTap();
+              setScreen('market');
+            }}
+            title="Sky Credits"
           >
-            <span>✦</span>
+            <SparkIcon size={12} />
             <span>{economy.credits.toLocaleString()}</span>
           </button>
           <button
             type="button"
             className="icon-btn"
             onClick={() => setMuted(sound.toggleMute())}
-            aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
-            title={muted ? 'Unmute' : 'Mute'}
+            aria-label={muted ? 'Unmute' : 'Mute'}
           >
-            {muted ? '🔇' : '🔊'}
+            {muted ? <VolumeOffIcon size={17} /> : <VolumeOnIcon size={17} />}
           </button>
-          {screen === 'play' && (
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={() => setScreen('home')}
-              aria-label="Exit to lobby"
-              title="Lobby"
-            >
-              ✕
-            </button>
-          )}
         </div>
       </header>
 
-      {screen !== 'play' && (
-        <nav className="app-nav" aria-label="Main navigation">
-          <button
-            type="button"
-            className={`nav-tab ${screen === 'home' || screen === 'summary' ? 'active' : ''}`}
-            onClick={() => setScreen('home')}
-          >
-            <span>🛫</span>
-            <span>Lobby</span>
-          </button>
-          <button
-            type="button"
-            className={`nav-tab ${screen === 'leaderboard' ? 'active' : ''}`}
-            onClick={() => setScreen('leaderboard')}
-          >
-            <span>🏆</span>
-            <span>Ranks</span>
-          </button>
-          <button
-            type="button"
-            className={`nav-tab ${screen === 'market' ? 'active' : ''}`}
-            onClick={() => setScreen('market')}
-          >
-            <span>🏛️</span>
-            <span>Market</span>
-          </button>
-          <button
-            type="button"
-            className={`nav-tab ${screen === 'friends' ? 'active' : ''}`}
-            onClick={() => setScreen('friends')}
-          >
-            <span>👥</span>
-            <span>Friends</span>
-          </button>
-          <button
-            type="button"
-            className={`nav-tab ${screen === 'profile' ? 'active' : ''}`}
-            onClick={() => setScreen('profile')}
-          >
-            <span>✈️</span>
-            <span>Hangar</span>
-            {economy.crates.length > 0 && <span className="nav-badge">{economy.crates.length}</span>}
-          </button>
-        </nav>
-      )}
-
       {screen === 'home' && (
-        <>
-          {/* Pilot Lobby Readiness Strip */}
-          <section className="card card-compact lobby-pilot-strip">
-            <div className="lobby-pilot-left" onClick={() => setScreen('profile')} role="button" tabIndex={0}>
-              <PilotAvatar
-                avatarId={profile.equipped.avatar}
-                borderId={profile.equipped.border}
-                size={44}
-              />
-              <div style={{ minWidth: 0 }}>
-                <div className="lobby-pilot-name">{profile.handle}</div>
-                <div
-                  className="pilot-title-tag"
-                  style={{ color: RARITY_META[equippedTitle.rarity].color }}
-                >
-                  {equippedTitle.titleText}
+        <div className="lobby-stack">
+          {/* Live Animated 3D Plane Sky Hero */}
+          <section className="lobby-hero-stage">
+            <PlaneFlightCanvas
+              phase="cruising"
+              zone={{ min: 35, max: 55, bullseye: 45 }}
+              targetPopularity={null}
+              evaluation={null}
+              rarityState={{
+                rarity: equippedSkin.rarity,
+                buffCharge: 0,
+                streak: 0,
+                damageLevel: 0,
+              }}
+              skinId={profile.equipped.planeSkin}
+              contrailId={profile.equipped.contrail}
+              effectId={profile.equipped.effect}
+              roundKey="lobby-ambient"
+              ambientOnly
+            />
+            <div className="lobby-hero-overlay">
+              <button
+                type="button"
+                className="lobby-pilot-badge"
+                onClick={() => {
+                  sound.playUiTap();
+                  setScreen('profile');
+                }}
+              >
+                <PilotAvatar
+                  avatarId={profile.equipped.avatar}
+                  borderId={profile.equipped.border}
+                  size={34}
+                />
+                <div style={{ textAlign: 'left' }}>
+                  <div className="lobby-pilot-name">{profile.handle}</div>
+                  <div
+                    className="pilot-title-tag"
+                    style={{ color: RARITY_META[equippedTitle.rarity].color }}
+                  >
+                    {equippedTitle.titleText}
+                  </div>
                 </div>
-              </div>
+              </button>
+              <span className="lobby-date-tag">{formatDateLabel(dateKey)}</span>
             </div>
-            <button
-              type="button"
-              className="lobby-plane-pill"
-              onClick={() => setScreen('profile')}
-              title="Customize plane in Hangar"
-            >
-              <PlanePreviewSvg
-                skinId={profile.equipped.planeSkin}
-                contrailId={profile.equipped.contrail}
-                rarity={equippedSkin.rarity}
-                width={82}
-                height={38}
-              />
-            </button>
           </section>
 
           {economy.crates.length > 0 && (
@@ -665,313 +854,80 @@ export function App() {
               className="crate-banner-cta"
               onClick={() => setActiveCrate(economy.crates[0])}
             >
-              <span>🪂 You have {economy.crates.length} unopened Supply Drop{economy.crates.length > 1 ? 's' : ''}!</span>
-              <strong>Open Now →</strong>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <CrateSprite rarity={economy.crates[0].rarity} size={26} />
+                <span>{economy.crates.length} Supply Drop{economy.crates.length > 1 ? 's' : ''} ready</span>
+              </span>
+              <strong>Open</strong>
             </button>
           )}
 
-          <section className="card hero-card">
-            <div className="eyebrow">
-              <span>✈️</span>
-              <span>Daily Flight · {formatDateLabel(dateKey)}</span>
-            </div>
-            <h1 className="hero-title">
-              Thread the <span className="accent">Sweet Spot</span>
-            </h1>
-            <p className="hero-sub">
-              Nail the target popularity band to thread the sky bridge, level up your plane’s rarity,
-              and shatter the barrier for a Supply Drop.
-            </p>
-
-            <button type="button" className="primary-btn" onClick={startDaily}>
+          {/* Primary Play Actions */}
+          <div className="lobby-actions">
+            <button type="button" className="primary-btn hero-play-btn" onClick={startDaily}>
               {dailyDone
-                ? `View Today’s Flight (${userDailyScore}/500)`
+                ? `Daily Complete · ${userDailyScore}/500`
                 : savedDaily && savedDaily.results.length > 0
-                  ? `Resume Daily Flight (${savedDaily.results.length}/${rounds.length})`
-                  : '🛫 Fly Today’s 5-Round Daily'}
+                  ? `Resume Daily (${savedDaily.results.length}/${rounds.length})`
+                  : 'Play Daily Flight'}
             </button>
 
-            <button
-              type="button"
-              className="sortie-btn"
-              onClick={startSortie}
-            >
-              <span>🪂 Sortie Flight · Earn a Supply Drop</span>
-              <span className="sortie-sub">5 rounds · Crate rarity matches your final plane</span>
+            <button type="button" className="sortie-btn" onClick={startSortie}>
+              <span>Sortie Flight</span>
+              <span className="sortie-sub">Earn a Supply Drop</span>
             </button>
+          </div>
 
-            <div className="stats-grid">
-              <div className="stat-box">
-                <div className="stat-val">{stats.currentStreak}</div>
-                <div className="stat-lbl">Streak</div>
-              </div>
-              <div className="stat-box">
-                <div className="stat-val">{stats.gamesPlayed}</div>
-                <div className="stat-lbl">Dailies</div>
-              </div>
-              <div className="stat-box">
-                <div className="stat-val">{stats.bestScore}</div>
-                <div className="stat-lbl">Best / 500</div>
-              </div>
-              <div className="stat-box">
-                <div className="stat-val">{stats.deadCenters}</div>
-                <div className="stat-lbl">Bullseyes</div>
-              </div>
+          {/* Minimal 4-Number Stats Strip */}
+          <div className="stats-strip">
+            <div className="stat-cell">
+              <div className="stat-val">{stats.currentStreak}</div>
+              <div className="stat-lbl">Streak</div>
             </div>
-          </section>
-
-          <section className="card card-compact">
-            <div className="section-label">
-              <span>Practice Any Category</span>
-              <span style={{ fontFamily: 'var(--ss-font-mono)' }}>
-                {totalAnswersCount.toLocaleString()} answers
-              </span>
+            <div className="stat-cell">
+              <div className="stat-val">{stats.gamesPlayed}</div>
+              <div className="stat-lbl">Dailies</div>
             </div>
-            <div className="cat-grid">
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  className="cat-tile"
-                  onClick={() => startPractice(cat.id)}
-                >
-                  <span className="cat-icon">{cat.icon}</span>
-                  <div style={{ minWidth: 0 }}>
-                    <div className="cat-name">{cat.title}</div>
-                    <div className="cat-count">{cat.entries.length} entries</div>
-                  </div>
-                </button>
-              ))}
+            <div className="stat-cell">
+              <div className="stat-val">{stats.bestScore}</div>
+              <div className="stat-lbl">Best</div>
             </div>
-          </section>
-
-          <section className="card card-compact">
-            <div className="section-label">Flight Rules</div>
-            <ul className="how-to-list">
-              <li>
-                <span>✈️</span>
-                <span>
-                  Thread the glowing bridge gap to charge your plane’s rarity:{' '}
-                  <strong>2 solid hits</strong> or <strong>1 Dead Center</strong> upgrades your tier.
-                </span>
-              </li>
-              <li>
-                <span>💥</span>
-                <span>
-                  Way-off answers slam the bridge, slow your plane, and drop your rarity tier.
-                </span>
-              </li>
-              <li>
-                <span>🪂</span>
-                <span>
-                  After round 5, burst the sky barrier to pull a <strong>Supply Drop</strong> — then equip or sell cosmetics on the <strong>Auction House</strong>.
-                </span>
-              </li>
-            </ul>
-          </section>
-        </>
-      )}
-
-      {screen === 'play' && (
-        <>
-          <div className="round-hud">
-            <div className="round-dots" aria-label={`Round ${roundIdx + 1} of ${rounds.length}`}>
-              {rounds.map((r, i) => {
-                const done = results[i];
-                const cls = done
-                  ? `tier-${done.evaluation.tier}`
-                  : i === roundIdx
-                    ? 'active'
-                    : '';
-                return <div key={r.roundIndex} className={`round-dot ${cls}`} />;
-              })}
-            </div>
-            <div className="score-pill">
-              Score: {runningScore}
+            <div className="stat-cell">
+              <div className="stat-val">{stats.deadCenters}</div>
+              <div className="stat-lbl">Bullseyes</div>
             </div>
           </div>
 
-          <section className="card">
-            <div className="prompt-header">
-              <div className="prompt-cat">
-                <span>{currentCategory.icon}</span>
-                <span>
-                  Round {roundIdx + 1}/{rounds.length} · {currentCategory.title}
-                </span>
-              </div>
-              <div className={`timer-badge ${timeLeft <= 7 && flightPhase === 'cruising' ? 'urgent' : ''}`}>
-                {flightPhase === 'finale'
-                  ? 'FINALE'
-                  : flightPhase !== 'cruising'
-                    ? 'LOCKED'
-                    : `${timeLeft}s`}
-              </div>
-            </div>
-
-            <div className="timer-bar-wrap">
-              <div
-                className={`timer-bar-fill ${timeLeft <= 7 ? 'urgent' : ''}`}
-                style={{ width: `${(timeLeft / ROUND_SECONDS) * 100}%` }}
-              />
-            </div>
-
-            <h2 className="prompt-text">{currentCategory.prompt}</h2>
-            <div className="target-callout">
-              <span className="target-chip">
-                Target: {currentRound.zone.min}%–{currentRound.zone.max}%
-              </span>
-              <span className="bullseye-chip">
-                Bullseye: {currentRound.zone.bullseye}%
-              </span>
-            </div>
-
-            <PlaneFlightCanvas
-              phase={flightPhase}
-              zone={currentRound.zone}
-              targetPopularity={lockedAnswer ? lockedAnswer.popularity : null}
-              evaluation={lockedEval}
-              rarityState={rarityState}
-              rarityBanner={rarityBanner}
-              skinId={profile.equipped.planeSkin}
-              contrailId={profile.equipped.contrail}
-              effectId={profile.equipped.effect}
-              roundKey={`${runMode}-${roundIdx}-${currentRound.categoryId}-${currentRound.zone.bullseye}`}
-              onRevealComplete={() => setFlightPhase('settled')}
-              onFinaleComplete={handleFinaleComplete}
-            />
-
-            {flightPhase === 'cruising' && (
-              <form className="input-area" onSubmit={handleSubmit} style={{ marginTop: 12 }}>
-                {typoSuggestion && (
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    className="feedback-banner typo"
-                    onClick={() => lockInAnswer(typoSuggestion)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        lockInAnswer(typoSuggestion);
-                      }
-                    }}
-                  >
-                    <span>
-                      Did you mean <strong>{typoSuggestion.name}</strong>?
-                    </span>
-                    <span className="typo-confirm-chip">Enter / Tap</span>
-                  </div>
-                )}
-
-                {tieOptions && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    <div style={{ fontSize: 12, color: 'var(--ss-text-muted)', fontWeight: 600 }}>
-                      Which one did you mean? Tap to lock in:
-                    </div>
-                    <div className="tie-chips">
-                      {tieOptions.map((opt) => (
-                        <button
-                          key={opt.name}
-                          type="button"
-                          className="tie-chip"
-                          onClick={() => lockInAnswer(opt)}
-                        >
-                          {opt.name}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {errorMsg && <div className="feedback-banner error">{errorMsg}</div>}
-
-                <div className="input-row">
-                  <input
-                    ref={inputRef}
-                    type="text"
-                    className={`answer-input ${shake ? 'shake' : ''}`}
-                    placeholder="Type an answer..."
-                    value={inputVal}
-                    onChange={(e) => handleInputChange(e.target.value)}
-                    autoComplete="off"
-                    autoCorrect="off"
-                    autoCapitalize="words"
-                    spellCheck={false}
-                    enterKeyHint="go"
-                    autoFocus
-                  />
+          {/* Collapsible Practice Categories */}
+          <div className="practice-drawer">
+            <button
+              type="button"
+              className="practice-toggle"
+              onClick={() => {
+                sound.playUiTap();
+                setShowPractice((v) => !v);
+              }}
+            >
+              <span>Practice by Category</span>
+              <span>{showPractice ? '−' : '+'}</span>
+            </button>
+            {showPractice && (
+              <div className="cat-grid" style={{ marginTop: 10 }}>
+                {CATEGORIES.map((cat) => (
                   <button
-                    type="submit"
-                    className="submit-btn"
-                    disabled={!inputVal.trim() && !typoSuggestion}
+                    key={cat.id}
+                    type="button"
+                    className="cat-tile"
+                    onClick={() => startPractice(cat.id)}
                   >
-                    {typoSuggestion ? 'Confirm' : 'Lock In'}
+                    <div className="cat-name">{cat.title}</div>
+                    <div className="cat-count">{cat.entries.length}</div>
                   </button>
-                </div>
-              </form>
-            )}
-
-            {flightPhase === 'settled' && lockedEval && (
-              <div className="reveal-box">
-                <div className="reveal-headline">
-                  <div style={{ minWidth: 0 }}>
-                    <div className="reveal-answer-name">
-                      {lockedAnswer ? lockedAnswer.name : 'No answer submitted'}
-                    </div>
-                    <div className="reveal-direction">{lockedEval.directionLabel}</div>
-                  </div>
-                  <div className={`reveal-pts tier-${lockedEval.tier}`}>
-                    +{lockedEval.score}
-                  </div>
-                </div>
-
-                {spectrum && (
-                  <div className="spectrum-grid">
-                    <div className="spectrum-col">
-                      <div className="spectrum-title">Super Rare</div>
-                      {spectrum.obscure.map((item) => (
-                        <div key={item.name} className="spectrum-item">
-                          <span>{item.name}</span>
-                          <span>{item.popularity.toFixed(1)}%</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="spectrum-col sweet">
-                      <div className="spectrum-title">Sweet Spot 🎯</div>
-                      {spectrum.sweetSpot.map((item) => (
-                        <div key={item.name} className="spectrum-item">
-                          <span>{item.name}</span>
-                          <span>{item.popularity.toFixed(1)}%</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="spectrum-col">
-                      <div className="spectrum-title">Too Common</div>
-                      {spectrum.obvious.map((item) => (
-                        <div key={item.name} className="spectrum-item">
-                          <span>{item.name}</span>
-                          <span>{item.popularity.toFixed(1)}%</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <button type="button" className="primary-btn" onClick={handleNextRound}>
-                  {roundIdx + 1 >= rounds.length
-                    ? `🚀 Break Barrier & Claim ${RARITY_META[rarityState.rarity].crateName} →`
-                    : 'Next Round →'}
-                </button>
+                ))}
               </div>
             )}
-
-            {flightPhase === 'finale' && (
-              <div className="finale-banner">
-                <RarityPill rarity={rarityState.rarity} />
-                <span>Breaking sky barrier for your {RARITY_META[rarityState.rarity].crateName}…</span>
-              </div>
-            )}
-          </section>
-        </>
+          </div>
+        </div>
       )}
 
       {screen === 'summary' && (
@@ -1032,6 +988,66 @@ export function App() {
           onOpenCrate={(crate) => setActiveCrate(crate)}
         />
       )}
+
+      {/* Clean Bottom Tab Bar (Mobile-Game Style) */}
+      <nav className="bottom-nav" aria-label="Main navigation">
+        <button
+          type="button"
+          className={`bnav-tab ${screen === 'home' || screen === 'summary' ? 'active' : ''}`}
+          onClick={() => {
+            sound.playUiTap();
+            setScreen('home');
+          }}
+        >
+          <PlaneIcon size={19} />
+          <span>Fly</span>
+        </button>
+        <button
+          type="button"
+          className={`bnav-tab ${screen === 'leaderboard' ? 'active' : ''}`}
+          onClick={() => {
+            sound.playUiTap();
+            setScreen('leaderboard');
+          }}
+        >
+          <TrophyIcon size={19} />
+          <span>Ranks</span>
+        </button>
+        <button
+          type="button"
+          className={`bnav-tab ${screen === 'market' ? 'active' : ''}`}
+          onClick={() => {
+            sound.playUiTap();
+            setScreen('market');
+          }}
+        >
+          <MarketIcon size={19} />
+          <span>Market</span>
+        </button>
+        <button
+          type="button"
+          className={`bnav-tab ${screen === 'friends' ? 'active' : ''}`}
+          onClick={() => {
+            sound.playUiTap();
+            setScreen('friends');
+          }}
+        >
+          <UsersIcon size={19} />
+          <span>Friends</span>
+        </button>
+        <button
+          type="button"
+          className={`bnav-tab ${screen === 'profile' ? 'active' : ''}`}
+          onClick={() => {
+            sound.playUiTap();
+            setScreen('profile');
+          }}
+        >
+          <HangarIcon size={19} />
+          <span>Hangar</span>
+          {economy.crates.length > 0 && <span className="nav-badge">{economy.crates.length}</span>}
+        </button>
+      </nav>
 
       {activeCrate && (
         <CrateRevealModal

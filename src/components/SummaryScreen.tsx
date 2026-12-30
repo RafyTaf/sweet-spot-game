@@ -9,7 +9,7 @@ import {
 } from '../engine/daily';
 import type { OwnedCrate } from '../engine/economy';
 import type { DailyLeaderboardData } from '../engine/social';
-import { RarityPill } from './CosmeticBadge';
+import { CrateSprite, RarityDot } from './CosmeticBadge';
 import { LeaderboardCard } from './LeaderboardCard';
 
 interface SummaryScreenProps {
@@ -32,7 +32,6 @@ export function SummaryScreen({
   dateKey,
   mode,
   results,
-  stats,
   leaderboard,
   finalRarity,
   creditsEarned,
@@ -47,10 +46,6 @@ export function SummaryScreen({
 
   const totalScore = results.reduce((sum, r) => sum + r.evaluation.score, 0);
   const maxScore = results.length * 100;
-  const bullseyes = results.filter((r) => r.evaluation.tier === 'dead-center').length;
-  const inZoneCount = results.filter(
-    (r) => r.evaluation.tier === 'dead-center' || r.evaluation.tier === 'in-zone'
-  ).length;
   const rMeta = RARITY_META[finalRarity];
 
   const handleShare = async () => {
@@ -61,28 +56,22 @@ export function SummaryScreen({
         return;
       }
     } catch {
-      // fall back to clipboard
+      // fallback
     }
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.prompt('Copy your result:', text);
+      window.prompt('Copy result:', text);
     }
   };
 
   return (
     <>
-      <section className="card summary-card">
-        <div className="eyebrow">
-          <span>
-            {mode === 'daily'
-              ? `Daily Flight · ${formatDateLabel(dateKey)}`
-              : mode === 'sortie'
-                ? 'Sortie Flight Complete'
-                : 'Practice Flight Complete'}
-          </span>
+      <section className="panel summary-card">
+        <div className="panel-sub" style={{ textAlign: 'center' }}>
+          {mode === 'daily' ? formatDateLabel(dateKey) : mode === 'sortie' ? 'Sortie Complete' : 'Practice Complete'}
         </div>
 
         <div className="summary-score-big">
@@ -91,18 +80,8 @@ export function SummaryScreen({
         </div>
 
         <div className="summary-flight-badges">
-          <RarityPill rarity={finalRarity} />
-          {creditsEarned > 0 && (
-            <span className="credits-earned-pill">+{creditsEarned} ✦ Sky Credits</span>
-          )}
-        </div>
-
-        <div className="summary-subtitle">
-          {bullseyes > 0
-            ? `${bullseyes} Dead Center${bullseyes > 1 ? 's' : ''} · ${inZoneCount}/${results.length} in the Sweet Spot`
-            : inZoneCount > 0
-              ? `${inZoneCount}/${results.length} rounds threaded the Sweet Spot`
-              : 'Tough airspace — adjust altitude and fly again!'}
+          <RarityDot rarity={finalRarity} size={9} />
+          {creditsEarned > 0 && <span className="credits-earned-text">+{creditsEarned} ✦</span>}
         </div>
 
         {unopenedCrate && (
@@ -111,12 +90,17 @@ export function SummaryScreen({
             className="primary-btn"
             style={{
               marginBottom: 14,
-              background: `linear-gradient(135deg, ${rMeta.color}, #f8fafc)`,
-              color: '#061018',
+              background: rMeta.color,
+              color: '#070b14',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 8,
             }}
             onClick={() => onOpenCrate(unopenedCrate)}
           >
-            🪂 Open Earned {rMeta.crateName}
+            <CrateSprite rarity={finalRarity} size={24} />
+            <span>Open {rMeta.crateName}</span>
           </button>
         )}
 
@@ -127,60 +111,37 @@ export function SummaryScreen({
               <div key={r.roundIndex} className="summary-row">
                 <div className="summary-row-left">
                   <div className="summary-row-cat">
-                    {cat?.icon} {cat?.title} · Target {r.zone.min}–{r.zone.max}%
+                    {cat?.title} · {r.zone.min}–{r.zone.max}%
                   </div>
                   <div className="summary-row-ans">
                     {r.answer ? (
                       <>
                         {r.answer.name}{' '}
-                        <span style={{ color: 'var(--ss-text-muted)', fontWeight: 500 }}>
-                          ({r.answer.popularity.toFixed(1)}%)
-                        </span>
+                        <span className="muted-pct">{r.answer.popularity.toFixed(1)}%</span>
                       </>
                     ) : (
-                      <span style={{ color: 'var(--ss-text-muted)' }}>No answer</span>
+                      <span className="muted-pct">No answer</span>
                     )}
                   </div>
                 </div>
                 <div className={`summary-row-score tier-${r.evaluation.tier}`}>
-                  {r.evaluation.emoji} +{r.evaluation.score}
+                  +{r.evaluation.score}
                 </div>
               </div>
             );
           })}
         </div>
 
-        {mode === 'daily' && (
-          <div className="stats-grid" style={{ marginBottom: 14 }}>
-            <div className="stat-box">
-              <div className="stat-val">{stats.currentStreak}</div>
-              <div className="stat-lbl">Streak</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-val">{stats.gamesPlayed}</div>
-              <div className="stat-lbl">Dailies</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-val">{stats.bestScore}</div>
-              <div className="stat-lbl">Best</div>
-            </div>
-            <div className="stat-box">
-              <div className="stat-val">{stats.deadCenters}</div>
-              <div className="stat-lbl">Bullseyes</div>
-            </div>
-          </div>
-        )}
-
         <div className="summary-actions">
           <button type="button" className="primary-btn" onClick={handleShare}>
-            {copied ? '✓ Copied Flight Log!' : '📋 Share Result'}
+            {copied ? 'Copied' : 'Share Result'}
           </button>
           <button type="button" className="secondary-btn" onClick={onPlaySortie}>
-            🛫 Fly Sortie (Earn Crate)
+            Fly Sortie
           </button>
           <div className="summary-sub-actions">
             <button type="button" className="secondary-btn" onClick={onOpenMarket}>
-              🏛️ Auction House
+              Market
             </button>
             <button type="button" className="secondary-btn" onClick={onGoHome}>
               Lobby
