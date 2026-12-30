@@ -1,144 +1,164 @@
 import { useState } from 'react';
+import { CATEGORY_BY_ID } from '../data';
+import { RARITY_META, type Rarity } from '../engine/cosmetics';
 import {
   buildShareText,
   formatDateLabel,
-  getCategory,
   type DailyStats,
   type RoundResult,
 } from '../engine/daily';
+import type { OwnedCrate } from '../engine/economy';
 import type { DailyLeaderboardData } from '../engine/social';
+import { RarityPill } from './CosmeticBadge';
 import { LeaderboardCard } from './LeaderboardCard';
 
 interface SummaryScreenProps {
   dateKey: string;
-  isDaily: boolean;
+  mode: 'daily' | 'sortie' | 'practice';
   results: RoundResult[];
   stats: DailyStats;
   leaderboard: DailyLeaderboardData;
-  onPlayPractice: () => void;
+  finalRarity: Rarity;
+  creditsEarned: number;
+  unopenedCrate: OwnedCrate | null;
+  onOpenCrate: (crate: OwnedCrate) => void;
+  onPlaySortie: () => void;
+  onOpenMarket: () => void;
   onGoHome: () => void;
   onManageFriends: () => void;
 }
 
 export function SummaryScreen({
   dateKey,
-  isDaily,
+  mode,
   results,
   stats,
   leaderboard,
-  onPlayPractice,
+  finalRarity,
+  creditsEarned,
+  unopenedCrate,
+  onOpenCrate,
+  onPlaySortie,
+  onOpenMarket,
   onGoHome,
   onManageFriends,
 }: SummaryScreenProps) {
   const [copied, setCopied] = useState(false);
-  const totalScore = results.reduce((s, r) => s + r.evaluation.score, 0);
+
+  const totalScore = results.reduce((sum, r) => sum + r.evaluation.score, 0);
   const maxScore = results.length * 100;
-  const deadCenters = results.filter((r) => r.evaluation.tier === 'dead-center').length;
+  const bullseyes = results.filter((r) => r.evaluation.tier === 'dead-center').length;
+  const inZoneCount = results.filter(
+    (r) => r.evaluation.tier === 'dead-center' || r.evaluation.tier === 'in-zone'
+  ).length;
+  const rMeta = RARITY_META[finalRarity];
 
   const handleShare = async () => {
-    const text = buildShareText(dateKey, results, isDaily);
+    const text = buildShareText(dateKey, results, mode === 'daily');
+    try {
+      if (navigator.share) {
+        await navigator.share({ text });
+        return;
+      }
+    } catch {
+      // fall back to clipboard
+    }
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      window.prompt('Copy your result:', text);
     }
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div className="card" style={{ textAlign: 'center' }}>
-        <div className="hero-badge" style={{ marginBottom: 10 }}>
-          {isDaily ? `Daily Run • ${formatDateLabel(dateKey)}` : 'Practice Run Complete'}
+    <>
+      <section className="card summary-card">
+        <div className="eyebrow">
+          <span>
+            {mode === 'daily'
+              ? `Daily Flight · ${formatDateLabel(dateKey)}`
+              : mode === 'sortie'
+                ? 'Sortie Flight Complete'
+                : 'Practice Flight Complete'}
+          </span>
         </div>
 
         <div className="summary-score-big">
           {totalScore}
-          <span style={{ fontSize: 18, color: 'var(--ss-text-muted)', fontWeight: 700 }}>
-            {' '}
-            / {maxScore}
-          </span>
+          <span>/{maxScore}</span>
         </div>
 
-        {isDaily && leaderboard.userRow && (
-          <div className="summary-rank-pill">
-            Ranked <strong>#{leaderboard.userRow.rank}</strong> of {leaderboard.totalPlayers} today
-          </div>
+        <div className="summary-flight-badges">
+          <RarityPill rarity={finalRarity} />
+          {creditsEarned > 0 && (
+            <span className="credits-earned-pill">+{creditsEarned} ✦ Sky Credits</span>
+          )}
+        </div>
+
+        <div className="summary-subtitle">
+          {bullseyes > 0
+            ? `${bullseyes} Dead Center${bullseyes > 1 ? 's' : ''} · ${inZoneCount}/${results.length} in the Sweet Spot`
+            : inZoneCount > 0
+              ? `${inZoneCount}/${results.length} rounds threaded the Sweet Spot`
+              : 'Tough airspace — adjust altitude and fly again!'}
+        </div>
+
+        {unopenedCrate && (
+          <button
+            type="button"
+            className="primary-btn"
+            style={{
+              marginBottom: 14,
+              background: `linear-gradient(135deg, ${rMeta.color}, #f8fafc)`,
+              color: '#061018',
+            }}
+            onClick={() => onOpenCrate(unopenedCrate)}
+          >
+            🪂 Open Earned {rMeta.crateName}
+          </button>
         )}
 
-        <div style={{ fontSize: 13, color: 'var(--ss-text-secondary)', marginTop: 6 }}>
-          {deadCenters > 0
-            ? `${deadCenters} Dead Center hit${deadCenters > 1 ? 's' : ''}! 🎯`
-            : totalScore >= maxScore * 0.8
-              ? 'Dialed-in intuition!'
-              : 'Nice run — try another round to sharpen your feel.'}
-        </div>
-
-        <div className="summary-list">
-          {results.map((r, i) => {
-            const cat = getCategory(r.categoryId);
+        <div className="summary-rows">
+          {results.map((r) => {
+            const cat = CATEGORY_BY_ID[r.categoryId];
             return (
-              <div key={i} className="summary-row">
-                <div style={{ textAlign: 'left', minWidth: 0 }}>
-                  <div style={{ fontSize: 12, color: 'var(--ss-text-muted)', fontWeight: 600 }}>
-                    {cat.icon} {cat.title} · Target {r.zone.min}–{r.zone.max}%
+              <div key={r.roundIndex} className="summary-row">
+                <div className="summary-row-left">
+                  <div className="summary-row-cat">
+                    {cat?.icon} {cat?.title} · Target {r.zone.min}–{r.zone.max}%
                   </div>
-                  <div
-                    style={{
-                      fontSize: 14.5,
-                      fontWeight: 700,
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {r.answer ? `${r.answer.name} (${r.answer.popularity.toFixed(1)}%)` : 'Timed out'}
+                  <div className="summary-row-ans">
+                    {r.answer ? (
+                      <>
+                        {r.answer.name}{' '}
+                        <span style={{ color: 'var(--ss-text-muted)', fontWeight: 500 }}>
+                          ({r.answer.popularity.toFixed(1)}%)
+                        </span>
+                      </>
+                    ) : (
+                      <span style={{ color: 'var(--ss-text-muted)' }}>No answer</span>
+                    )}
                   </div>
                 </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--ss-font-mono)',
-                    fontWeight: 800,
-                    fontSize: 15,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {r.evaluation.emoji} {r.evaluation.score}
+                <div className={`summary-row-score tier-${r.evaluation.tier}`}>
+                  {r.evaluation.emoji} +{r.evaluation.score}
                 </div>
               </div>
             );
           })}
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
-          <button type="button" className="primary-btn" onClick={handleShare}>
-            {copied ? '✓ Copied Share Card!' : '📋 Copy Spoiler-Free Score'}
-          </button>
-          <button type="button" className="secondary-btn" onClick={onPlayPractice}>
-            🎲 Play Practice Run
-          </button>
-          <button type="button" className="icon-btn" style={{ width: '100%', height: 42 }} onClick={onGoHome}>
-            Back to Home &amp; Categories
-          </button>
-        </div>
-
-        {isDaily && (
-          <div className="stats-grid">
+        {mode === 'daily' && (
+          <div className="stats-grid" style={{ marginBottom: 14 }}>
             <div className="stat-box">
               <div className="stat-val">{stats.currentStreak}</div>
               <div className="stat-lbl">Streak</div>
             </div>
             <div className="stat-box">
               <div className="stat-val">{stats.gamesPlayed}</div>
-              <div className="stat-lbl">Played</div>
+              <div className="stat-lbl">Dailies</div>
             </div>
             <div className="stat-box">
               <div className="stat-val">{stats.bestScore}</div>
@@ -150,9 +170,26 @@ export function SummaryScreen({
             </div>
           </div>
         )}
-      </div>
 
-      {isDaily && (
+        <div className="summary-actions">
+          <button type="button" className="primary-btn" onClick={handleShare}>
+            {copied ? '✓ Copied Flight Log!' : '📋 Share Result'}
+          </button>
+          <button type="button" className="secondary-btn" onClick={onPlaySortie}>
+            🛫 Fly Sortie (Earn Crate)
+          </button>
+          <div className="summary-sub-actions">
+            <button type="button" className="secondary-btn" onClick={onOpenMarket}>
+              🏛️ Auction House
+            </button>
+            <button type="button" className="secondary-btn" onClick={onGoHome}>
+              Lobby
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {mode === 'daily' && (
         <LeaderboardCard
           dateKey={dateKey}
           data={leaderboard}
@@ -160,6 +197,6 @@ export function SummaryScreen({
           compact
         />
       )}
-    </div>
+    </>
   );
 }

@@ -211,3 +211,106 @@ describe('Varied daily target zones & Daily Leaderboard', () => {
     expect(lb.friendsRanked.length + lb.friendsPending.length).toBe(2);
   });
 });
+
+
+import {
+  COSMETIC_CATALOG,
+  INITIAL_RUN_RARITY,
+  stepRunRarity,
+  type CosmeticSlot,
+} from '../src/engine/cosmetics';
+import {
+  buyAuctionListing,
+  buyShopCrate,
+  cancelUserListing,
+  computeRunRewards,
+  createUserListing,
+  generateNpcListings,
+  openCrateFromState,
+  rollCrateItem,
+  simulateMarketActivity,
+  type EconomyState,
+} from '../src/engine/economy';
+
+describe('Plane rarity progression & cosmetics', () => {
+  it('has starter and unlockable cosmetics across all 6 slots', () => {
+    const slots: CosmeticSlot[] = ['planeSkin', 'title', 'avatar', 'border', 'contrail', 'effect'];
+    for (const slot of slots) {
+      const items = COSMETIC_CATALOG.filter((c) => c.slot === slot);
+      expect(items.length).toBeGreaterThanOrEqual(5);
+      expect(items.some((c) => c.starter)).toBe(true);
+    }
+  });
+
+  it('upgrades rarity immediately on dead-center, after 2 subtle buffs on in-zone, and downgrades on way-off', () => {
+    let s = INITIAL_RUN_RARITY;
+    // Two in-zone buffs -> upgrade Common -> Uncommon
+    const r1 = stepRunRarity(s, 'in-zone', 90);
+    expect(r1.next.rarity).toBe('common');
+    expect(r1.next.buffCharge).toBe(1);
+    const r2 = stepRunRarity(r1.next, 'in-zone', 88);
+    expect(r2.next.rarity).toBe('uncommon');
+    expect(r2.next.buffCharge).toBe(0);
+
+    // Dead-center -> instant upgrade Uncommon -> Rare
+    const r3 = stepRunRarity(r2.next, 'dead-center', 100);
+    expect(r3.next.rarity).toBe('rare');
+
+    // Way-off -> downgrade Rare -> Uncommon
+    const r4 = stepRunRarity(r3.next, 'way-off', 12);
+    expect(r4.next.rarity).toBe('uncommon');
+  });
+});
+
+describe('Economy, Supply Drops & Auction House', () => {
+  it('rolls valid cosmetics, buys/sells/cancels listings, and settles simulated sales', () => {
+    const pulled = rollCrateItem('epic', () => 0.5);
+    expect(pulled).toBeDefined();
+
+    const reward = computeRunRewards({
+      totalScore: 390,
+      bullseyes: 1,
+      finalRarity: 'rare',
+      mode: 'sortie',
+    });
+    expect(reward.creditsEarned).toBeGreaterThan(100);
+    expect(reward.crate.rarity).toBe('rare');
+
+    const baseState: EconomyState = {
+      credits: 1500,
+      ownedCounts: { skin_cadet: 1, skin_cobalt: 1 },
+      crates: [reward.crate],
+      listings: generateNpcListings('2026-12-30', 0),
+      recentSales: [],
+      marketDayKey: '2026-12-30',
+    };
+
+    const opened = openCrateFromState(baseState, reward.crate.id);
+    expect(opened).not.toBeNull();
+    expect(opened!.nextState.crates.length).toBe(0);
+
+    const boughtCrate = buyShopCrate(opened!.nextState, 'common');
+    expect(boughtCrate).not.toBeNull();
+    expect(boughtCrate!.nextState.credits).toBe(opened!.nextState.credits - 120);
+
+    const firstNpc = boughtCrate!.nextState.listings[0];
+    const boughtListing = buyAuctionListing(boughtCrate!.nextState, firstNpc.id);
+    expect(boughtListing).not.toBeNull();
+
+    const beforeListCount = boughtListing!.nextState.ownedCounts.skin_cobalt;
+    const listed = createUserListing(boughtListing!.nextState, 'skin_cobalt', 250, 'You');
+    expect(listed).not.toBeNull();
+    const userListing = listed!.listings.find((l) => l.isUserListing)!;
+    expect(userListing).toBeDefined();
+
+    const canceled = cancelUserListing(listed!, userListing.id);
+    expect(canceled).not.toBeNull();
+    expect(canceled!.ownedCounts.skin_cobalt).toBe(beforeListCount);
+
+    // Re-list at bargain price and simulate buyer
+    const relisted = createUserListing(canceled!, 'skin_cobalt', 200, 'You')!;
+    const { nextState: soldState, newSales } = simulateMarketActivity(relisted, () => 0.1);
+    expect(newSales.length).toBe(1);
+    expect(soldState.credits).toBe(relisted.credits + 200);
+  });
+});

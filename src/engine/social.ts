@@ -1,74 +1,70 @@
+import {
+  DEFAULT_EQUIPPED,
+  getCosmeticsBySlot,
+  type CosmeticSlot,
+} from './cosmetics';
 import { hashSeed, mulberry32 } from './daily';
 
 export interface BannerTheme {
   id: string;
   name: string;
-  accent: string;
   bg: string;
   border: string;
+  accent: string;
 }
 
 export const BANNER_THEMES: BannerTheme[] = [
   {
-    id: 'emerald-mist',
-    name: 'Emerald Mist',
-    accent: '#34d399',
-    bg: 'linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.03) 72%)',
-    border: 'rgba(52, 211, 153, 0.34)',
-  },
-  {
-    id: 'midnight-gold',
-    name: 'Midnight Gold',
-    accent: '#facc15',
-    bg: 'linear-gradient(90deg, rgba(250, 204, 21, 0.16), rgba(250, 204, 21, 0.02) 72%)',
-    border: 'rgba(250, 204, 21, 0.34)',
-  },
-  {
-    id: 'ocean-slate',
-    name: 'Ocean Slate',
-    accent: '#38bdf8',
-    bg: 'linear-gradient(90deg, rgba(56, 189, 248, 0.17), rgba(56, 189, 248, 0.02) 72%)',
-    border: 'rgba(56, 189, 248, 0.34)',
-  },
-  {
-    id: 'amber-dusk',
-    name: 'Amber Dusk',
-    accent: '#fb923c',
-    bg: 'linear-gradient(90deg, rgba(251, 146, 60, 0.17), rgba(251, 146, 60, 0.02) 72%)',
-    border: 'rgba(251, 146, 60, 0.34)',
-  },
-  {
-    id: 'violet-haze',
-    name: 'Violet Haze',
-    accent: '#a78bfa',
-    bg: 'linear-gradient(90deg, rgba(167, 139, 250, 0.17), rgba(167, 139, 250, 0.02) 72%)',
-    border: 'rgba(167, 139, 250, 0.34)',
-  },
-  {
-    id: 'rose-ember',
-    name: 'Rose Ember',
-    accent: '#fb7185',
-    bg: 'linear-gradient(90deg, rgba(251, 113, 133, 0.16), rgba(251, 113, 133, 0.02) 72%)',
-    border: 'rgba(251, 113, 133, 0.32)',
-  },
-  {
-    id: 'mono-carbon',
-    name: 'Mono Carbon',
+    id: 'slate',
+    name: 'Slate',
+    bg: 'rgba(25, 34, 53, 0.72)',
+    border: 'rgba(148, 163, 184, 0.18)',
     accent: '#94a3b8',
-    bg: 'linear-gradient(90deg, rgba(148, 163, 184, 0.14), rgba(148, 163, 184, 0.02) 72%)',
-    border: 'rgba(148, 163, 184, 0.28)',
+  },
+  {
+    id: 'emerald',
+    name: 'Emerald',
+    bg: 'linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(25, 34, 53, 0.72) 72%)',
+    border: 'rgba(16, 185, 129, 0.3)',
+    accent: '#34d399',
+  },
+  {
+    id: 'gold',
+    name: 'Gold',
+    bg: 'linear-gradient(90deg, rgba(250, 204, 21, 0.14), rgba(25, 34, 53, 0.72) 72%)',
+    border: 'rgba(250, 204, 21, 0.3)',
+    accent: '#facc15',
+  },
+  {
+    id: 'sky',
+    name: 'Sky',
+    bg: 'linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(25, 34, 53, 0.72) 72%)',
+    border: 'rgba(56, 189, 248, 0.3)',
+    accent: '#38bdf8',
+  },
+  {
+    id: 'amber',
+    name: 'Amber',
+    bg: 'linear-gradient(90deg, rgba(245, 158, 11, 0.14), rgba(25, 34, 53, 0.72) 72%)',
+    border: 'rgba(245, 158, 11, 0.3)',
+    accent: '#fbbf24',
+  },
+  {
+    id: 'rose',
+    name: 'Rose',
+    bg: 'linear-gradient(90deg, rgba(244, 63, 94, 0.14), rgba(25, 34, 53, 0.72) 72%)',
+    border: 'rgba(244, 63, 94, 0.3)',
+    accent: '#fb7185',
   },
 ];
 
-export const AVATAR_OPTIONS = [
-  '🎯', '⚡', '🔥', '🦊', '🌊', '🌙',
-  '💎', '🏆', '🎸', '🚀', '🍀', '👑',
-];
+export const AVATAR_OPTIONS = ['✈️', '🎯', '🦅', '⚡', '👑', '🧭', '🛰️', '🔥', '🚀', '🌟'];
 
 export interface UserProfile {
   handle: string;
   avatar: string;
   bannerId: string;
+  equipped: Record<CosmeticSlot, string>;
 }
 
 export interface FriendRecord {
@@ -77,6 +73,10 @@ export interface FriendRecord {
   avatar: string;
   bannerId: string;
   streak: number;
+  titleId?: string;
+  avatarId?: string;
+  borderId?: string;
+  planeSkinId?: string;
 }
 
 export interface FriendDailyStatus extends FriendRecord {
@@ -94,6 +94,10 @@ export interface LeaderboardRow {
   bullseyes: number;
   isUser?: boolean;
   isFriend?: boolean;
+  titleId?: string;
+  avatarId?: string;
+  borderId?: string;
+  planeSkinId?: string;
 }
 
 export interface DailyLeaderboardData {
@@ -108,25 +112,65 @@ export interface DailyLeaderboardData {
 const PROFILE_KEY = 'sweetspot_profile_v1';
 const FRIENDS_KEY = 'sweetspot_friends_v1';
 
-const DEFAULT_PROFILE: UserProfile = {
+export const DEFAULT_PROFILE: UserProfile = {
   handle: 'You',
-  avatar: '🎯',
-  bannerId: 'emerald-mist',
+  avatar: '✈️',
+  bannerId: 'emerald',
+  equipped: { ...DEFAULT_EQUIPPED },
 };
 
 const SEEDED_FRIENDS: FriendRecord[] = [
-  { id: 'jordan_d', handle: 'jordan_d', avatar: '🌊', bannerId: 'ocean-slate', streak: 9 },
-  { id: 'chone', handle: 'chone', avatar: '🔥', bannerId: 'amber-dusk', streak: 6 },
-  { id: 'mike_v', handle: 'mike_v', avatar: '⚡', bannerId: 'midnight-gold', streak: 12 },
-  { id: 'sara_k', handle: 'sara_k', avatar: '🌙', bannerId: 'violet-haze', streak: 4 },
-  { id: 'devon_r', handle: 'devon_r', avatar: '🦊', bannerId: 'rose-ember', streak: 3 },
+  {
+    id: 'maya',
+    handle: 'Maya',
+    avatar: '🦊',
+    bannerId: 'sky',
+    streak: 6,
+    titleId: 'title_needle',
+    avatarId: 'avatar_helmet',
+    borderId: 'border_horizon',
+    planeSkinId: 'skin_cobalt',
+  },
+  {
+    id: 'devon',
+    handle: 'Devon',
+    avatar: '⚡',
+    bannerId: 'gold',
+    streak: 11,
+    titleId: 'title_deadcenter',
+    avatarId: 'avatar_sonic',
+    borderId: 'border_solar',
+    planeSkinId: 'skin_goldwing',
+  },
+  {
+    id: 'kai',
+    handle: 'Kai',
+    avatar: '🧭',
+    bannerId: 'amber',
+    streak: 4,
+    titleId: 'title_cloudchaser',
+    avatarId: 'avatar_radar',
+    borderId: 'border_emerald',
+    planeSkinId: 'skin_viper',
+  },
+  {
+    id: 'sienna',
+    handle: 'Sienna',
+    avatar: '🌿',
+    bannerId: 'rose',
+    streak: 9,
+    titleId: 'title_mach1',
+    avatarId: 'avatar_compass',
+    borderId: 'border_plasma',
+    planeSkinId: 'skin_phantom',
+  },
 ];
 
 const GLOBAL_HANDLES = [
-  'nora_m', 'kyle.gg', 'tessa_v', 'darius99', 'milo_k', 'claire_b',
-  'jaxon_p', 'priya_s', 'owen.tx', 'elena_r', 'marcus_w', 'hannah_l',
-  'leo_c', 'zoe_f', 'samir_d', 'maya_h', 'carter_n', 'ava.nyc',
-  'ethan_g', 'chloe_t', 'lucas_m', 'sofia_p', 'noah_b', 'ruby_j',
+  'NoraK', 'Veloce', 'TobyM', 'Cleo', 'JulesW', 'Rico', 'MinaS', 'Bram',
+  'ZaraP', 'Ollie', 'Kieran', 'Tessa', 'Arjun', 'Luka', 'Hana', 'Miles',
+  'Pia', 'Soren', 'Dante', 'Freya', 'Cam', 'Nadia', 'Gabe', 'Iris',
+  'Owen', 'Elena', 'Theo', 'Remi',
 ];
 
 export function getBannerTheme(id: string): BannerTheme {
@@ -139,22 +183,33 @@ export function loadProfile(): UserProfile {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<UserProfile>;
       return {
-        handle: (parsed.handle || DEFAULT_PROFILE.handle).trim().slice(0, 20) || 'You',
+        handle: parsed.handle?.trim() || DEFAULT_PROFILE.handle,
         avatar: parsed.avatar || DEFAULT_PROFILE.avatar,
         bannerId: parsed.bannerId || DEFAULT_PROFILE.bannerId,
+        equipped: {
+          ...DEFAULT_EQUIPPED,
+          ...(parsed.equipped ?? {}),
+        },
       };
     }
   } catch {
     // ignore
   }
-  return { ...DEFAULT_PROFILE };
+  return {
+    ...DEFAULT_PROFILE,
+    equipped: { ...DEFAULT_EQUIPPED },
+  };
 }
 
 export function saveProfile(profile: UserProfile): UserProfile {
   const clean: UserProfile = {
     handle: profile.handle.trim().slice(0, 20) || 'You',
-    avatar: profile.avatar || '🎯',
+    avatar: profile.avatar || '✈️',
     bannerId: getBannerTheme(profile.bannerId).id,
+    equipped: {
+      ...DEFAULT_EQUIPPED,
+      ...(profile.equipped ?? {}),
+    },
   };
   try {
     localStorage.setItem(PROFILE_KEY, JSON.stringify(clean));
@@ -196,6 +251,10 @@ export function createFriendRecord(rawHandle: string): FriendRecord | null {
   const rng = mulberry32(hashSeed(`friend-profile:${handle.toLowerCase()}`));
   const avatar = AVATAR_OPTIONS[Math.floor(rng() * AVATAR_OPTIONS.length)];
   const banner = BANNER_THEMES[Math.floor(rng() * BANNER_THEMES.length)];
+  const titles = getCosmeticsBySlot('title');
+  const avatars = getCosmeticsBySlot('avatar');
+  const borders = getCosmeticsBySlot('border');
+  const skins = getCosmeticsBySlot('planeSkin');
   const streak = 1 + Math.floor(rng() * 14);
   return {
     id: handle.toLowerCase(),
@@ -203,14 +262,17 @@ export function createFriendRecord(rawHandle: string): FriendRecord | null {
     avatar,
     bannerId: banner.id,
     streak,
+    titleId: titles[Math.floor(rng() * titles.length)].id,
+    avatarId: avatars[Math.floor(rng() * avatars.length)].id,
+    borderId: borders[Math.floor(rng() * borders.length)].id,
+    planeSkinId: skins[Math.floor(rng() * skins.length)].id,
   };
 }
 
-export function getFriendsDailyStatus(dateKey: string, friends: FriendRecord[]): FriendDailyStatus[] {
+export function getFriendsDailyStatus(dateKey: string, friends: FriendRecord[] = []): FriendDailyStatus[] {
   return friends.map((f, idx) => {
     const rng = mulberry32(hashSeed(`friend-daily:${dateKey}:${f.id}`));
-    // ~80% of friends have already completed today's run; keep at least one pending occasionally
-    const playedToday = idx === friends.length - 1 && friends.length >= 4 ? rng() > 0.55 : rng() > 0.14;
+    const playedToday = idx === friends.length - 1 && friends.length >= 3 ? rng() > 0.35 : rng() > 0.14;
     if (!playedToday) {
       return {
         ...f,
@@ -219,75 +281,122 @@ export function getFriendsDailyStatus(dateKey: string, friends: FriendRecord[]):
         todayBullseyes: 0,
       };
     }
-    // Realistic daily score out of 500 (roughly 325 to 476)
-    const base = 330 + Math.floor(rng() * 138);
-    const bullseyes = base >= 455 ? 2 : base >= 410 ? (rng() > 0.45 ? 1 : 0) : 0;
+    const base = 305 + Math.floor((rng() + rng()) * 88);
+    const todayScore = Math.min(492, Math.max(210, base));
+    const todayBullseyes = todayScore >= 460 ? 2 : todayScore >= 415 && rng() > 0.45 ? 1 : 0;
     return {
       ...f,
       playedToday: true,
-      todayScore: Math.min(492, base),
-      todayBullseyes: bullseyes,
+      todayScore,
+      todayBullseyes,
     };
   });
 }
 
-function compareRows(a: { score: number; bullseyes: number; handle: string }, b: { score: number; bullseyes: number; handle: string }): number {
+function compareRows(
+  a: { score: number; bullseyes: number; handle: string },
+  b: { score: number; bullseyes: number; handle: string }
+): number {
   if (b.score !== a.score) return b.score - a.score;
   if (b.bullseyes !== a.bullseyes) return b.bullseyes - a.bullseyes;
   return a.handle.localeCompare(b.handle);
 }
 
+export interface BuildLeaderboardParams {
+  dateKey: string;
+  profile: Pick<UserProfile, 'handle' | 'avatar' | 'bannerId'> & { equipped?: Partial<Record<CosmeticSlot, string>> };
+  userDailyScore: number | null;
+  userDailyBullseyes: number;
+  friends?: FriendRecord[];
+}
+
+export function buildDailyLeaderboard(params: BuildLeaderboardParams): DailyLeaderboardData;
 export function buildDailyLeaderboard(
   dateKey: string,
-  profile: UserProfile,
+  profile: Pick<UserProfile, 'handle' | 'avatar' | 'bannerId'> & { equipped?: Partial<Record<CosmeticSlot, string>> },
   userDailyScore: number | null,
   userDailyBullseyes: number,
-  friends: FriendRecord[]
+  friends?: FriendRecord[]
+): DailyLeaderboardData;
+export function buildDailyLeaderboard(
+  first: BuildLeaderboardParams | string,
+  pProfile?: Pick<UserProfile, 'handle' | 'avatar' | 'bannerId'> & { equipped?: Partial<Record<CosmeticSlot, string>> },
+  pScore?: number | null,
+  pBullseyes?: number,
+  pFriends?: FriendRecord[]
 ): DailyLeaderboardData {
-  const rng = mulberry32(hashSeed(`global-daily-lb:${dateKey}`));
-  const totalSimulated = 240;
+  const { dateKey, profile, userDailyScore, userDailyBullseyes, friends = [] } =
+    typeof first === 'string'
+      ? {
+          dateKey: first,
+          profile: pProfile ?? DEFAULT_PROFILE,
+          userDailyScore: pScore ?? null,
+          userDailyBullseyes: pBullseyes ?? 0,
+          friends: pFriends ?? [],
+        }
+      : first;
+  const rng = mulberry32(hashSeed(`daily-leaderboard-v1:${dateKey}`));
 
-  // Build realistic Top 12 global contenders (scores ~448 to 494)
-  const shuffledHandles = [...GLOBAL_HANDLES];
-  for (let i = shuffledHandles.length - 1; i > 0; i--) {
+  const totalSimulated = 148 + Math.floor(rng() * 90);
+  const friendsStatus = getFriendsDailyStatus(dateKey, friends);
+  const friendsPlayed = friendsStatus.filter((f) => f.playedToday && f.todayScore !== null);
+  const friendsPending = friendsStatus.filter((f) => !f.playedToday);
+
+  const titles = getCosmeticsBySlot('title');
+  const avatars = getCosmeticsBySlot('avatar');
+  const borders = getCosmeticsBySlot('border');
+  const skins = getCosmeticsBySlot('planeSkin');
+
+  const shuffled = [...GLOBAL_HANDLES];
+  for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
-    [shuffledHandles[i], shuffledHandles[j]] = [shuffledHandles[j], shuffledHandles[i]];
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
 
   const topContenders: Omit<LeaderboardRow, 'rank'>[] = [];
-  let cursor = 493 - Math.floor(rng() * 5);
-  for (let i = 0; i < 12; i++) {
-    const handle = shuffledHandles[i];
+  for (let i = 0; i < 16; i++) {
+    const handle = shuffled[i];
+    const score = Math.min(496, Math.round(486 - i * 4.5 - rng() * 6));
+    const bullseyes = score >= 475 ? 2 + (rng() > 0.65 ? 1 : 0) : score >= 445 ? 1 + (rng() > 0.6 ? 1 : 0) : rng() > 0.5 ? 1 : 0;
     const avatar = AVATAR_OPTIONS[Math.floor(rng() * AVATAR_OPTIONS.length)];
     const banner = BANNER_THEMES[Math.floor(rng() * BANNER_THEMES.length)];
-    const score = Math.max(430, cursor);
-    const bullseyes = score >= 485 ? 3 : score >= 468 ? 2 : score >= 448 ? 1 : 0;
     topContenders.push({
       handle,
       avatar,
       bannerId: banner.id,
       score,
       bullseyes,
+      titleId: titles[Math.min(titles.length - 1, Math.floor(rng() * titles.length))].id,
+      avatarId: avatars[Math.floor(rng() * avatars.length)].id,
+      borderId: borders[Math.min(borders.length - 1, i < 3 ? borders.length - 1 : Math.floor(rng() * borders.length))].id,
+      planeSkinId: skins[Math.floor(rng() * skins.length)].id,
     });
-    cursor -= 2 + Math.floor(rng() * 5);
   }
 
-  // Generate remaining simulated field scores (rank 13..240) for realistic user rank calculation
+  for (const f of friendsPlayed) {
+    topContenders.push({
+      handle: f.handle,
+      avatar: f.avatar,
+      bannerId: f.bannerId,
+      score: f.todayScore!,
+      bullseyes: f.todayBullseyes,
+      isFriend: true,
+      titleId: f.titleId,
+      avatarId: f.avatarId,
+      borderId: f.borderId,
+      planeSkinId: f.planeSkinId,
+    });
+  }
+
+  const remainingFieldCount = Math.max(0, totalSimulated - topContenders.length);
   const fieldScores: { score: number; bullseyes: number }[] = [];
-  for (let i = 12; i < totalSimulated; i++) {
-    // Bell-ish distribution centered around ~365
-    const u = (rng() + rng() + rng()) / 3;
-    const score = Math.max(110, Math.min(444, Math.round(160 + u * 310)));
-    const bullseyes = score >= 420 && rng() > 0.65 ? 1 : 0;
+  for (let i = 0; i < remainingFieldCount; i++) {
+    const bell = (rng() + rng() + rng()) / 3;
+    const score = Math.max(85, Math.min(448, Math.round(115 + bell * 325)));
+    const bullseyes = score >= 410 && rng() > 0.65 ? 1 : 0;
     fieldScores.push({ score, bullseyes });
   }
 
-  // Friends daily status
-  const friendStatuses = getFriendsDailyStatus(dateKey, friends);
-  const friendsPlayed = friendStatuses.filter((f) => f.playedToday && f.todayScore !== null);
-  const friendsPending = friendStatuses.filter((f) => !f.playedToday);
-
-  // Merge user into global field if they completed today's daily
   let userRow: LeaderboardRow | null = null;
   let userInTopTen = false;
   let topTen: LeaderboardRow[];
@@ -301,9 +410,12 @@ export function buildDailyLeaderboard(
       score: userDailyScore,
       bullseyes: userDailyBullseyes,
       isUser: true,
+      titleId: profile.equipped?.title,
+      avatarId: profile.equipped?.avatar,
+      borderId: profile.equipped?.border,
+      planeSkinId: profile.equipped?.planeSkin,
     };
 
-    // Count how many players in topContenders + fieldScores beat the user
     let betterCount = 0;
     for (const c of topContenders) {
       if (compareRows(c, userEntry) < 0) betterCount++;
@@ -330,7 +442,6 @@ export function buildDailyLeaderboard(
       .map((r, idx) => ({ ...r, rank: idx + 1 }));
   }
 
-  // Build Friends-only ranked board
   const friendsPool: Omit<LeaderboardRow, 'rank'>[] = friendsPlayed.map((f) => ({
     handle: f.handle,
     avatar: f.avatar,
@@ -338,6 +449,10 @@ export function buildDailyLeaderboard(
     score: f.todayScore!,
     bullseyes: f.todayBullseyes,
     isFriend: true,
+    titleId: f.titleId,
+    avatarId: f.avatarId,
+    borderId: f.borderId,
+    planeSkinId: f.planeSkinId,
   }));
 
   if (userDailyScore !== null) {
@@ -348,6 +463,10 @@ export function buildDailyLeaderboard(
       score: userDailyScore,
       bullseyes: userDailyBullseyes,
       isUser: true,
+      titleId: profile.equipped?.title,
+      avatarId: profile.equipped?.avatar,
+      borderId: profile.equipped?.border,
+      planeSkinId: profile.equipped?.planeSkin,
     });
   }
 

@@ -1451,3 +1451,1034 @@ input {
   border-radius: 50%;
   flex-shrink: 0;
 }
+
+
+/* =========================================================
+   PLANE FLIGHT OVERHAUL, COSMETICS, CRATES & AUCTION HOUSE
+   ========================================================= */
+
+.credits-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: var(--ss-radius-pill);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(250, 204, 21, 0.1);
+  color: #facc15;
+  font-family: var(--ss-font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.credits-top-btn:hover {
+  background: rgba(250, 204, 21, 0.18);
+  transform: translateY(-1px);
+}
+
+.credits-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--ss-radius-pill);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: rgba(250, 204, 21, 0.12);
+  color: #facc15;
+  font-family: var(--ss-font-mono);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.app-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.nav-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 4px;
+  font-size: 11px;
+}
+
+.nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #0b0f17;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lobby Pilot Strip */
+.lobby-pilot-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+}
+
+.lobby-pilot-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.lobby-pilot-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ss-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lobby-plane-pill {
+  background: rgba(11, 15, 23, 0.65);
+  border: 1px solid var(--ss-border);
+  border-radius: 12px;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.lobby-plane-pill:hover {
+  border-color: var(--ss-border-strong);
+  transform: translateY(-1px);
+}
+
+.crate-banner-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: var(--ss-radius-md);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  background: linear-gradient(90deg, rgba(250, 204, 21, 0.16), rgba(56, 189, 248, 0.12));
+  color: #fef08a;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.crate-banner-cta:hover {
+  transform: translateY(-1px);
+}
+
+.sortie-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px 16px;
+  border-radius: var(--ss-radius-md);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.14));
+  color: #e0f2fe;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.sortie-btn:hover {
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+.sortie-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ss-text-muted);
+}
+
+/* Rarity Pill & Pilot Avatar */
+.rarity-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--ss-radius-pill);
+  border: 1px solid;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rarity-pill.small {
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
+.pilot-avatar {
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pulse-border {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.25); }
+}
+
+.pilot-title-tag {
+  font-family: var(--ss-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.lb-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.lb-title-chip {
+  font-family: var(--ss-font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ===== PLANE FLIGHT CANVAS STAGE ===== */
+.flight-stage {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flight-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flight-rarity-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: var(--ss-radius-pill);
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.flight-rarity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.buff-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 2px;
+}
+
+.buff-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buff-pip.on {
+  background: #34d399;
+  border-color: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.flight-alt-readout {
+  font-family: var(--ss-font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ss-text-secondary);
+}
+
+.flight-canvas-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--ss-border-strong);
+  background: #070b14;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+}
+
+.flight-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 224;
+}
+
+.rarity-toast {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: var(--ss-radius-pill);
+  border: 1px solid;
+  font-family: var(--ss-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+/* Compact Precision Gauge Bar under Canvas */
+.mini-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mini-gauge-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: visible;
+}
+
+.mini-gauge-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.42);
+  border: 1px solid rgba(52, 211, 153, 0.75);
+}
+
+.mini-gauge-bullseye {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: #facc15;
+  transform: translateX(-50%);
+}
+
+.mini-gauge-pin {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #0b0f17;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease;
+}
+
+.mini-gauge-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--ss-font-mono);
+  font-size: 10px;
+  color: var(--ss-text-muted);
+}
+
+.finale-banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--ss-radius-md);
+  background: rgba(25, 34, 53, 0.85);
+  border: 1px solid var(--ss-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ss-text);
+}
+
+/* ===== CRATE REVEAL MODAL ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 8, 15, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.crate-modal {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #151e31 0%, #0d1320 100%);
+  border: 1.5px solid;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  animation: modalPop 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.crate-modal-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ss-text-secondary);
+}
+
+.crate-modal-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.crate-visual-box {
+  position: relative;
+  width: 150px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crate-visual-box.floating {
+  animation: crateFloat 2.4s ease-in-out infinite;
+}
+
+.crate-visual-box.shaking {
+  animation: crateShake 0.14s linear infinite;
+}
+
+@keyframes crateFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes crateShake {
+  0% { transform: translate(-4px, -2px) rotate(-3deg) scale(1.04); }
+  25% { transform: translate(4px, 2px) rotate(3deg) scale(1.07); }
+  50% { transform: translate(-3px, 2px) rotate(-2deg) scale(1.05); }
+  75% { transform: translate(3px, -2px) rotate(2deg) scale(1.08); }
+  100% { transform: translate(-4px, -2px) rotate(-3deg) scale(1.04); }
+}
+
+.crate-aura-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.crate-odds-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.crate-odd-chip {
+  font-family: var(--ss-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(11, 15, 23, 0.7);
+  border: 1px solid var(--ss-border);
+}
+
+.crate-opening-label {
+  font-family: var(--ss-font-mono);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 10px 0;
+}
+
+.crate-reveal-stage {
+  position: relative;
+  width: 100%;
+  min-height: 108px;
+  border-radius: 16px;
+  border: 1px solid;
+  background: rgba(7, 11, 20, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.crate-item-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ss-text-secondary);
+  line-height: 1.45;
+}
+
+.new-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.22);
+  color: #34d399;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.dupe-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.18);
+  color: #facc15;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.dupe-note {
+  font-size: 12px;
+  color: #fde047;
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.crate-reveal-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ghost-btn {
+  background: none;
+  border: none;
+  color: var(--ss-text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.ghost-btn:hover {
+  color: var(--ss-text);
+}
+
+/* ===== HANGAR / PROFILE COSMETICS ===== */
+.hangar-showcase {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #070b14, #131f36);
+  border: 1px solid var(--ss-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hangar-showcase-meta {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.hangar-plane-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ss-text);
+}
+
+.hangar-plane-sub {
+  font-size: 12px;
+  color: var(--ss-text-muted);
+}
+
+.crate-stash-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px solid rgba(250, 204, 21, 0.3);
+}
+
+.crate-stash-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.crate-stash-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.slot-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.slot-chip {
+  padding: 6px 10px;
+  border-radius: var(--ss-radius-pill);
+  border: 1px solid var(--ss-border);
+  background: var(--ss-surface-2);
+  color: var(--ss-text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.slot-chip.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.cosmetic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.cosmetic-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--ss-border);
+  background: var(--ss-surface-2);
+  color: var(--ss-text);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease;
+}
+
+.cosmetic-card:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+.cosmetic-card.equipped {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.cosmetic-card.locked {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+
+.cosmetic-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cosmetic-card-preview {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cosmetic-card-name {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cosmetic-card-desc {
+  font-size: 11px;
+  color: var(--ss-text-muted);
+  line-height: 1.35;
+}
+
+.equipped-tag {
+  font-size: 9px;
+  font-weight: 800;
+  color: #34d399;
+  letter-spacing: 0.06em;
+}
+
+.owned-tag {
+  font-family: var(--ss-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ss-text-secondary);
+  margin-left: 6px;
+}
+
+.locked-tag {
+  font-size: 11px;
+}
+
+.title-chip-preview {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-family: var(--ss-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.effect-preview-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 15, 23, 0.8);
+}
+
+/* ===== AUCTION HOUSE ===== */
+.market-note-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ss-text-muted);
+  margin: 8px 0 10px;
+}
+
+.mini-link-btn {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.market-toast {
+  margin: 10px 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.auction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auction-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--ss-border);
+  background: var(--ss-surface-2);
+}
+
+.auction-preview {
+  width: 78px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.auction-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.auction-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.auction-name {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.auction-sub {
+  font-size: 11px;
+  color: var(--ss-text-muted);
+  margin-top: 2px;
+}
+
+.auction-buy-col {
+  flex-shrink: 0;
+}
+
+.buy-btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #0b0f17;
+  font-family: var(--ss-font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.buy-btn.full {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.buy-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.cancel-listing-btn {
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.crate-shop-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.crate-shop-card {
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid;
+}
+
+.crate-shop-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.crate-shop-name {
+  font-size: 17px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.crate-shop-desc {
+  font-size: 12px;
+  color: var(--ss-text-secondary);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.sell-item-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sell-pick-card {
+  text-align: left;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--ss-border);
+  background: var(--ss-surface-2);
+  color: var(--ss-text);
+  cursor: pointer;
+}
+
+.sell-pick-card.active {
+  background: rgba(56, 189, 248, 0.14);
+}
+
+.sell-pick-name {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sell-pick-sub {
+  font-size: 11px;
+  color: var(--ss-text-muted);
+  margin-top: 2px;
+}
+
+.sell-price-box {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(11, 15, 23, 0.65);
+  border: 1px solid var(--ss-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sell-price-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ss-text-secondary);
+  flex-wrap: wrap;
+}
+
+.price-presets {
+  display: flex;
+  gap: 5px;
+}
+
+.price-presets button {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--ss-border);
+  background: var(--ss-surface-2);
+  color: var(--ss-text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sales-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sale-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  font-size: 12px;
+}
+
+.sale-amt {
+  font-family: var(--ss-font-mono);
+  font-weight: 800;
+  color: #facc15;
+}
+
+/* Summary additions */
+.summary-flight-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+  flex-wrap: wrap;
+}
+
+.credits-earned-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.15);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  color: #facc15;
+  font-family: var(--ss-font-mono);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.summary-sub-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 440px) {
+  .cosmetic-grid,
+  .sell-item-grid {
+    grid-template-columns: 1fr;
+  }
+  .auction-row {
+    flex-wrap: wrap;
+  }
+  .auction-preview {
+    width: 60px;
+  }
+}

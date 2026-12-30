@@ -1,151 +1,277 @@
 import { useState } from 'react';
-import type { DailyStats } from '../engine/daily';
 import {
-  AVATAR_OPTIONS,
+  RARITY_META,
+  SLOT_LABELS,
+  getCosmetic,
+  getCosmeticsBySlot,
+  type CosmeticSlot,
+} from '../engine/cosmetics';
+import type { DailyStats } from '../engine/daily';
+import type { EconomyState, OwnedCrate } from '../engine/economy';
+import {
   BANNER_THEMES,
   getBannerTheme,
   type UserProfile,
 } from '../engine/social';
+import {
+  CosmeticItemPreview,
+  PilotAvatar,
+  PlanePreviewSvg,
+  RarityPill,
+} from './CosmeticBadge';
 
 interface ProfileViewProps {
   profile: UserProfile;
   stats: DailyStats;
+  economy: EconomyState;
   onUpdateProfile: (next: UserProfile) => void;
+  onOpenCrate: (crate: OwnedCrate) => void;
 }
 
-export function ProfileView({ profile, stats, onUpdateProfile }: ProfileViewProps) {
-  const [draftHandle, setDraftHandle] = useState(profile.handle);
-  const [savedPing, setSavedPing] = useState(false);
+export function ProfileView({
+  profile,
+  stats,
+  economy,
+  onUpdateProfile,
+  onOpenCrate,
+}: ProfileViewProps) {
+  const [handleInput, setHandleInput] = useState(profile.handle);
+  const [activeSlot, setActiveSlot] = useState<CosmeticSlot>('planeSkin');
+  const [savedNotice, setSavedNotice] = useState(false);
 
-  const activeBanner = getBannerTheme(profile.bannerId);
+  const banner = getBannerTheme(profile.bannerId);
+  const equippedTitle = getCosmetic(profile.equipped.title, 'title');
+  const equippedSkin = getCosmetic(profile.equipped.planeSkin, 'planeSkin');
+  const titleMeta = RARITY_META[equippedTitle.rarity];
 
-  const pingSaved = () => {
-    setSavedPing(true);
-    window.setTimeout(() => setSavedPing(false), 1400);
+  const handleSaveName = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = handleInput.trim().slice(0, 20) || 'You';
+    onUpdateProfile({ ...profile, handle: cleaned });
+    setHandleInput(cleaned);
+    setSavedNotice(true);
+    window.setTimeout(() => setSavedNotice(false), 1600);
   };
 
-  const commitHandle = (raw: string) => {
-    const clean = raw.trim().slice(0, 20) || 'You';
-    setDraftHandle(clean);
-    onUpdateProfile({ ...profile, handle: clean });
-    pingSaved();
+  const equipItem = (slot: CosmeticSlot, id: string) => {
+    onUpdateProfile({
+      ...profile,
+      equipped: {
+        ...profile.equipped,
+        [slot]: id,
+      },
+    });
   };
+
+  const slotItems = getCosmeticsBySlot(activeSlot);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+    <>
       <section className="card">
-        <div className="lb-header" style={{ marginBottom: 14 }}>
+        <div className="lb-header">
           <div>
-            <div className="lb-title">Your Profile</div>
-            <div className="lb-date">Subtle leaderboard &amp; friends styling</div>
+            <div className="lb-title">Pilot Hangar</div>
+            <div className="lb-date">Personalize your plane, title, pic, border &amp; FX</div>
           </div>
-          {savedPing && <span className="saved-pill">✓ Saved</span>}
+          <div className="credits-pill">
+            <span>✦</span>
+            <span>{economy.credits.toLocaleString()}</span>
+          </div>
         </div>
 
-        {/* Live Leaderboard Row Preview */}
-        <div className="section-label">Leaderboard Preview</div>
-        <div
-          className="lb-row is-user"
-          style={{
-            background: activeBanner.bg,
-            borderColor: activeBanner.accent,
-            marginBottom: 18,
-          }}
-        >
-          <div
-            className="lb-banner-bar"
-            style={{ background: activeBanner.accent }}
-            aria-hidden="true"
+        {/* Live Hangar Plane Preview */}
+        <div className="hangar-showcase">
+          <PlanePreviewSvg
+            skinId={profile.equipped.planeSkin}
+            contrailId={profile.equipped.contrail}
+            rarity={equippedSkin.rarity}
+            width={180}
+            height={82}
           />
-          <div className="lb-rank">#1</div>
-          <div className="lb-avatar">{profile.avatar}</div>
+          <div className="hangar-showcase-meta">
+            <RarityPill rarity={equippedSkin.rarity} small />
+            <div className="hangar-plane-name">{equippedSkin.name}</div>
+            <div className="hangar-plane-sub">
+              Contrail: {getCosmetic(profile.equipped.contrail, 'contrail').name} · FX:{' '}
+              {getCosmetic(profile.equipped.effect, 'effect').name}
+            </div>
+          </div>
+        </div>
+
+        {/* Live Pilot Card Preview */}
+        <div
+          className="profile-preview-card"
+          style={{ background: banner.bg, borderColor: banner.border }}
+        >
+          <div className="lb-banner-bar" style={{ background: banner.accent }} aria-hidden="true" />
+          <PilotAvatar
+            avatarId={profile.equipped.avatar}
+            borderId={profile.equipped.border}
+            size={48}
+          />
           <div className="lb-name-col">
             <div className="lb-handle">
-              <span>{draftHandle.trim() || 'You'}</span>
+              <span>{handleInput.trim() || 'You'}</span>
               <span className="lb-you-tag">YOU</span>
             </div>
-            <div className="lb-sub">
-              🔥 {stats.currentStreak}d streak · 🎯 {stats.deadCenters} bullseyes
+            <div
+              className="pilot-title-tag"
+              style={{ color: titleMeta.color }}
+            >
+              {equippedTitle.titleText}
             </div>
           </div>
-          <div className="lb-score">{stats.bestScore || 450}</div>
+          <div className="lb-score">{stats.bestScore || '—'}</div>
         </div>
 
-        {/* Display Handle */}
-        <div className="section-label">Display Handle</div>
-        <form
-          className="input-row"
-          style={{ marginBottom: 18 }}
-          onSubmit={(e) => {
-            e.preventDefault();
-            commitHandle(draftHandle);
-          }}
-        >
-          <input
-            type="text"
-            className="answer-input"
-            value={draftHandle}
-            maxLength={20}
-            placeholder="Your handle..."
-            onChange={(e) => setDraftHandle(e.target.value)}
-            onBlur={() => commitHandle(draftHandle)}
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-          />
-          <button type="submit" className="submit-btn">
-            Save
-          </button>
-        </form>
+        {/* Unopened Supply Drops Stash */}
+        {economy.crates.length > 0 && (
+          <div className="crate-stash-box">
+            <div className="section-label">
+              <span>Unopened Supply Drops ({economy.crates.length})</span>
+            </div>
+            <div className="crate-stash-row">
+              {economy.crates.map((crate) => {
+                const meta = RARITY_META[crate.rarity];
+                return (
+                  <button
+                    key={crate.id}
+                    type="button"
+                    className="crate-stash-btn"
+                    style={{ borderColor: meta.border, background: meta.bg, color: meta.color }}
+                    onClick={() => onOpenCrate(crate)}
+                  >
+                    <span>🪂</span>
+                    <span>Open {meta.crateName}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
-        {/* Avatar Picker */}
-        <div className="section-label">Avatar</div>
-        <div className="avatar-grid" style={{ marginBottom: 18 }}>
-          {AVATAR_OPTIONS.map((icon) => (
+        {/* Cosmetics Equip Tabs */}
+        <div className="slot-filter-row" style={{ marginTop: 14 }}>
+          {(Object.keys(SLOT_LABELS) as CosmeticSlot[]).map((slot) => (
             <button
-              key={icon}
+              key={slot}
               type="button"
-              className={`avatar-opt ${profile.avatar === icon ? 'active' : ''}`}
-              onClick={() => {
-                onUpdateProfile({ ...profile, avatar: icon });
-                pingSaved();
-              }}
-              aria-label={`Choose avatar ${icon}`}
+              className={`slot-chip ${activeSlot === slot ? 'active' : ''}`}
+              onClick={() => setActiveSlot(slot)}
             >
-              {icon}
+              {SLOT_LABELS[slot].icon} {SLOT_LABELS[slot].label}
             </button>
           ))}
         </div>
 
-        {/* Subtle Banner Themes */}
-        <div className="section-label">Subtle Banner Accent</div>
-        <div className="banner-grid">
-          {BANNER_THEMES.map((theme) => {
-            const active = profile.bannerId === theme.id;
+        <div className="cosmetic-grid">
+          {slotItems.map((item) => {
+            const count = economy.ownedCounts[item.id] ?? 0;
+            const unlocked = count > 0;
+            const isEquipped = profile.equipped[activeSlot] === item.id;
+            const meta = RARITY_META[item.rarity];
             return (
               <button
-                key={theme.id}
+                key={item.id}
                 type="button"
-                className={`banner-opt ${active ? 'active' : ''}`}
+                className={`cosmetic-card ${isEquipped ? 'equipped' : ''} ${!unlocked ? 'locked' : ''}`}
                 style={{
-                  background: theme.bg,
-                  borderColor: active ? theme.accent : theme.border,
+                  borderColor: isEquipped ? meta.color : unlocked ? meta.border : undefined,
                 }}
-                onClick={() => {
-                  onUpdateProfile({ ...profile, bannerId: theme.id });
-                  pingSaved();
-                }}
+                disabled={!unlocked}
+                onClick={() => equipItem(activeSlot, item.id)}
               >
-                <span
-                  className="banner-swatch-dot"
-                  style={{ background: theme.accent }}
-                />
-                <span>{theme.name}</span>
+                <div className="cosmetic-card-top">
+                  <RarityPill rarity={item.rarity} small />
+                  {isEquipped ? (
+                    <span className="equipped-tag">EQUIPPED</span>
+                  ) : unlocked ? (
+                    <span className="owned-tag">×{count}</span>
+                  ) : (
+                    <span className="locked-tag">🔒</span>
+                  )}
+                </div>
+                <div className="cosmetic-card-preview">
+                  <CosmeticItemPreview item={item} />
+                </div>
+                <div className="cosmetic-card-name" style={{ color: unlocked ? meta.color : undefined }}>
+                  {item.name}
+                </div>
+                <div className="cosmetic-card-desc">
+                  {unlocked ? item.description : 'Pull in Supply Drops or buy on Market'}
+                </div>
               </button>
             );
           })}
         </div>
+
+        {/* Display Name & Banner */}
+        <form onSubmit={handleSaveName} className="profile-form" style={{ marginTop: 18 }}>
+          <div className="profile-field">
+            <label htmlFor="profile-handle-input" className="section-label">
+              <span>Pilot Callsign</span>
+              {savedNotice && <span className="saved-pill">Saved ✓</span>}
+            </label>
+            <div className="input-row">
+              <input
+                id="profile-handle-input"
+                type="text"
+                className="answer-input"
+                value={handleInput}
+                onChange={(e) => setHandleInput(e.target.value)}
+                maxLength={20}
+                placeholder="Your handle"
+              />
+              <button type="submit" className="submit-btn">
+                Save
+              </button>
+            </div>
+          </div>
+
+          <div className="profile-field">
+            <div className="section-label">Leaderboard Banner</div>
+            <div className="banner-grid">
+              {BANNER_THEMES.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  className={`banner-chip ${profile.bannerId === b.id ? 'active' : ''}`}
+                  style={{
+                    background: b.bg,
+                    borderColor: profile.bannerId === b.id ? b.accent : b.border,
+                  }}
+                  onClick={() => onUpdateProfile({ ...profile, bannerId: b.id })}
+                >
+                  <span className="banner-swatch" style={{ background: b.accent }} />
+                  <span>{b.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </form>
       </section>
-    </div>
+
+      <section className="card card-compact">
+        <div className="section-label">Flight Log Stats</div>
+        <div className="stats-grid">
+          <div className="stat-box">
+            <div className="stat-val">{stats.currentStreak}</div>
+            <div className="stat-lbl">Streak</div>
+          </div>
+          <div className="stat-box">
+            <div className="stat-val">{stats.gamesPlayed}</div>
+            <div className="stat-lbl">Dailies</div>
+          </div>
+          <div className="stat-box">
+            <div className="stat-val">{stats.bestScore}</div>
+            <div className="stat-lbl">Best / 500</div>
+          </div>
+          <div className="stat-box">
+            <div className="stat-val">{stats.deadCenters}</div>
+            <div className="stat-lbl">Bullseyes</div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

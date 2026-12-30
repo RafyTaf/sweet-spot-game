@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { RARITY_META, getCosmetic } from '../engine/cosmetics';
 import { formatDateLabel } from '../engine/daily';
 import {
   getBannerTheme,
   type DailyLeaderboardData,
   type LeaderboardRow,
 } from '../engine/social';
+import { PilotAvatar } from './CosmeticBadge';
 
 interface LeaderboardCardProps {
   dateKey: string;
@@ -23,6 +25,9 @@ function rankDisplay(rank: number): string {
 
 function RowItem({ row }: { row: LeaderboardRow }) {
   const banner = getBannerTheme(row.bannerId);
+  const titleItem = getCosmetic(row.titleId, 'title');
+  const titleMeta = RARITY_META[titleItem.rarity];
+
   return (
     <div
       className={`lb-row ${row.isUser ? 'is-user' : ''}`}
@@ -38,17 +43,22 @@ function RowItem({ row }: { row: LeaderboardRow }) {
         aria-hidden="true"
       />
       <div className="lb-rank">{rankDisplay(row.rank)}</div>
-      <div className="lb-avatar" aria-hidden="true">{row.avatar}</div>
+      <PilotAvatar avatarId={row.avatarId} borderId={row.borderId} size={34} />
       <div className="lb-name-col">
         <div className="lb-handle">
           <span>{row.handle}</span>
           {row.isUser && <span className="lb-you-tag">YOU</span>}
         </div>
-        {row.bullseyes > 0 && (
-          <div className="lb-sub">
-            🎯 {row.bullseyes} bullseye{row.bullseyes > 1 ? 's' : ''}
-          </div>
-        )}
+        <div className="lb-sub-row">
+          <span className="lb-title-chip" style={{ color: titleMeta.color }}>
+            {titleItem.titleText}
+          </span>
+          {row.bullseyes > 0 && (
+            <span className="lb-sub">
+              · 🎯 {row.bullseyes}
+            </span>
+          )}
+        </div>
       </div>
       <div className="lb-score">{row.score}</div>
     </div>
@@ -70,7 +80,7 @@ export function LeaderboardCard({
         <div>
           <div className="lb-title">Daily Leaderboard</div>
           <div className="lb-date">
-            {formatDateLabel(dateKey)} · {data.totalPlayers} players
+            {formatDateLabel(dateKey)} · {data.totalPlayers} pilots
           </div>
         </div>
         <span className="preview-pill" title="Seeded daily preview until live backend is connected">
@@ -118,9 +128,9 @@ export function LeaderboardCard({
 
           {!data.userRow && onPlayDaily && (
             <div className="lb-cta-row">
-              <span>Finish today’s Daily Run to claim your rank.</span>
+              <span>Finish today’s Daily Flight to claim your rank.</span>
               <button type="button" className="lb-mini-btn" onClick={onPlayDaily}>
-                Play Daily
+                Fly Daily
               </button>
             </div>
           )}
@@ -135,39 +145,27 @@ export function LeaderboardCard({
             </div>
           ) : (
             <div className="lb-empty">
-              No friend scores yet today. Play today’s Daily or add friends!
+              No friends on today’s board yet. Add friends or finish your Daily Flight!
             </div>
           )}
 
           {data.friendsPending.length > 0 && (
-            <div className="lb-pending-box">
-              <div className="lb-pending-label">Waiting to play today</div>
-              <div className="lb-pending-chips">
-                {data.friendsPending.map((f) => (
-                  <span key={f.id} className="lb-pending-chip">
-                    {f.avatar} {f.handle}
-                  </span>
-                ))}
-              </div>
+            <div className="lb-pending">
+              <span>Still to fly today:</span>{' '}
+              {data.friendsPending.map((f) => f.handle).join(', ')}
             </div>
           )}
 
           {onManageFriends && (
-            <button
-              type="button"
-              className="icon-btn"
-              style={{ width: '100%', height: 38, marginTop: 10 }}
-              onClick={onManageFriends}
-            >
-              + Add or Manage Friends
-            </button>
+            <div className="lb-cta-row" style={{ marginTop: 10 }}>
+              <span>Compare scores with your squadron.</span>
+              <button type="button" className="lb-mini-btn" onClick={onManageFriends}>
+                Manage Friends
+              </button>
+            </div>
           )}
         </>
       )}
-
-      <div className="lb-footnote">
-        Preview Leaderboard: global &amp; friend entries use seeded daily data locally until live sync is added. Your profile, scores &amp; friends stay saved on this device.
-      </div>
     </section>
   );
 }

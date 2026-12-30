@@ -1,17 +1,29 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CATEGORIES, type CategoryEntry } from './data';
-import { buildIndex, matchAnswer, type MatcherIndex } from './engine/matcher';
+import { AuctionHouseView } from './components/AuctionHouseView';
+import { PilotAvatar, PlanePreviewSvg, RarityPill } from './components/CosmeticBadge';
+import { CrateRevealModal } from './components/CrateRevealModal';
+import { FriendsView } from './components/FriendsView';
+import { LeaderboardCard } from './components/LeaderboardCard';
+import { PlaneFlightCanvas, type FlightPhase } from './components/PlaneFlightCanvas';
+import { ProfileView } from './components/ProfileView';
+import { SummaryScreen } from './components/SummaryScreen';
+import { CATEGORIES, CATEGORY_BY_ID, type CategoryEntry } from './data';
 import {
-  evaluateAnswer,
-  getSpectrumExamples,
-  type RoundEvaluation,
-} from './engine/scoring';
+  COSMETIC_BY_ID,
+  DEFAULT_EQUIPPED,
+  INITIAL_RUN_RARITY,
+  RARITY_META,
+  getCosmetic,
+  stepRunRarity,
+  type CosmeticItem,
+  type Rarity,
+  type RunRarityState,
+} from './engine/cosmetics';
 import {
   ROUND_SECONDS,
   buildDailyRounds,
   buildPracticeRounds,
   formatDateLabel,
-  getCategory,
   getNewYorkDateKey,
   loadSavedDaily,
   loadStats,
@@ -21,6 +33,26 @@ import {
   type RoundConfig,
   type RoundResult,
 } from './engine/daily';
+import {
+  buyAuctionListing,
+  buyShopCrate,
+  cancelUserListing,
+  computeRunRewards,
+  createUserListing,
+  generateNpcListings,
+  localMarketAdapter,
+  openCrateFromState,
+  simulateMarketActivity,
+  type CrateRollResult,
+  type EconomyState,
+  type OwnedCrate,
+} from './engine/economy';
+import { buildIndex, matchAnswer, type MatcherIndex } from './engine/matcher';
+import {
+  evaluateAnswer,
+  getSpectrumExamples,
+  type RoundEvaluation,
+} from './engine/scoring';
 import {
   buildDailyLeaderboard,
   createFriendRecord,
@@ -33,62 +65,64 @@ import {
   type UserProfile,
 } from './engine/social';
 import { sound } from './engine/sound';
-import { SweetSpotGauge } from './components/SweetSpotGauge';
-import { SummaryScreen } from './components/SummaryScreen';
-import { LeaderboardCard } from './components/LeaderboardCard';
-import { FriendsView } from './components/FriendsView';
-import { ProfileView } from './components/ProfileView';
 
-type Screen = 'home' | 'play' | 'summary' | 'leaderboard' | 'friends' | 'profile';
+type Screen = 'home' | 'play' | 'summary' | 'leaderboard' | 'market' | 'friends' | 'profile';
+type RunMode = 'daily' | 'sortie' | 'practice';
 
 export function App() {
   const dateKey = useMemo(() => getNewYorkDateKey(), []);
   const [screen, setScreen] = useState<Screen>('home');
-  const [isDaily, setIsDaily] = useState(true);
+  const [muted, setMuted] = useState(() => sound.isMuted());
+
+  const [stats, setStats] = useState<DailyStats>(() => loadStats());
+  const [savedDaily, setSavedDaily] = useState(() => loadSavedDaily(dateKey));
+  const [profile, setProfile] = useState<UserProfile>(() => loadProfile());
+  const [friends, setFriends] = useState<FriendRecord[]>(() => loadFriends());
+  const [economy, setEconomy] = useState<EconomyState>(() => localMarketAdapter.load(dateKey));
+  const [marketStatus, setMarketStatus] = useState<string | null>(null);
+  const [marketRefreshSalt, setMarketRefreshSalt] = useState(1);
+
+  // Active run state
+  const [runMode, setRunMode] = useState<RunMode>('daily');
   const [rounds, setRounds] = useState<RoundConfig[]>(() => buildDailyRounds(dateKey));
   const [roundIdx, setRoundIdx] = useState(0);
   const [results, setResults] = useState<RoundResult[]>([]);
-  const [stats, setStats] = useState<DailyStats>(() => loadStats());
-  const [muted, setMuted] = useState(() => sound.isMuted());
+  const [rarityState, setRarityState] = useState<RunRarityState>(INITIAL_RUN_RARITY);
+  const [rarityBanner, setRarityBanner] = useState<string | null>(null);
+  const [flightPhase, setFlightPhase] = useState<FlightPhase>('cruising');
+  const [lastCreditsEarned, setLastCreditsEarned] = useState(0);
+  const [lastEarnedCrateId, setLastEarnedCrateId] = useState<string | null>(null);
 
-  // Social state (persisted in localStorage)
-  const [profile, setProfile] = useState<UserProfile>(() => loadProfile());
-  const [friends, setFriends] = useState<FriendRecord[]>(() => loadFriends());
+  // Crate reveal modal state
+  const [activeCrate, setActiveCrate] = useState<OwnedCrate | null>(null);
 
-  // Active round state
+  // Round gameplay state
   const [timeLeft, setTimeLeft] = useState(ROUND_SECONDS);
   const [inputVal, setInputVal] = useState('');
-  const [shake, setShake] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [shake, setShake] = useState(false);
   const [typoSuggestion, setTypoSuggestion] = useState<CategoryEntry | null>(null);
   const [tieOptions, setTieOptions] = useState<CategoryEntry[] | null>(null);
-
-  // Reveal state
   const [lockedAnswer, setLockedAnswer] = useState<CategoryEntry | null>(null);
   const [lockedEval, setLockedEval] = useState<RoundEvaluation | null>(null);
-  const [revealing, setRevealing] = useState(false);
-  const [revealSettled, setRevealSettled] = useState(false);
 
-  const inputRef = useRef<HTMLInputElement>(null);
-  const indexCache = useRef<Map<string, MatcherIndex>>(new Map());
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  const updateEconomy = useCallback((next: EconomyState) => {
+    setEconomy(next);
+    localMarketAdapter.save(next);
+  }, []);
 
   const currentRound = rounds[roundIdx] ?? rounds[0];
-  const currentCategory = useMemo(
-    () => getCategory(currentRound.categoryId),
-    [currentRound.categoryId]
+  const currentCategory = CATEGORY_BY_ID[currentRound.categoryId];
+
+  const categoryIndex = useMemo<MatcherIndex>(
+    () => buildIndex(currentCategory),
+    [currentCategory]
   );
 
-  const currentIndex = useMemo(() => {
-    const cached = indexCache.current.get(currentCategory.id);
-    if (cached) return cached;
-    const built = buildIndex(currentCategory);
-    indexCache.current.set(currentCategory.id, built);
-    return built;
-  }, [currentCategory]);
-
-  const savedDaily = useMemo(() => loadSavedDaily(dateKey), [dateKey, stats, results]);
   const totalAnswersCount = useMemo(
-    () => CATEGORIES.reduce((s, c) => s + c.entries.length, 0),
+    () => CATEGORIES.reduce((sum, c) => sum + c.entries.length, 0),
     []
   );
 
@@ -103,7 +137,14 @@ export function App() {
   }, [savedDaily]);
 
   const leaderboardData = useMemo(
-    () => buildDailyLeaderboard(dateKey, profile, userDailyScore, userDailyBullseyes, friends),
+    () =>
+      buildDailyLeaderboard({
+        dateKey,
+        profile,
+        userDailyScore,
+        userDailyBullseyes,
+        friends,
+      }),
     [dateKey, profile, userDailyScore, userDailyBullseyes, friends]
   );
 
@@ -112,67 +153,167 @@ export function App() {
     [dateKey, friends]
   );
 
+  const handleUpdateProfile = useCallback((next: UserProfile) => {
+    const clean = saveProfile(next);
+    setProfile(clean);
+  }, []);
+
+  const handleEquipItem = useCallback(
+    (item: CosmeticItem) => {
+      handleUpdateProfile({
+        ...profile,
+        equipped: {
+          ...profile.equipped,
+          [item.slot]: item.id,
+        },
+      });
+    },
+    [profile, handleUpdateProfile]
+  );
+
+  const handleAddFriend = useCallback(
+    (rawHandle: string): string | null => {
+      const record = createFriendRecord(rawHandle);
+      if (!record) return 'Enter a valid handle (letters, numbers, _ or -).';
+      if (record.id === profile.handle.trim().toLowerCase()) {
+        return 'That’s your own handle!';
+      }
+      if (friends.some((f) => f.id === record.id)) {
+        return `${record.handle} is already in your squadron.`;
+      }
+      const next = [record, ...friends];
+      setFriends(next);
+      saveFriends(next);
+      return null;
+    },
+    [friends, profile.handle]
+  );
+
+  const handleRemoveFriend = useCallback(
+    (id: string) => {
+      const next = friends.filter((f) => f.id !== id);
+      setFriends(next);
+      saveFriends(next);
+    },
+    [friends]
+  );
+
   const resetRoundUI = useCallback(() => {
     setTimeLeft(ROUND_SECONDS);
     setInputVal('');
-    setShake(false);
     setErrorMsg(null);
     setTypoSuggestion(null);
     setTieOptions(null);
     setLockedAnswer(null);
     setLockedEval(null);
-    setRevealing(false);
-    setRevealSettled(false);
-    setTimeout(() => inputRef.current?.focus(), 60);
+    setRarityBanner(null);
+    setFlightPhase('cruising');
   }, []);
 
-  const startDaily = useCallback(() => {
+  const startDaily = () => {
     const dailyRounds = buildDailyRounds(dateKey);
-    const saved = loadSavedDaily(dateKey);
-    setIsDaily(true);
+    const existing = loadSavedDaily(dateKey);
+    setRunMode('daily');
     setRounds(dailyRounds);
 
-    if (saved && saved.completed) {
-      setResults(saved.results);
+    if (existing && existing.completed) {
+      setResults(existing.results);
+      // Reconstruct rarity from completed results
+      let rState = INITIAL_RUN_RARITY;
+      for (const res of existing.results) {
+        rState = stepRunRarity(rState, res.evaluation.tier, res.evaluation.score).next;
+      }
+      setRarityState(rState);
+      setLastCreditsEarned(0);
+      setLastEarnedCrateId(null);
       setScreen('summary');
       return;
     }
 
-    if (saved && saved.results.length > 0 && saved.results.length < dailyRounds.length) {
-      setResults(saved.results);
-      setRoundIdx(saved.results.length);
+    if (existing && existing.results.length > 0 && existing.results.length < dailyRounds.length) {
+      setResults(existing.results);
+      setRoundIdx(existing.results.length);
+      let rState = INITIAL_RUN_RARITY;
+      for (const res of existing.results) {
+        rState = stepRunRarity(rState, res.evaluation.tier, res.evaluation.score).next;
+      }
+      setRarityState(rState);
     } else {
       setResults([]);
       setRoundIdx(0);
+      setRarityState(INITIAL_RUN_RARITY);
     }
-    setScreen('play');
     resetRoundUI();
-  }, [dateKey, resetRoundUI]);
+    sound.playTakeoff();
+    setScreen('play');
+  };
 
-  const startPractice = useCallback(
-    (categoryId?: string) => {
-      const pRounds = buildPracticeRounds(categoryId);
-      setIsDaily(false);
-      setRounds(pRounds);
-      setResults([]);
-      setRoundIdx(0);
-      setScreen('play');
-      resetRoundUI();
-    },
-    [resetRoundUI]
-  );
+  const startSortie = () => {
+    const sortieRounds = buildPracticeRounds();
+    setRunMode('sortie');
+    setRounds(sortieRounds);
+    setResults([]);
+    setRoundIdx(0);
+    setRarityState(INITIAL_RUN_RARITY);
+    setLastCreditsEarned(0);
+    setLastEarnedCrateId(null);
+    resetRoundUI();
+    sound.playTakeoff();
+    setScreen('play');
+  };
+
+  const startPractice = (categoryId?: string) => {
+    const pRounds = buildPracticeRounds(categoryId);
+    setRunMode(categoryId ? 'practice' : 'sortie');
+    setRounds(pRounds);
+    setResults([]);
+    setRoundIdx(0);
+    setRarityState(INITIAL_RUN_RARITY);
+    setLastCreditsEarned(0);
+    setLastEarnedCrateId(null);
+    resetRoundUI();
+    sound.playTakeoff();
+    setScreen('play');
+  };
+
+  // Focus input when entering cruising phase
+  useEffect(() => {
+    if (screen === 'play' && flightPhase === 'cruising') {
+      const id = window.setTimeout(() => inputRef.current?.focus(), 60);
+      return () => window.clearTimeout(id);
+    }
+  }, [screen, roundIdx, flightPhase]);
 
   const lockInAnswer = useCallback(
     (entry: CategoryEntry | null) => {
-      if (revealing || revealSettled) return;
+      if (flightPhase !== 'cruising') return;
       const evaluation = evaluateAnswer(entry ? entry.popularity : null, currentRound.zone);
+      const timeUsed = ROUND_SECONDS - timeLeft;
+
+      if (entry) {
+        sound.playLockIn();
+      }
+
+      const step = stepRunRarity(rarityState, evaluation.tier, evaluation.score);
+
       setLockedAnswer(entry);
       setLockedEval(evaluation);
+      setRarityState(step.next);
+      setRarityBanner(step.label);
       setErrorMsg(null);
       setTypoSuggestion(null);
       setTieOptions(null);
-      setRevealing(true);
-      setRevealSettled(false);
+      setFlightPhase('revealing');
+
+      // Play tier sound right as plane meets bridge (~850ms)
+      window.setTimeout(() => {
+        sound.playTier(evaluation.tier);
+        if (step.event === 'instant-upgrade' || step.event === 'charge-upgrade') {
+          window.setTimeout(() => sound.playRarityUp(), 260);
+        } else if (step.event === 'downgrade') {
+          window.setTimeout(() => sound.playRarityDown(), 260);
+        }
+      }, 780);
 
       const roundResult: RoundResult = {
         roundIndex: currentRound.roundIndex,
@@ -180,100 +321,77 @@ export function App() {
         zone: currentRound.zone,
         answer: entry,
         evaluation,
-        timeUsedSeconds: ROUND_SECONDS - timeLeft,
+        timeUsedSeconds: timeUsed,
       };
 
       setResults((prev) => {
         const next = [...prev, roundResult];
-        if (isDaily) {
+        if (runMode === 'daily') {
           const completed = next.length >= rounds.length;
-          saveDailyProgress({ dateKey, results: next, completed });
+          const run = { dateKey, results: next, completed };
+          saveDailyProgress(run);
+          setSavedDaily(run);
           if (completed) {
-            setStats(recordDailyCompletion(dateKey, next));
+            const updatedStats = recordDailyCompletion(dateKey, next);
+            setStats(updatedStats);
           }
         }
         return next;
       });
     },
-    [currentRound, dateKey, isDaily, revealSettled, revealing, rounds.length, timeLeft]
+    [flightPhase, currentRound, timeLeft, rarityState, runMode, rounds.length, dateKey]
   );
 
+  // Countdown timer
   useEffect(() => {
-    if (screen !== 'play' || revealing || revealSettled) return;
+    if (screen !== 'play' || flightPhase !== 'cruising') return;
     if (timeLeft <= 0) {
       lockInAnswer(null);
       return;
     }
-    const id = window.setInterval(() => {
-      setTimeLeft((t) => Math.max(0, t - 1));
+    const id = window.setTimeout(() => {
+      const next = timeLeft - 1;
+      setTimeLeft(next);
+      if (next <= 5 && next > 0) sound.playTick();
     }, 1000);
-    return () => window.clearInterval(id);
-  }, [screen, revealing, revealSettled, timeLeft, lockInAnswer]);
+    return () => window.clearTimeout(id);
+  }, [screen, flightPhase, timeLeft, lockInAnswer]);
 
-  const handleNextRound = useCallback(() => {
-    if (roundIdx + 1 >= rounds.length) {
-      setScreen('summary');
-    } else {
-      setRoundIdx((i) => i + 1);
-      resetRoundUI();
-    }
-  }, [roundIdx, rounds.length, resetRoundUI]);
-
-  useEffect(() => {
-    if (screen !== 'play' || !revealSettled) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        handleNextRound();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [screen, revealSettled, handleNextRound]);
-
-  const triggerShake = (msg: string) => {
+  const triggerError = (msg: string) => {
     setErrorMsg(msg);
-    setShake(false);
-    requestAnimationFrame(() => setShake(true));
-    sound.invalid();
+    setShake(true);
+    sound.playError();
+    window.setTimeout(() => setShake(false), 380);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (revealing || revealSettled) return;
+    if (flightPhase !== 'cruising') return;
 
     if (typoSuggestion) {
       lockInAnswer(typoSuggestion);
       return;
     }
 
-    const res = matchAnswer(currentIndex, inputVal);
-    if (res.kind === 'empty') return;
+    const trimmed = inputVal.trim();
+    if (!trimmed) return;
 
-    if (res.kind === 'exact') {
-      lockInAnswer(res.entry);
-      return;
-    }
-
-    if (res.kind === 'corrected') {
-      setErrorMsg(null);
+    const match = matchAnswer(categoryIndex, trimmed);
+    if (match.kind === 'exact') {
+      lockInAnswer(match.entry);
+    } else if (match.kind === 'corrected') {
+      setTypoSuggestion(match.entry);
       setTieOptions(null);
-      setTypoSuggestion(res.entry);
-      sound.hint();
-      return;
-    }
-
-    if (res.kind === 'tie') {
       setErrorMsg(null);
+    } else if (match.kind === 'tie') {
+      setTieOptions(match.options);
       setTypoSuggestion(null);
-      setTieOptions(res.options);
-      sound.hint();
-      return;
+      setErrorMsg(null);
+    } else {
+      setTypoSuggestion(null);
+      setTieOptions(null);
+      triggerError(`"${trimmed}" isn’t in ${currentCategory.title}. Try another!`);
     }
-
-    setTypoSuggestion(null);
-    setTieOptions(null);
-    triggerShake(`"${res.typed}" isn't on the list — keep going!`);
   };
 
   const handleInputChange = (val: string) => {
@@ -283,125 +401,303 @@ export function App() {
     if (errorMsg) setErrorMsg(null);
   };
 
-  const handleToggleMute = () => {
-    setMuted(sound.toggleMute());
-  };
-
-  const handleUpdateProfile = (next: UserProfile) => {
-    setProfile(saveProfile(next));
-  };
-
-  const handleAddFriend = (rawHandle: string): string | null => {
-    const rec = createFriendRecord(rawHandle);
-    if (!rec) return 'Enter a valid handle (letters, numbers, _ or .).';
-    if (friends.some((f) => f.id === rec.id)) {
-      return `${rec.handle} is already on your friends list.`;
+  const handleNextRound = () => {
+    if (roundIdx + 1 >= rounds.length) {
+      // Launch the climactic Final Flight barrier break!
+      sound.playBarrierBreak();
+      setFlightPhase('finale');
+    } else {
+      setRoundIdx((i) => i + 1);
+      resetRoundUI();
     }
-    const next = [rec, ...friends];
-    setFriends(next);
-    saveFriends(next);
-    return null;
   };
 
-  const handleRemoveFriend = (id: string) => {
-    const next = friends.filter((f) => f.id !== id);
-    setFriends(next);
-    saveFriends(next);
+  const handleFinaleComplete = useCallback(() => {
+    // Award Sky Credits + Supply Drop crate matching final plane rarity!
+    const totalScore = results.reduce((s, r) => s + r.evaluation.score, 0);
+    const bullseyes = results.filter((r) => r.evaluation.tier === 'dead-center').length;
+    const rewardMode = runMode === 'daily' ? 'daily' : 'sortie';
+    const reward = computeRunRewards({
+      totalScore,
+      bullseyes,
+      finalRarity: rarityState.rarity,
+      mode: rewardMode,
+    });
+
+    const nextEcon: EconomyState = {
+      ...economy,
+      credits: economy.credits + reward.creditsEarned,
+      crates: [reward.crate, ...economy.crates],
+    };
+    updateEconomy(nextEcon);
+    setLastCreditsEarned(reward.creditsEarned);
+    setLastEarnedCrateId(reward.crate.id);
+    setScreen('summary');
+    setActiveCrate(reward.crate);
+  }, [results, runMode, rarityState.rarity, economy, updateEconomy]);
+
+  const handleRollCrate = useCallback(
+    (crateId: string): CrateRollResult | null => {
+      const opened = openCrateFromState(economy, crateId);
+      if (!opened) return null;
+      updateEconomy(opened.nextState);
+      return opened.result;
+    },
+    [economy, updateEconomy]
+  );
+
+  // Auction House handlers
+  const handleBuyListing = (listingId: string) => {
+    const res = buyAuctionListing(economy, listingId);
+    if (!res) {
+      setMarketStatus('Not enough Sky Credits for that listing.');
+      return;
+    }
+    updateEconomy(res.nextState);
+    setMarketStatus(`Purchased ${res.item.name}! Head to your Hangar to equip it.`);
   };
 
-  const runningScore = results.reduce((s, r) => s + r.evaluation.score, 0);
+  const handleCreateListing = (itemId: string, price: number) => {
+    const next = createUserListing(economy, itemId, price, profile.handle);
+    if (!next) {
+      setMarketStatus('Cannot list that item (you need at least 1 extra copy of starter gear).');
+      return;
+    }
+    // If player listed their last copy of an equipped item, fall back to default starter
+    const item = COSMETIC_BY_ID[itemId];
+    if (item && (next.ownedCounts[itemId] ?? 0) === 0 && profile.equipped[item.slot] === itemId) {
+      handleUpdateProfile({
+        ...profile,
+        equipped: {
+          ...profile.equipped,
+          [item.slot]: DEFAULT_EQUIPPED[item.slot],
+        },
+      });
+    }
+    updateEconomy(next);
+    setMarketStatus(`Listed ${item?.name ?? 'item'} on the Auction House for ${Math.round(price)} ✦!`);
+  };
+
+  const handleCancelListing = (listingId: string) => {
+    const next = cancelUserListing(economy, listingId);
+    if (!next) return;
+    updateEconomy(next);
+    setMarketStatus('Listing canceled and item returned to your Hangar.');
+  };
+
+  const handleBuyShopCrate = (rarity: Rarity) => {
+    const res = buyShopCrate(economy, rarity);
+    if (!res) {
+      setMarketStatus('Not enough Sky Credits for that Supply Drop.');
+      return;
+    }
+    updateEconomy(res.nextState);
+    setMarketStatus(null);
+    setActiveCrate(res.crate);
+  };
+
+  const handleRefreshMarket = () => {
+    const userListings = economy.listings.filter((l) => l.isUserListing);
+    const freshNpc = generateNpcListings(dateKey, marketRefreshSalt);
+    setMarketRefreshSalt((s) => s + 1);
+    updateEconomy({
+      ...economy,
+      listings: [...userListings, ...freshNpc],
+    });
+    setMarketStatus('Refreshed Auction House listings.');
+  };
+
+  const handleCheckSales = () => {
+    const { nextState, newSales } = simulateMarketActivity(economy);
+    updateEconomy(nextState);
+    if (newSales.length > 0) {
+      const total = newSales.reduce((s, x) => s + x.price, 0);
+      setMarketStatus(`Sold ${newSales.length} item${newSales.length > 1 ? 's' : ''} for +${total} ✦!`);
+    } else {
+      setMarketStatus('No buyers snapped up your listings yet — try pricing closer to market value or check again!');
+    }
+  };
+
   const spectrum = useMemo(() => {
-    if (!revealSettled) return null;
+    if (flightPhase !== 'settled' || !lockedEval) return null;
     return getSpectrumExamples(currentCategory, currentRound.zone, lockedAnswer?.name);
-  }, [revealSettled, currentCategory, currentRound.zone, lockedAnswer]);
+  }, [flightPhase, lockedEval, currentCategory, currentRound.zone, lockedAnswer]);
+
+  const runningScore = results.reduce((sum, r) => sum + r.evaluation.score, 0);
+  const dailyDone = Boolean(savedDaily?.completed);
+  const equippedTitle = getCosmetic(profile.equipped.title, 'title');
+  const equippedSkin = getCosmetic(profile.equipped.planeSkin, 'planeSkin');
+  const unopenedLastCrate = lastEarnedCrateId
+    ? economy.crates.find((c) => c.id === lastEarnedCrateId) ?? null
+    : null;
 
   return (
     <div className="app-shell">
       <header className="topbar">
-        <button type="button" className="brand" onClick={() => setScreen('home')}>
-          <div className="brand-mark" aria-hidden="true">🎯</div>
-          <div>
-            <div className="brand-title">Hit the Sweet Spot</div>
-            <div className="brand-sub">
-              {screen === 'play'
-                ? isDaily
-                  ? `Daily • ${formatDateLabel(dateKey)}`
-                  : 'Practice Mode'
-                : 'Not too rare. Not too common.'}
-            </div>
-          </div>
+        <button
+          type="button"
+          className="brand"
+          onClick={() => setScreen('home')}
+          aria-label="Hit the Sweet Spot Home"
+        >
+          <span className="brand-dot" aria-hidden="true" />
+          <span>Hit the Sweet Spot</span>
         </button>
 
         <div className="topbar-actions">
-          {screen === 'play' && (
-            <button type="button" className="icon-btn" onClick={() => setScreen('home')}>
-              Exit
-            </button>
-          )}
+          <button
+            type="button"
+            className="credits-top-btn"
+            onClick={() => setScreen('market')}
+            title="Sky Credits — open Auction House"
+          >
+            <span>✦</span>
+            <span>{economy.credits.toLocaleString()}</span>
+          </button>
           <button
             type="button"
             className="icon-btn"
-            onClick={handleToggleMute}
-            aria-label={muted ? 'Unmute sound effects' : 'Mute sound effects'}
-            title={muted ? 'Sound off' : 'Sound on'}
+            onClick={() => setMuted(sound.toggleMute())}
+            aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+            title={muted ? 'Unmute' : 'Mute'}
           >
             {muted ? '🔇' : '🔊'}
           </button>
+          {screen === 'play' && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setScreen('home')}
+              aria-label="Exit to lobby"
+              title="Lobby"
+            >
+              ✕
+            </button>
+          )}
         </div>
       </header>
 
       {screen !== 'play' && (
-        <nav className="nav-tabs" aria-label="Main navigation">
+        <nav className="app-nav" aria-label="Main navigation">
           <button
             type="button"
             className={`nav-tab ${screen === 'home' || screen === 'summary' ? 'active' : ''}`}
             onClick={() => setScreen('home')}
           >
-            🎯 Play
+            <span>🛫</span>
+            <span>Lobby</span>
           </button>
           <button
             type="button"
             className={`nav-tab ${screen === 'leaderboard' ? 'active' : ''}`}
             onClick={() => setScreen('leaderboard')}
           >
-            🏆 Ranks
+            <span>🏆</span>
+            <span>Ranks</span>
+          </button>
+          <button
+            type="button"
+            className={`nav-tab ${screen === 'market' ? 'active' : ''}`}
+            onClick={() => setScreen('market')}
+          >
+            <span>🏛️</span>
+            <span>Market</span>
           </button>
           <button
             type="button"
             className={`nav-tab ${screen === 'friends' ? 'active' : ''}`}
             onClick={() => setScreen('friends')}
           >
-            👥 Friends
+            <span>👥</span>
+            <span>Friends</span>
           </button>
           <button
             type="button"
             className={`nav-tab ${screen === 'profile' ? 'active' : ''}`}
             onClick={() => setScreen('profile')}
           >
-            {profile.avatar} Profile
+            <span>✈️</span>
+            <span>Hangar</span>
+            {economy.crates.length > 0 && <span className="nav-badge">{economy.crates.length}</span>}
           </button>
         </nav>
       )}
 
       {screen === 'home' && (
         <>
-          <section className="card hero-card">
-            <div className="hero-badge">
-              <span>📅</span>
-              <span>Daily Puzzle • {formatDateLabel(dateKey)}</span>
+          {/* Pilot Lobby Readiness Strip */}
+          <section className="card card-compact lobby-pilot-strip">
+            <div className="lobby-pilot-left" onClick={() => setScreen('profile')} role="button" tabIndex={0}>
+              <PilotAvatar
+                avatarId={profile.equipped.avatar}
+                borderId={profile.equipped.border}
+                size={44}
+              />
+              <div style={{ minWidth: 0 }}>
+                <div className="lobby-pilot-name">{profile.handle}</div>
+                <div
+                  className="pilot-title-tag"
+                  style={{ color: RARITY_META[equippedTitle.rarity].color }}
+                >
+                  {equippedTitle.titleText}
+                </div>
+              </div>
             </div>
-            <h1 className="hero-title">Land right in the middle.</h1>
-            <p className="hero-desc">
-              5 daily prompts with shifting target bands. Everyone gets the exact same prompts and
-              sweet spots each day — too common overshoots, too rare undershoots.
+            <button
+              type="button"
+              className="lobby-plane-pill"
+              onClick={() => setScreen('profile')}
+              title="Customize plane in Hangar"
+            >
+              <PlanePreviewSvg
+                skinId={profile.equipped.planeSkin}
+                contrailId={profile.equipped.contrail}
+                rarity={equippedSkin.rarity}
+                width={82}
+                height={38}
+              />
+            </button>
+          </section>
+
+          {economy.crates.length > 0 && (
+            <button
+              type="button"
+              className="crate-banner-cta"
+              onClick={() => setActiveCrate(economy.crates[0])}
+            >
+              <span>🪂 You have {economy.crates.length} unopened Supply Drop{economy.crates.length > 1 ? 's' : ''}!</span>
+              <strong>Open Now →</strong>
+            </button>
+          )}
+
+          <section className="card hero-card">
+            <div className="eyebrow">
+              <span>✈️</span>
+              <span>Daily Flight · {formatDateLabel(dateKey)}</span>
+            </div>
+            <h1 className="hero-title">
+              Thread the <span className="accent">Sweet Spot</span>
+            </h1>
+            <p className="hero-sub">
+              Nail the target popularity band to thread the sky bridge, level up your plane’s rarity,
+              and shatter the barrier for a Supply Drop.
             </p>
 
             <button type="button" className="primary-btn" onClick={startDaily}>
-              {savedDaily?.completed
-                ? '✓ View Today’s Score & Leaderboard'
+              {dailyDone
+                ? `View Today’s Flight (${userDailyScore}/500)`
                 : savedDaily && savedDaily.results.length > 0
-                  ? `Resume Daily Run (${savedDaily.results.length}/${rounds.length})`
-                  : '🎯 Play Today’s 5-Round Daily'}
+                  ? `Resume Daily Flight (${savedDaily.results.length}/${rounds.length})`
+                  : '🛫 Fly Today’s 5-Round Daily'}
+            </button>
+
+            <button
+              type="button"
+              className="sortie-btn"
+              onClick={startSortie}
+            >
+              <span>🪂 Sortie Flight · Earn a Supply Drop</span>
+              <span className="sortie-sub">5 rounds · Crate rarity matches your final plane</span>
             </button>
 
             <div className="stats-grid">
@@ -431,14 +727,6 @@ export function App() {
                 {totalAnswersCount.toLocaleString()} answers
               </span>
             </div>
-            <button
-              type="button"
-              className="secondary-btn"
-              style={{ marginBottom: 10 }}
-              onClick={() => startPractice()}
-            >
-              🎲 Random 5-Round Practice
-            </button>
             <div className="cat-grid">
               {CATEGORIES.map((cat) => (
                 <button
@@ -458,27 +746,25 @@ export function App() {
           </section>
 
           <section className="card card-compact">
-            <div className="section-label">How It Works</div>
+            <div className="section-label">Flight Rules</div>
             <ul className="how-to-list">
               <li>
-                <span>🎯</span>
+                <span>✈️</span>
                 <span>
-                  Each round sets a fresh <strong>Target Sweet Spot</strong> (from rare 8–18% up to
-                  mid-range 45–55%).
+                  Thread the glowing bridge gap to charge your plane’s rarity:{' '}
+                  <strong>2 solid hits</strong> or <strong>1 Dead Center</strong> upgrades your tier.
                 </span>
               </li>
               <li>
-                <span>⏱️</span>
+                <span>💥</span>
                 <span>
-                  You have <strong>30 seconds</strong>. Unrecognized guesses only cost time — close
-                  typos confirm with Enter.
+                  Way-off answers slam the bridge, slow your plane, and drop your rarity tier.
                 </span>
               </li>
               <li>
-                <span>✨</span>
+                <span>🪂</span>
                 <span>
-                  Land inside the glowing band for <strong>83–97 pts</strong>, or hit{' '}
-                  <strong>Dead Center</strong> for <strong>100</strong>.
+                  After round 5, burst the sky barrier to pull a <strong>Supply Drop</strong> — then equip or sell cosmetics on the <strong>Auction House</strong>.
                 </span>
               </li>
             </ul>
@@ -513,8 +799,12 @@ export function App() {
                   Round {roundIdx + 1}/{rounds.length} · {currentCategory.title}
                 </span>
               </div>
-              <div className={`timer-badge ${timeLeft <= 7 && !revealing && !revealSettled ? 'urgent' : ''}`}>
-                {revealing || revealSettled ? 'LOCKED' : `${timeLeft}s`}
+              <div className={`timer-badge ${timeLeft <= 7 && flightPhase === 'cruising' ? 'urgent' : ''}`}>
+                {flightPhase === 'finale'
+                  ? 'FINALE'
+                  : flightPhase !== 'cruising'
+                    ? 'LOCKED'
+                    : `${timeLeft}s`}
               </div>
             </div>
 
@@ -535,20 +825,23 @@ export function App() {
               </span>
             </div>
 
-            <SweetSpotGauge
-              key={`${roundIdx}-${currentRound.categoryId}-${currentRound.zone.bullseye}`}
+            <PlaneFlightCanvas
+              phase={flightPhase}
               zone={currentRound.zone}
               targetPopularity={lockedAnswer ? lockedAnswer.popularity : null}
               evaluation={lockedEval}
-              revealing={revealing}
-              onRevealComplete={() => {
-                setRevealing(false);
-                setRevealSettled(true);
-              }}
+              rarityState={rarityState}
+              rarityBanner={rarityBanner}
+              skinId={profile.equipped.planeSkin}
+              contrailId={profile.equipped.contrail}
+              effectId={profile.equipped.effect}
+              roundKey={`${runMode}-${roundIdx}-${currentRound.categoryId}-${currentRound.zone.bullseye}`}
+              onRevealComplete={() => setFlightPhase('settled')}
+              onFinaleComplete={handleFinaleComplete}
             />
 
-            {!revealing && !revealSettled && (
-              <form className="input-area" onSubmit={handleSubmit} style={{ marginTop: 14 }}>
+            {flightPhase === 'cruising' && (
+              <form className="input-area" onSubmit={handleSubmit} style={{ marginTop: 12 }}>
                 {typoSuggestion && (
                   <div
                     role="button"
@@ -617,7 +910,7 @@ export function App() {
               </form>
             )}
 
-            {revealSettled && lockedEval && (
+            {flightPhase === 'settled' && lockedEval && (
               <div className="reveal-box">
                 <div className="reveal-headline">
                   <div style={{ minWidth: 0 }}>
@@ -664,8 +957,17 @@ export function App() {
                 )}
 
                 <button type="button" className="primary-btn" onClick={handleNextRound}>
-                  {roundIdx + 1 >= rounds.length ? 'See Final Score →' : 'Next Round →'}
+                  {roundIdx + 1 >= rounds.length
+                    ? `🚀 Break Barrier & Claim ${RARITY_META[rarityState.rarity].crateName} →`
+                    : 'Next Round →'}
                 </button>
+              </div>
+            )}
+
+            {flightPhase === 'finale' && (
+              <div className="finale-banner">
+                <RarityPill rarity={rarityState.rarity} />
+                <span>Breaking sky barrier for your {RARITY_META[rarityState.rarity].crateName}…</span>
               </div>
             )}
           </section>
@@ -675,11 +977,16 @@ export function App() {
       {screen === 'summary' && (
         <SummaryScreen
           dateKey={dateKey}
-          isDaily={isDaily}
+          mode={runMode}
           results={results}
           stats={stats}
           leaderboard={leaderboardData}
-          onPlayPractice={() => startPractice()}
+          finalRarity={rarityState.rarity}
+          creditsEarned={lastCreditsEarned}
+          unopenedCrate={unopenedLastCrate}
+          onOpenCrate={(crate) => setActiveCrate(crate)}
+          onPlaySortie={startSortie}
+          onOpenMarket={() => setScreen('market')}
           onGoHome={() => setScreen('home')}
           onManageFriends={() => setScreen('friends')}
         />
@@ -691,6 +998,19 @@ export function App() {
           data={leaderboardData}
           onPlayDaily={startDaily}
           onManageFriends={() => setScreen('friends')}
+        />
+      )}
+
+      {screen === 'market' && (
+        <AuctionHouseView
+          economy={economy}
+          onBuyListing={handleBuyListing}
+          onCreateListing={handleCreateListing}
+          onCancelListing={handleCancelListing}
+          onBuyCrate={handleBuyShopCrate}
+          onRefreshMarket={handleRefreshMarket}
+          onCheckSales={handleCheckSales}
+          statusMessage={marketStatus}
         />
       )}
 
@@ -707,7 +1027,18 @@ export function App() {
         <ProfileView
           profile={profile}
           stats={stats}
+          economy={economy}
           onUpdateProfile={handleUpdateProfile}
+          onOpenCrate={(crate) => setActiveCrate(crate)}
+        />
+      )}
+
+      {activeCrate && (
+        <CrateRevealModal
+          crate={activeCrate}
+          onRoll={handleRollCrate}
+          onEquip={handleEquipItem}
+          onClose={() => setActiveCrate(null)}
         />
       )}
     </div>
