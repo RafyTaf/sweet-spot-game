@@ -328,14 +328,11 @@ export function App() {
       setTieOptions(null);
       setFlightPhase('revealing');
 
-      window.setTimeout(() => {
-        sound.playTier(evaluation.tier);
-        if (step.event === 'instant-upgrade' || step.event === 'charge-upgrade') {
-          window.setTimeout(() => sound.playRarityUp(), 240);
-        } else if (step.event === 'downgrade') {
-          window.setTimeout(() => sound.playRarityDown(), 240);
-        }
-      }, 760);
+      if (step.event === 'instant-upgrade' || step.event === 'charge-upgrade') {
+        window.setTimeout(() => sound.playRarityUp(), 2450);
+      } else if (step.event === 'downgrade') {
+        window.setTimeout(() => sound.playRarityDown(), 2450);
+      }
 
       const roundResult: RoundResult = {
         roundIndex: currentRound.roundIndex,
@@ -466,8 +463,7 @@ export function App() {
     updateEconomy(nextEcon);
     setLastCreditsEarned(reward.creditsEarned);
     setLastEarnedCrateId(reward.crate.id);
-    setScreen('summary');
-    setActiveCrate(reward.crate);
+    setFlightPhase('crate-ready');
   }, [results, runMode, rarityState.rarity, economy, updateEconomy]);
 
   const handleRollCrate = useCallback(
@@ -621,12 +617,22 @@ export function App() {
           </div>
         </div>
 
-        {/* Clean Floating Prompt Over Upper Sky */}
-        {flightPhase !== 'finale' && (
+        {/* Clean Floating Prompt + Subtle Visual-Only Target Band */}
+        {flightPhase !== 'finale' && flightPhase !== 'crate-ready' && (
           <div className="play-prompt-overlay">
             <div className="play-prompt-text">{currentCategory.prompt}</div>
-            <div className="play-aim-line">
-              Aim {currentRound.zone.min}–{currentRound.zone.max}%
+            <div className="visual-band-hint" aria-label={`Target band ${currentRound.zone.min} to ${currentRound.zone.max} percent`}>
+              <div
+                className="visual-band-fill"
+                style={{
+                  left: `${currentRound.zone.min}%`,
+                  width: `${currentRound.zone.max - currentRound.zone.min}%`,
+                }}
+              />
+              <div
+                className="visual-band-dot"
+                style={{ left: `${currentRound.zone.bullseye}%` }}
+              />
             </div>
           </div>
         )}
@@ -748,10 +754,28 @@ export function App() {
                   {showSpectrum ? 'Hide' : 'Examples'}
                 </button>
                 <button type="button" className="primary-btn" onClick={handleNextRound}>
-                  <span>{roundIdx + 1 >= rounds.length ? 'Claim Drop' : 'Next'}</span>
+                  <span>{roundIdx + 1 >= rounds.length ? 'Final Flight' : 'Next'}</span>
                   <ArrowRightIcon size={16} />
                 </button>
               </div>
+            </div>
+          )}
+
+          {flightPhase === 'crate-ready' && (
+            <div className="play-result-sheet">
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() => {
+                  sound.playUiTap();
+                  const earned = economy.crates.find((c) => c.id === lastEarnedCrateId) ?? economy.crates[0] ?? null;
+                  setScreen('summary');
+                  if (earned) setActiveCrate(earned);
+                }}
+              >
+                <span>Collect Supply Drop</span>
+                <ArrowRightIcon size={16} />
+              </button>
             </div>
           )}
         </div>

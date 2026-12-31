@@ -23,7 +23,6 @@ class SoundEngine {
       this.muted = false;
     }
 
-    // Unlock Web Audio on first user gesture (iOS Safari / Android Chrome autoplay compliance)
     if (typeof window !== 'undefined') {
       const unlock = () => {
         this.ensureCtx();
@@ -74,7 +73,6 @@ class SoundEngine {
       comp.connect(this.ctx.destination);
       this.master = master;
 
-      // Pre-generate 2s white noise buffer for wind, sparks & explosions
       const len = this.ctx.sampleRate * 2;
       const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
       const data = buf.getChannelData(0);
@@ -159,7 +157,7 @@ class SoundEngine {
     src.stop(now + duration + 0.03);
   }
 
-  // ===== CONTINUOUS ENGINE / CRUISE HUM =====
+  // ===== CONTINUOUS CRUISE ENGINE HUM =====
   startCruise() {
     if (this.cruiseActive || this.muted) return;
     const r = this.getReady();
@@ -168,13 +166,13 @@ class SoundEngine {
 
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(0.032, ctx.currentTime + 0.45);
+    gain.gain.linearRampToValueAtTime(0.028, ctx.currentTime + 0.5);
     gain.connect(out);
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
-    filter.frequency.value = 260;
-    filter.Q.value = 1.4;
+    filter.frequency.value = 240;
+    filter.Q.value = 1.3;
     filter.connect(gain);
 
     const noiseSrc = ctx.createBufferSource();
@@ -185,9 +183,9 @@ class SoundEngine {
 
     const osc = ctx.createOscillator();
     osc.type = 'triangle';
-    osc.frequency.value = 74;
+    osc.frequency.value = 72;
     const oscGain = ctx.createGain();
-    oscGain.gain.value = 0.35;
+    oscGain.gain.value = 0.3;
     osc.connect(oscGain);
     oscGain.connect(filter);
     osc.start();
@@ -201,10 +199,10 @@ class SoundEngine {
 
   setCruiseThrottle(mult: number) {
     if (!this.cruiseActive || !this.ctx || !this.cruiseFilter || !this.cruiseOsc) return;
-    const clamped = Math.max(0.4, Math.min(2.2, mult));
+    const clamped = Math.max(0.25, Math.min(2.2, mult));
     const now = this.ctx.currentTime;
-    this.cruiseFilter.frequency.setTargetAtTime(220 + clamped * 160, now, 0.12);
-    this.cruiseOsc.frequency.setTargetAtTime(62 + clamped * 26, now, 0.12);
+    this.cruiseFilter.frequency.setTargetAtTime(160 + clamped * 165, now, 0.14);
+    this.cruiseOsc.frequency.setTargetAtTime(52 + clamped * 28, now, 0.14);
   }
 
   stopCruise() {
@@ -231,14 +229,14 @@ class SoundEngine {
     }
   }
 
-  // ===== FLIGHT & UI SFX =====
+  // ===== FLIGHT, LANDING, ROLL & SPLASH SFX =====
   playUiTap() {
-    this.tone(540, 0.04, 'sine', 0.045, 0, 620);
+    this.tone(520, 0.04, 'sine', 0.04, 0, 600);
   }
 
   playEquip() {
-    this.tone(420, 0.05, 'triangle', 0.065, 0, 560);
-    this.tone(720, 0.08, 'sine', 0.06, 0.04, 880);
+    this.tone(420, 0.05, 'triangle', 0.06, 0, 560);
+    this.tone(720, 0.09, 'sine', 0.06, 0.04, 880);
   }
 
   playPurchase() {
@@ -247,14 +245,39 @@ class SoundEngine {
   }
 
   playTakeoff() {
-    this.noise(0.55, 'bandpass', 240, 1400, 0.085, 0, 1.5);
-    this.tone(150, 0.48, 'sawtooth', 0.035, 0, 440);
-    this.tone(260, 0.35, 'triangle', 0.05, 0.08, 560);
+    this.noise(0.6, 'bandpass', 220, 1250, 0.075, 0, 1.4);
+    this.tone(140, 0.5, 'sawtooth', 0.03, 0, 420);
+    this.tone(240, 0.36, 'triangle', 0.045, 0.08, 520);
   }
 
   playLockIn() {
-    this.tone(460, 0.06, 'triangle', 0.075);
-    this.tone(640, 0.08, 'sine', 0.065, 0.04);
+    // Immediate tactile commit click + turbine spool-down cue
+    this.tone(360, 0.06, 'triangle', 0.08, 0, 520);
+    this.noise(0.28, 'bandpass', 900, 380, 0.05, 0.02, 1.5);
+  }
+
+  playTouchdown() {
+    // Satisfying rubber-on-deck thump + brief tire chirp
+    this.tone(115, 0.14, 'sine', 0.13, 0, 44);
+    this.noise(0.14, 'bandpass', 1800, 700, 0.075, 0, 2.2);
+  }
+
+  playRollDecel(durationSec = 1.2) {
+    // Gentle suspenseful deck roll slowing down
+    this.noise(durationSec, 'lowpass', 520, 140, 0.04, 0, 1.4);
+  }
+
+  playEdgeTeeter() {
+    // Tense metallic creak / balance wobble on the lip!
+    this.tone(210, 0.18, 'triangle', 0.055, 0, 185);
+    this.tone(240, 0.16, 'triangle', 0.05, 0.18, 195);
+  }
+
+  playWaterSplash(big = true) {
+    // Rich ocean splash: low plunge thump + foaming wide-band spray + bubbling wash
+    this.tone(big ? 110 : 135, 0.28, 'sine', big ? 0.15 : 0.11, 0, 34);
+    this.noise(big ? 0.78 : 0.55, 'bandpass', big ? 1600 : 1300, 220, big ? 0.15 : 0.1, 0.01, 0.8);
+    this.noise(big ? 0.65 : 0.42, 'highpass', 2400, 900, big ? 0.08 : 0.055, 0.04, 0.9);
   }
 
   playError() {
@@ -263,7 +286,7 @@ class SoundEngine {
   }
 
   playTick() {
-    this.tone(820, 0.032, 'sine', 0.035);
+    this.tone(780, 0.032, 'sine', 0.032);
   }
 
   tick(_progress?: number) {
@@ -275,91 +298,81 @@ class SoundEngine {
   }
 
   playRarityUp() {
-    this.tone(523.25, 0.14, 'triangle', 0.085, 0);
-    this.tone(659.25, 0.14, 'triangle', 0.085, 0.065);
-    this.tone(783.99, 0.18, 'triangle', 0.09, 0.13);
-    this.tone(1046.5, 0.34, 'sine', 0.11, 0.195);
-    this.noise(0.28, 'highpass', 2400, 6000, 0.03, 0.16, 0.8);
+    this.tone(523.25, 0.15, 'triangle', 0.085, 0);
+    this.tone(659.25, 0.15, 'triangle', 0.085, 0.075);
+    this.tone(783.99, 0.2, 'triangle', 0.09, 0.15);
+    this.tone(1046.5, 0.38, 'sine', 0.11, 0.22);
+    this.noise(0.3, 'highpass', 2400, 5600, 0.03, 0.18, 0.8);
   }
 
   playRarityDown() {
-    this.tone(310, 0.15, 'sawtooth', 0.055, 0, 175);
-    this.tone(190, 0.22, 'triangle', 0.05, 0.09, 98);
+    this.tone(290, 0.16, 'triangle', 0.06, 0, 170);
+    this.tone(185, 0.24, 'triangle', 0.055, 0.1, 95);
   }
 
   playTier(tier: ScoreTier) {
     if (tier === 'dead-center') {
-      // Punchy sub + supersonic crack + shimmering major-9th chord
-      this.tone(110, 0.16, 'sine', 0.14, 0, 48);
-      this.noise(0.22, 'bandpass', 1800, 4800, 0.09, 0, 1.0);
-      this.tone(523.25, 0.18, 'triangle', 0.09, 0.02);
-      this.tone(659.25, 0.2, 'triangle', 0.09, 0.08);
-      this.tone(783.99, 0.24, 'sine', 0.095, 0.14);
-      this.tone(1174.66, 0.42, 'sine', 0.1, 0.2);
+      // Ghost of Tsushima parry snap + warm golden major-9th chime
+      this.tone(105, 0.18, 'sine', 0.15, 0, 46);
+      this.noise(0.18, 'highpass', 2600, 5400, 0.065, 0, 1.0);
+      this.tone(523.25, 0.22, 'triangle', 0.09, 0.02);
+      this.tone(659.25, 0.24, 'triangle', 0.09, 0.085);
+      this.tone(783.99, 0.28, 'sine', 0.095, 0.15);
+      this.tone(1174.66, 0.48, 'sine', 0.105, 0.22);
     } else if (tier === 'in-zone') {
-      // Clean Doppler pass + crisp major chord
-      this.noise(0.26, 'bandpass', 900, 260, 0.075, 0, 1.6);
-      this.tone(440, 0.14, 'triangle', 0.08, 0.02);
-      this.tone(554.37, 0.16, 'triangle', 0.08, 0.08);
-      this.tone(659.25, 0.28, 'sine', 0.09, 0.14);
+      this.tone(440, 0.16, 'triangle', 0.08, 0);
+      this.tone(554.37, 0.18, 'triangle', 0.08, 0.08);
+      this.tone(659.25, 0.32, 'sine', 0.09, 0.16);
     } else if (tier === 'close') {
-      // Metallic clip + spark crackle
-      this.tone(520, 0.1, 'square', 0.045, 0, 280);
-      this.noise(0.18, 'highpass', 3200, 1800, 0.075, 0.01, 1.8);
-      this.tone(392, 0.16, 'triangle', 0.055, 0.09);
+      // Relief chime after barely holding on the edge!
+      this.tone(392, 0.14, 'triangle', 0.07, 0);
+      this.tone(493.88, 0.24, 'sine', 0.075, 0.09);
     } else if (tier === 'warm') {
-      // Structural impact + scrape
-      this.tone(180, 0.18, 'sawtooth', 0.08, 0, 80);
-      this.noise(0.28, 'bandpass', 1400, 320, 0.09, 0, 1.2);
-      this.tone(240, 0.22, 'triangle', 0.05, 0.1, 140);
+      this.playWaterSplash(false);
     } else {
-      // Heavy explosion / crash boom
-      this.tone(125, 0.38, 'sine', 0.16, 0, 34);
-      this.tone(95, 0.32, 'sawtooth', 0.08, 0.01, 38);
-      this.noise(0.55, 'lowpass', 1200, 140, 0.14, 0, 0.9);
-      this.noise(0.25, 'highpass', 2400, 900, 0.055, 0.05, 1.2);
+      this.playWaterSplash(true);
     }
   }
 
   playBarrierBreak() {
-    this.noise(0.45, 'bandpass', 300, 2600, 0.1, 0, 1.2);
-    this.tone(220, 0.28, 'sawtooth', 0.05, 0, 680);
-    this.tone(120, 0.26, 'sine', 0.14, 0.22, 42);
-    this.noise(0.35, 'highpass', 2600, 6200, 0.08, 0.22, 0.8);
-    this.tone(523.25, 0.22, 'triangle', 0.085, 0.24);
-    this.tone(783.99, 0.28, 'sine', 0.095, 0.32);
-    this.tone(1046.5, 0.42, 'sine', 0.105, 0.4);
+    this.noise(0.55, 'bandpass', 260, 2200, 0.09, 0, 1.2);
+    this.tone(200, 0.36, 'sawtooth', 0.045, 0, 620);
+    this.tone(115, 0.28, 'sine', 0.14, 0.28, 40);
+    this.noise(0.4, 'highpass', 2400, 5800, 0.075, 0.28, 0.8);
+    this.tone(523.25, 0.24, 'triangle', 0.085, 0.3);
+    this.tone(783.99, 0.3, 'sine', 0.095, 0.39);
+    this.tone(1046.5, 0.46, 'sine', 0.105, 0.48);
   }
 
   playCrateDrop() {
-    this.noise(0.36, 'bandpass', 700, 240, 0.06, 0, 1.4);
-    this.tone(140, 0.14, 'sine', 0.09, 0.28, 60);
+    this.noise(0.45, 'bandpass', 650, 210, 0.055, 0, 1.4);
+    this.tone(130, 0.16, 'sine', 0.085, 0.34, 58);
   }
 
   playCratePulse(step: number) {
-    const base = 260 + step * 115;
-    this.tone(base, 0.11, 'triangle', 0.075, 0, base * 1.18);
-    this.noise(0.08, 'bandpass', 1200 + step * 400, 1800 + step * 400, 0.035, 0, 2.0);
+    const base = 250 + step * 110;
+    this.tone(base, 0.13, 'triangle', 0.075, 0, base * 1.18);
+    this.noise(0.09, 'bandpass', 1100 + step * 380, 1700 + step * 380, 0.032, 0, 2.0);
   }
 
   playCrateReveal(rarity: Rarity) {
-    this.tone(110, 0.18, 'sine', 0.13, 0, 48);
-    this.noise(0.24, 'highpass', 2200, 5600, 0.055, 0, 0.9);
+    this.tone(108, 0.2, 'sine', 0.13, 0, 46);
+    this.noise(0.26, 'highpass', 2200, 5600, 0.055, 0, 0.9);
     if (rarity === 'legendary') {
-      this.tone(523.25, 0.2, 'triangle', 0.095, 0.02);
-      this.tone(659.25, 0.2, 'triangle', 0.095, 0.09);
-      this.tone(783.99, 0.22, 'triangle', 0.1, 0.16);
-      this.tone(1046.5, 0.3, 'sine', 0.11, 0.24);
-      this.tone(1318.5, 0.5, 'sine', 0.115, 0.33);
+      this.tone(523.25, 0.22, 'triangle', 0.095, 0.02);
+      this.tone(659.25, 0.22, 'triangle', 0.095, 0.1);
+      this.tone(783.99, 0.26, 'triangle', 0.1, 0.18);
+      this.tone(1046.5, 0.34, 'sine', 0.11, 0.26);
+      this.tone(1318.5, 0.56, 'sine', 0.115, 0.36);
     } else if (rarity === 'epic') {
-      this.tone(440, 0.16, 'triangle', 0.09, 0.02);
-      this.tone(554.37, 0.18, 'triangle', 0.09, 0.09);
-      this.tone(659.25, 0.24, 'sine', 0.095, 0.17);
-      this.tone(880, 0.38, 'sine', 0.105, 0.26);
+      this.tone(440, 0.18, 'triangle', 0.09, 0.02);
+      this.tone(554.37, 0.2, 'triangle', 0.09, 0.1);
+      this.tone(659.25, 0.26, 'sine', 0.095, 0.18);
+      this.tone(880, 0.42, 'sine', 0.105, 0.28);
     } else {
-      this.tone(392, 0.14, 'triangle', 0.085, 0.02);
-      this.tone(523.25, 0.18, 'triangle', 0.085, 0.09);
-      this.tone(659.25, 0.28, 'sine', 0.095, 0.17);
+      this.tone(392, 0.16, 'triangle', 0.085, 0.02);
+      this.tone(523.25, 0.2, 'triangle', 0.085, 0.1);
+      this.tone(659.25, 0.32, 'sine', 0.095, 0.19);
     }
   }
 }

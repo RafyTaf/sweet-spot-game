@@ -10,10 +10,9 @@ import {
   crateSpriteUrl,
   getCachedSprite,
   planeSpriteUrl,
-  pylonSpriteUrl,
 } from '../engine/sprites';
 
-export type FlightPhase = 'cruising' | 'revealing' | 'settled' | 'finale';
+export type FlightPhase = 'cruising' | 'revealing' | 'settled' | 'finale' | 'crate-ready';
 
 interface PlaneFlightCanvasProps {
   phase: FlightPhase;
@@ -39,14 +38,14 @@ interface Particle {
   alpha: number;
   decay: number;
   color: string;
-  kind: 'contrail' | 'spark' | 'smoke' | 'fire' | 'star' | 'debris' | 'streak';
+  kind: 'contrail' | 'spark' | 'dust' | 'water' | 'star' | 'smoke';
 }
 
-interface Shockwave {
+interface Ripple {
   x: number;
   y: number;
-  r: number;
-  maxR: number;
+  rx: number;
+  maxRx: number;
   alpha: number;
   color: string;
   lineWidth: number;
@@ -59,26 +58,29 @@ interface Cloud {
   h: number;
   speed: number;
   alpha: number;
-  layer: number;
 }
 
-const SKY_PALETTES: [string, string, string][] = [
-  ['#091426', '#132a4a', '#2a4c74'], // Common: crisp twilight blue
-  ['#071b24', '#0e363c', '#1c5a52'], // Uncommon: emerald aurora
-  ['#07152e', '#0d3163', '#1d5d96'], // Rare: electric stratosphere
-  ['#120c2b', '#2b1859', '#5a2b82'], // Epic: cosmic violet dusk
-  ['#1a1208', '#452a0c', '#8c5616'], // Legendary: radiant solar gold
+// Cohesive Warm Golden-Hour Dusk + Ocean Palettes per visual rarity
+// [skyTop, skyMid, skyHorizon, waterTop, waterBot, sunGlow]
+const DUSK_PALETTES: [string, string, string, string, string, string][] = [
+  ['#161526', '#332842', '#9e6258', '#1a2438', '#0c1322', 'rgba(248, 178, 120, 0.42)'], // Common: warm twilight apricot
+  ['#111f26', '#214547', '#bf8854', '#132b34', '#091820', 'rgba(134, 239, 172, 0.34)'], // Uncommon: sage-gold aurora
+  ['#101b33', '#234670', '#d68956', '#132847', '#091529', 'rgba(125, 211, 252, 0.38)'], // Rare: cerulean sunset
+  ['#1d112b', '#4d2559', '#d46672', '#261738', '#110a1c', 'rgba(216, 180, 254, 0.40)'], // Epic: velvet rose-violet dusk
+  ['#21120c', '#6b3614', '#e8a33a', '#301d12', '#140c08', 'rgba(253, 224, 71, 0.50)'],  // Legendary: molten solar gold
 ];
-
-function popToY(pop: number, height: number): number {
-  const padTop = Math.max(66, height * 0.18);
-  const padBot = Math.max(44, height * 0.14);
-  const clamped = Math.max(0, Math.min(100, pop));
-  return padTop + ((100 - clamped) / 100) * (height - padTop - padBot);
-}
 
 function clamp(n: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, n));
+}
+
+function easeOutCubic(t: number): number {
+  return 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+}
+
+function easeInOutCubic(t: number): number {
+  const c = clamp(t, 0, 1);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
 }
 
 export function PlaneFlightCanvas({
@@ -105,44 +107,46 @@ export function PlaneFlightCanvas({
 
   const simRef = useRef({
     t: 0,
-    w: 560,
-    h: 400,
-    planeX: 150,
-    planeY: 200,
+    w: 440,
+    h: 520,
+    planeX: 130,
+    planeY: 180,
     planePitch: 0,
+    planeAlpha: 1,
     speedMult: 1,
     camZoom: 1,
     shakeMag: 0,
-    redFlash: 0,
     goldFlash: 0,
     upgradeFlash: 0,
-    upgradeColor: '#34d399',
+    upgradeColor: '#f59e42',
     hitstopMs: 0,
-    takeoffProgress: 0,
     lastRarityRank: 0,
-    // Reveal
+    // Platform state
+    platformEnter: 0, // 0 = offscreen right, 1 = centered on water
+    platformGlowRing: null as null | 'bullseye' | 'sweet' | 'edge',
+    // Reveal choreography
     revealActive: false,
     revealElapsed: 0,
-    impactTriggered: false,
-    bridgeX: 700,
-    startY: 200,
-    targetY: 200,
-    livePopVal: 50,
+    startX: 130,
+    startY: 180,
+    touchdownFired: false,
+    teeterFired: false,
+    verdictFired: false,
+    splashed: false,
     calloutText: '',
-    calloutColor: '#34d399',
+    calloutColor: '#fde68a',
     calloutAlpha: 0,
-    // Finale
+    // Finale choreography
     finaleActive: false,
     finaleElapsed: 0,
     barrierShattered: false,
     crateY: -90,
     // World
     particles: [] as Particle[],
-    shockwaves: [] as Shockwave[],
+    ripples: [] as Ripple[],
     clouds: [] as Cloud[],
     stars: [] as { x: number; y: number; r: number; tw: number }[],
-    ridgeOffset1: 0,
-    ridgeOffset2: 0,
+    horizonOffset: 0,
   });
 
   const callbacksRef = useRef({ onRevealComplete, onFinaleComplete });
@@ -175,22 +179,13 @@ export function PlaneFlightCanvas({
     ambientOnly,
   };
 
-  // Trigger subtle visual pulse when rarity upgrades
+  // Visual rarity upgrade pulse
   useEffect(() => {
     const sim = simRef.current;
     const rank = RARITY_META[rarityState.rarity].rank;
     if (rank > sim.lastRarityRank) {
-      sim.upgradeFlash = 0.85;
+      sim.upgradeFlash = 0.75;
       sim.upgradeColor = RARITY_META[rarityState.rarity].color;
-      sim.shockwaves.push({
-        x: sim.planeX,
-        y: sim.planeY,
-        r: 12,
-        maxR: 150,
-        alpha: 0.9,
-        color: RARITY_META[rarityState.rarity].color,
-        lineWidth: 3.2,
-      });
     }
     sim.lastRarityRank = rank;
   }, [rarityState.rarity]);
@@ -200,13 +195,19 @@ export function PlaneFlightCanvas({
     const sim = simRef.current;
     sim.revealActive = false;
     sim.revealElapsed = 0;
-    sim.impactTriggered = false;
+    sim.touchdownFired = false;
+    sim.teeterFired = false;
+    sim.verdictFired = false;
+    sim.splashed = false;
+    sim.planeAlpha = 1;
+    sim.platformEnter = 0;
+    sim.platformGlowRing = null;
     sim.finaleActive = false;
     sim.finaleElapsed = 0;
     sim.barrierShattered = false;
     sim.speedMult = 1;
+    sim.camZoom = 1;
     sim.calloutAlpha = 0;
-    sim.takeoffProgress = ambientOnly ? 1 : 0;
   }, [roundKey, ambientOnly]);
 
   // Trigger reveal or finale
@@ -215,23 +216,26 @@ export function PlaneFlightCanvas({
     if (phase === 'revealing') {
       sim.revealActive = true;
       sim.revealElapsed = 0;
-      sim.impactTriggered = false;
-      sim.bridgeX = sim.w + 90;
+      sim.startX = sim.planeX;
       sim.startY = sim.planeY;
-      const pop = targetPopularity ?? 50;
-      sim.targetY = popToY(pop, sim.h);
+      sim.touchdownFired = false;
+      sim.teeterFired = false;
+      sim.verdictFired = false;
+      sim.splashed = false;
+      sim.planeAlpha = 1;
+      sim.platformGlowRing = null;
       sim.calloutAlpha = 0;
     } else if (phase === 'finale') {
       sim.finaleActive = true;
       sim.finaleElapsed = 0;
       sim.barrierShattered = false;
-      sim.crateY = -90;
-      sim.speedMult = 2.05;
+      sim.planeAlpha = 1;
+      sim.crateY = -80;
+      sim.speedMult = 1.6;
       sim.calloutAlpha = 0;
     }
-  }, [phase, targetPopularity]);
+  }, [phase]);
 
-  // Responsive ResizeObserver + 60fps loop
   useEffect(() => {
     const wrap = wrapRef.current;
     const canvas = canvasRef.current;
@@ -260,23 +264,21 @@ export function PlaneFlightCanvas({
     ro.observe(wrap);
 
     if (sim.clouds.length === 0) {
-      for (let i = 0; i < 12; i++) {
-        const layer = i % 2;
+      for (let i = 0; i < 10; i++) {
         sim.clouds.push({
-          x: Math.random() * 640,
-          y: 30 + Math.random() * 280,
-          w: (layer === 0 ? 64 : 96) + Math.random() * 88,
-          h: (layer === 0 ? 18 : 26) + Math.random() * 18,
-          speed: layer === 0 ? 0.25 + Math.random() * 0.3 : 0.6 + Math.random() * 0.45,
-          alpha: layer === 0 ? 0.08 : 0.14,
-          layer,
+          x: Math.random() * 600,
+          y: 35 + Math.random() * 190,
+          w: 70 + Math.random() * 100,
+          h: 18 + Math.random() * 16,
+          speed: 0.22 + Math.random() * 0.32,
+          alpha: 0.08 + Math.random() * 0.09,
         });
       }
-      for (let i = 0; i < 36; i++) {
+      for (let i = 0; i < 32; i++) {
         sim.stars.push({
           x: Math.random(),
-          y: Math.random() * 0.55,
-          r: 0.6 + Math.random() * 1.3,
+          y: Math.random() * 0.42,
+          r: 0.6 + Math.random() * 1.2,
           tw: Math.random() * Math.PI * 2,
         });
       }
@@ -284,6 +286,29 @@ export function PlaneFlightCanvas({
 
     let rafId = 0;
     let lastTs = performance.now();
+
+    const spawnSplash = (x: number, y: number, big: boolean) => {
+      const count = big ? 48 : 32;
+      for (let i = 0; i < count; i++) {
+        const ang = -Math.PI * (0.15 + Math.random() * 0.7);
+        const spd = (big ? 2.4 : 1.8) + Math.random() * (big ? 5.6 : 4.0);
+        sim.particles.push({
+          x: x + (Math.random() - 0.5) * 24,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          size: (big ? 3.0 : 2.4) + Math.random() * 4.2,
+          alpha: 0.92,
+          decay: 0.015 + Math.random() * 0.014,
+          color: Math.random() > 0.35 ? '#f8fafc' : '#bae6fd',
+          kind: 'water',
+        });
+      }
+      sim.ripples.push(
+        { x, y, rx: 14, maxRx: big ? 135 : 95, alpha: 0.85, color: '#f8fafc', lineWidth: 2.6 },
+        { x, y, rx: 6, maxRx: big ? 90 : 65, alpha: 0.75, color: '#bae6fd', lineWidth: 1.8 }
+      );
+    };
 
     const spawnBurst = (
       x: number,
@@ -304,82 +329,159 @@ export function PlaneFlightCanvas({
           vy: Math.sin(ang) * spd,
           size: sizeRange[0] + Math.random() * (sizeRange[1] - sizeRange[0]),
           alpha: 1,
-          decay: 0.015 + Math.random() * 0.02,
+          decay: 0.013 + Math.random() * 0.018,
           color: colors[Math.floor(Math.random() * colors.length)],
           kind,
         });
       }
     };
 
+    const drawPlatform = (
+      cx: number,
+      cy: number,
+      rx: number,
+      ry: number,
+      glowRing: typeof sim.platformGlowRing,
+      t: number
+    ) => {
+      // Water-line foam ring lapping gently around the circular deck
+      const foamPulse = 1 + Math.sin(t * 2.4) * 0.025;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(248, 240, 226, 0.24)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 12, rx * 1.06 * foamPulse, ry * 1.12 * foamPulse, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Cylindrical metallic side wall of the floating platform
+      const wallGrad = ctx.createLinearGradient(cx - rx, cy, cx + rx, cy);
+      wallGrad.addColorStop(0, '#1e1b2e');
+      wallGrad.addColorStop(0.5, '#3b354d');
+      wallGrad.addColorStop(1, '#151321');
+      ctx.fillStyle = wallGrad;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 13, rx, ry, 0, 0, Math.PI);
+      ctx.lineTo(cx - rx, cy);
+      ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, 0, true);
+      ctx.closePath();
+      ctx.fill();
+
+      // Top circular deck surface
+      const deckGrad = ctx.createRadialGradient(cx, cy - ry * 0.2, rx * 0.08, cx, cy, rx);
+      deckGrad.addColorStop(0, '#3a344a');
+      deckGrad.addColorStop(0.7, '#272336');
+      deckGrad.addColorStop(1, '#1c1828');
+      ctx.fillStyle = deckGrad;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer rim bevel
+      ctx.strokeStyle = glowRing === 'edge' ? 'rgba(245, 158, 66, 0.85)' : 'rgba(253, 240, 220, 0.28)';
+      ctx.lineWidth = glowRing === 'edge' ? 2.5 : 1.6;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Subtle outer target ring (72% radius)
+      ctx.strokeStyle = 'rgba(253, 240, 220, 0.14)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 0.72, ry * 0.72, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Sweet Spot inner ring (42% radius) — warm amber-gold!
+      const sweetGlow = glowRing === 'sweet' || glowRing === 'bullseye';
+      ctx.fillStyle = sweetGlow ? 'rgba(245, 158, 66, 0.26)' : 'rgba(245, 158, 66, 0.10)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 0.42, ry * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = sweetGlow ? 'rgba(251, 191, 36, 0.92)' : 'rgba(245, 158, 66, 0.45)';
+      ctx.lineWidth = sweetGlow ? 2.4 : 1.5;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 0.42, ry * 0.42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Dead Center golden bullseye disc (14% radius)
+      const bullGlow = glowRing === 'bullseye';
+      ctx.fillStyle = bullGlow ? 'rgba(253, 224, 71, 0.92)' : 'rgba(251, 191, 36, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx * 0.14, ry * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    };
+
     const drawPlane3D = (
       cx: number,
       cy: number,
       pitch: number,
+      alpha: number,
       skinIdVal: string,
       s: typeof skin,
       auraColor: string,
       rarityRank: number,
       buffCharge: number,
-      t: number
+      t: number,
+      showAfterburner: boolean
     ) => {
+      if (alpha <= 0.01) return;
       ctx.save();
+      ctx.globalAlpha = alpha;
       ctx.translate(cx, cy);
       ctx.rotate(pitch);
 
-      // 1. Visual-only Rarity Aura (grows in intensity & complexity by tier!)
+      // Visual-only Rarity Aura
       if (rarityRank >= 1 || buffCharge > 0) {
-        const pulse = 1 + Math.sin(t * 4.8) * 0.08;
-        const col = rarityRank >= 1 ? auraColor : '#34d399';
+        const pulse = 1 + Math.sin(t * 4.5) * 0.08;
+        const col = rarityRank >= 1 ? auraColor : '#f59e42';
         const auraR = (38 + rarityRank * 10) * pulse;
         const grad = ctx.createRadialGradient(0, 0, 6, 0, 0, auraR);
-        grad.addColorStop(0, col + (rarityRank >= 3 ? '68' : rarityRank >= 1 ? '48' : '28'));
-        grad.addColorStop(0.55, col + '1c');
+        grad.addColorStop(0, col + (rarityRank >= 3 ? '64' : rarityRank >= 1 ? '44' : '26'));
+        grad.addColorStop(0.55, col + '18');
         grad.addColorStop(1, col + '00');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(0, 0, auraR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Rare / Epic / Legendary slipstream rings
         if (rarityRank >= 2) {
           ctx.strokeStyle = col;
-          ctx.globalAlpha = 0.42 + Math.sin(t * 6) * 0.16;
+          ctx.globalAlpha = alpha * (0.38 + Math.sin(t * 5.5) * 0.14);
           ctx.lineWidth = rarityRank >= 4 ? 2.2 : 1.5;
           ctx.beginPath();
-          ctx.ellipse(2, 0, 44 + rarityRank * 4, 18 + rarityRank * 1.5, 0, 0, Math.PI * 2);
+          ctx.ellipse(2, 0, 44 + rarityRank * 4, 18 + rarityRank * 1.4, 0, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.globalAlpha = 1;
+          ctx.globalAlpha = alpha;
         }
 
-        // Legendary orbiting stardust motes
         if (rarityRank >= 4) {
           for (let i = 0; i < 4; i++) {
-            const a = t * 3.2 + (i * Math.PI) / 2;
-            const ox = Math.cos(a) * 48;
-            const oy = Math.sin(a) * 20;
+            const a = t * 3 + (i * Math.PI) / 2;
             ctx.fillStyle = '#fef08a';
             ctx.beginPath();
-            ctx.arc(ox, oy, 2.3, 0, Math.PI * 2);
+            ctx.arc(Math.cos(a) * 48, Math.sin(a) * 20, 2.2, 0, Math.PI * 2);
             ctx.fill();
           }
         }
       }
 
-      // 2. Dynamic Engine Afterburner Cone
-      const flameLen = (18 + Math.sin(t * 42) * 5) * sim.speedMult;
-      const flameGrad = ctx.createLinearGradient(-32 - flameLen, 0, -28, 0);
-      flameGrad.addColorStop(0, 'rgba(255,255,255,0)');
-      flameGrad.addColorStop(0.45, rarityRank >= 2 ? auraColor : s.engineGlow);
-      flameGrad.addColorStop(1, '#ffffff');
-      ctx.fillStyle = flameGrad;
-      ctx.beginPath();
-      ctx.moveTo(-28, -5);
-      ctx.lineTo(-32 - flameLen, 0);
-      ctx.lineTo(-28, 5);
-      ctx.closePath();
-      ctx.fill();
+      // Engine afterburner flame (dims when rolling/stopped on deck)
+      if (showAfterburner) {
+        const flameLen = (16 + Math.sin(t * 36) * 4) * Math.max(0.35, sim.speedMult);
+        const flameGrad = ctx.createLinearGradient(-32 - flameLen, 0, -28, 0);
+        flameGrad.addColorStop(0, 'rgba(255,255,255,0)');
+        flameGrad.addColorStop(0.45, rarityRank >= 2 ? auraColor : s.engineGlow);
+        flameGrad.addColorStop(1, '#ffffff');
+        ctx.fillStyle = flameGrad;
+        ctx.beginPath();
+        ctx.moveTo(-28, -4.8);
+        ctx.lineTo(-32 - flameLen, 0);
+        ctx.lineTo(-28, 4.8);
+        ctx.closePath();
+        ctx.fill();
+      }
 
-      // 3. Blender 3D Plane Sprite (or crisp fallback while loading first frame)
       const img = getCachedSprite(planeSpriteUrl(skinIdVal));
       const drawW = 104;
       const drawH = 52;
@@ -387,30 +489,22 @@ export function PlaneFlightCanvas({
         ctx.save();
         if (rarityRank >= 1) {
           ctx.shadowColor = auraColor;
-          ctx.shadowBlur = 10 + rarityRank * 5;
+          ctx.shadowBlur = 10 + rarityRank * 4;
         } else {
-          ctx.shadowColor = 'rgba(0,0,0,0.45)';
-          ctx.shadowBlur = 12;
-          ctx.shadowOffsetY = 6;
+          ctx.shadowColor = 'rgba(0,0,0,0.4)';
+          ctx.shadowBlur = 10;
+          ctx.shadowOffsetY = 5;
         }
         ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
         ctx.restore();
-      } else {
-        ctx.fillStyle = s.bodyColor;
-        ctx.beginPath();
-        ctx.moveTo(-26, -6);
-        ctx.lineTo(28, 0);
-        ctx.lineTo(-26, 6);
-        ctx.closePath();
-        ctx.fill();
       }
 
-      // 4. Subtle visual buff-charge pips right below the tail (zero text!)
+      // Subtle visual buff-charge pips below tail
       if (!propsRef.current.ambientOnly && buffCharge > 0) {
         for (let i = 0; i < 2; i++) {
-          ctx.fillStyle = i < buffCharge ? '#34d399' : 'rgba(255,255,255,0.22)';
+          ctx.fillStyle = i < buffCharge ? '#fbbf24' : 'rgba(255,255,255,0.22)';
           ctx.beginPath();
-          ctx.arc(-20 + i * 9, 24, 2.8, 0, Math.PI * 2);
+          ctx.arc(-20 + i * 9, 24, 2.6, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -418,88 +512,41 @@ export function PlaneFlightCanvas({
       ctx.restore();
     };
 
-    const drawBridge3D = (bx: number, z: TargetZone, H: number) => {
-      const gapTop = popToY(z.max, H);
-      const gapBot = popToY(z.min, H);
-      const bullY = popToY(z.bullseye, H);
-      const pylonW = 46;
-
-      const topImg = getCachedSprite(pylonSpriteUrl('top'));
-      const botImg = getCachedSprite(pylonSpriteUrl('bot'));
-
-      // Glowing sweet-spot portal curtain between the pylons
-      const portalGrad = ctx.createLinearGradient(bx - 28, gapTop, bx + 28, gapTop);
-      portalGrad.addColorStop(0, 'rgba(52, 211, 153, 0)');
-      portalGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.28)');
-      portalGrad.addColorStop(1, 'rgba(52, 211, 153, 0)');
-      ctx.fillStyle = portalGrad;
-      ctx.fillRect(bx - 28, gapTop, 56, Math.max(8, gapBot - gapTop));
-
-      // Top 3D pylon
-      if (topImg) {
-        ctx.drawImage(topImg, bx - pylonW / 2, gapTop - Math.max(gapTop + 10, 220), pylonW, Math.max(gapTop + 10, 220));
-      } else {
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(bx - 16, 0, 32, gapTop);
-      }
-
-      // Bottom 3D pylon
-      if (botImg) {
-        ctx.drawImage(botImg, bx - pylonW / 2, gapBot, pylonW, Math.max(H - gapBot + 10, 220));
-      } else {
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(bx - 16, gapBot, 32, H - gapBot);
-      }
-
-      // Crisp golden bullseye laser beam inside the gate
-      ctx.strokeStyle = 'rgba(250, 204, 21, 0.9)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath();
-      ctx.moveTo(bx - 26, bullY);
-      ctx.lineTo(bx + 26, bullY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    };
-
     const drawParachuteCrate3D = (cx: number, cy: number, rMeta: typeof rarityMeta) => {
       ctx.save();
       ctx.translate(cx, cy);
 
-      // Parachute canopy
-      const chuteGrad = ctx.createLinearGradient(0, -68, 0, -40);
-      chuteGrad.addColorStop(0, '#f8fafc');
+      const chuteGrad = ctx.createLinearGradient(0, -72, 0, -42);
+      chuteGrad.addColorStop(0, '#fdf6ec');
       chuteGrad.addColorStop(1, rMeta.color);
       ctx.fillStyle = chuteGrad;
       ctx.beginPath();
-      ctx.arc(0, -42, 38, Math.PI, 0, false);
+      ctx.arc(0, -44, 40, Math.PI, 0, false);
       ctx.closePath();
       ctx.fill();
 
-      // Suspension lines
-      ctx.strokeStyle = 'rgba(248, 250, 252, 0.65)';
+      ctx.strokeStyle = 'rgba(253, 246, 236, 0.65)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(-32, -42);
+      ctx.moveTo(-34, -44);
       ctx.lineTo(-14, -14);
-      ctx.moveTo(0, -42);
+      ctx.moveTo(0, -44);
       ctx.lineTo(0, -14);
-      ctx.moveTo(32, -42);
+      ctx.moveTo(34, -44);
       ctx.lineTo(14, -14);
       ctx.stroke();
 
-      // Rarity glow behind crate
-      const glow = ctx.createRadialGradient(0, 6, 4, 0, 6, 56);
+      const glow = ctx.createRadialGradient(0, 6, 4, 0, 6, 58);
       glow.addColorStop(0, rMeta.color + 'aa');
       glow.addColorStop(1, rMeta.color + '00');
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(0, 6, 56, 0, Math.PI * 2);
+      ctx.arc(0, 6, 58, 0, Math.PI * 2);
       ctx.fill();
 
       const img = getCachedSprite(crateSpriteUrl(rMeta.id));
       if (img) {
-        ctx.drawImage(img, -34, -26, 68, 68);
+        ctx.drawImage(img, -36, -28, 72, 72);
       }
       ctx.restore();
     };
@@ -520,222 +567,329 @@ export function PlaneFlightCanvas({
       const cur = propsRef.current;
       const W = sim.w;
       const H = sim.h;
+      const horizonY = H * (cur.ambientOnly ? 0.68 : 0.65);
+      const platCx = W * 0.5;
+      const platCy = H * 0.77;
+      const platRx = Math.min(W * 0.37, 168);
+      const platRy = platRx * 0.27;
       const rRank = cur.rarityMeta.rank;
-      const anchorX = cur.ambientOnly ? W * 0.44 : Math.max(96, W * 0.27);
 
-      // Update parallax world
-      sim.ridgeOffset1 = (sim.ridgeOffset1 + dt * 24 * sim.speedMult) % W;
-      sim.ridgeOffset2 = (sim.ridgeOffset2 + dt * 52 * sim.speedMult) % W;
+      // Scroll world gently
+      const worldSpeed =
+        cur.phase === 'settled' || cur.phase === 'crate-ready'
+          ? 0.22
+          : cur.phase === 'revealing' && sim.touchdownFired
+            ? Math.max(0.2, sim.speedMult * 0.65)
+            : sim.speedMult;
+
+      sim.horizonOffset = (sim.horizonOffset + dt * 26 * worldSpeed) % W;
       for (const cl of sim.clouds) {
-        cl.x -= cl.speed * sim.speedMult * (dt * 60);
+        cl.x -= cl.speed * worldSpeed * (dt * 60);
         if (cl.x + cl.w < -20) {
           cl.x = W + 30;
-          cl.y = 26 + Math.random() * (H - 80);
+          cl.y = 32 + Math.random() * (horizonY - 85);
         }
       }
 
-      // Update plane kinematics
-      if (cur.phase === 'cruising' || cur.phase === 'settled') {
-        sim.takeoffProgress = Math.min(1, sim.takeoffProgress + dt * 1.65);
-        const easeTakeoff = 1 - Math.pow(1 - sim.takeoffProgress, 3);
-        const cruiseY = cur.ambientOnly
-          ? H * 0.52 + Math.sin(sim.t * 1.8) * 10
-          : cur.phase === 'settled' && cur.targetPopularity !== null
-            ? popToY(cur.targetPopularity, H)
-            : popToY(cur.zone.bullseye, H) + Math.sin(sim.t * 2.1) * 9;
-        const targetY = H + 30 + (cruiseY - (H + 30)) * easeTakeoff;
+      // ===== PHASE KINEMATICS =====
+      let showAfterburner = true;
+
+      if (cur.phase === 'cruising') {
+        const cruiseX = cur.ambientOnly ? W * 0.46 : W * 0.30;
+        const cruiseY = cur.ambientOnly ? H * 0.44 : H * 0.39;
+        const bobY = Math.sin(sim.t * 1.9) * 10;
+        const targetY = cruiseY + bobY;
         const dy = targetY - sim.planeY;
-        sim.planeY += dy * Math.min(1, dt * 6);
-        sim.planeX += (anchorX - sim.planeX) * Math.min(1, dt * 5);
-        sim.planePitch = clamp(dy * 0.015, -0.32, 0.32);
+        sim.planeX += (cruiseX - sim.planeX) * Math.min(1, dt * 4);
+        sim.planeY += dy * Math.min(1, dt * 5);
+        sim.planePitch = clamp(Math.cos(sim.t * 1.9) * 0.065 + dy * 0.008, -0.22, 0.22);
         sim.speedMult += (1 - sim.speedMult) * Math.min(1, dt * 3);
-        sim.camZoom += (1 - sim.camZoom) * Math.min(1, dt * 4);
+        sim.camZoom += (1 - sim.camZoom) * Math.min(1, dt * 3);
+        sim.platformEnter += (0 - sim.platformEnter) * Math.min(1, dt * 4);
       } else if (cur.phase === 'revealing' && sim.revealActive) {
         sim.revealElapsed += dt;
-        const duration = 1.6;
-        const approachDur = 0.82;
-        const progress = Math.min(1, sim.revealElapsed / duration);
+        const e = sim.revealElapsed;
+        const tier = cur.evaluation?.tier ?? 'way-off';
+        const dir = cur.evaluation?.direction ?? 'too-obvious';
+        const isUndershootSplash = (tier === 'way-off' && dir === 'too-obscure') || tier === 'timeout';
 
-        sim.bridgeX = W + 70 - (sim.revealElapsed / approachDur) * (W + 70 - anchorX);
+        // Slide circular ocean platform smoothly into center frame
+        sim.platformEnter = easeOutCubic(e / 0.85);
 
-        const steerT = clamp(sim.revealElapsed / (approachDur * 0.88), 0, 1);
-        const eased = 1 - Math.pow(1 - steerT, 3);
-        const prevY = sim.planeY;
-        sim.planeY = sim.startY + (sim.targetY - sim.startY) * eased;
-        sim.planePitch = clamp((sim.planeY - prevY) * 0.14, -0.44, 0.44);
-        sim.livePopVal = Math.round((50 + ((cur.targetPopularity ?? 0) - 50) * eased) * 10) / 10;
+        const deckY = platCy - 14;
+        const leftEntryX = platCx - platRx * 0.86;
 
-        if (!sim.impactTriggered && sim.bridgeX <= sim.planeX + 18) {
-          sim.impactTriggered = true;
-          const tier = cur.evaluation?.tier ?? 'way-off';
-
-          if (tier === 'dead-center') {
-            sim.hitstopMs = 85;
-            sim.camZoom = 1.07;
-            sim.goldFlash = 0.55;
-            sim.speedMult = 1.95;
-            sim.shakeMag = 6;
-            sim.calloutText = 'DEAD CENTER';
-            sim.calloutColor = '#facc15';
-            sim.calloutAlpha = 1;
-            sim.shockwaves.push(
-              { x: sim.planeX + 14, y: sim.planeY, r: 10, maxR: 165, alpha: 0.95, color: '#facc15', lineWidth: 3.8 },
-              { x: sim.planeX + 14, y: sim.planeY, r: 6, maxR: 115, alpha: 0.85, color: cur.effect.ringColor, lineWidth: 2.5 }
-            );
-            spawnBurst(sim.planeX + 16, sim.planeY, 52, ['#facc15', '#fef08a', ...cur.effect.particleColors], 'star', [2, 7], [2, 4.8]);
-          } else if (tier === 'in-zone') {
-            sim.camZoom = 1.035;
-            sim.speedMult = 1.5;
-            sim.shakeMag = 2.5;
-            sim.calloutText = 'SWEET SPOT';
-            sim.calloutColor = '#34d399';
-            sim.calloutAlpha = 1;
-            sim.shockwaves.push({
-              x: sim.planeX + 14,
-              y: sim.planeY,
-              r: 8,
-              maxR: 120,
-              alpha: 0.9,
-              color: cur.effect.ringColor,
-              lineWidth: 2.8,
-            });
-            spawnBurst(sim.planeX + 14, sim.planeY, 32, ['#34d399', ...cur.effect.particleColors], 'star', [1.4, 5.2], [1.8, 4]);
-          } else if (tier === 'close') {
-            sim.shakeMag = 7.5;
-            sim.speedMult = 0.78;
-            sim.planePitch = (sim.planeY < popToY(cur.zone.bullseye, H) ? 1 : -1) * 0.4;
-            sim.calloutText = 'CLIPPED';
-            sim.calloutColor = '#f59e0b';
-            sim.calloutAlpha = 1;
-            spawnBurst(sim.planeX + 20, sim.planeY, 26, ['#fbbf24', '#f97316', '#ffffff'], 'spark', [1.8, 5.8], [1.6, 3.2]);
-            spawnBurst(sim.planeX + 4, sim.planeY, 10, ['#94a3b8', '#64748b'], 'smoke', [0.4, 1.6], [5, 10]);
-          } else if (tier === 'warm') {
-            sim.shakeMag = 11;
-            sim.speedMult = 0.55;
-            sim.redFlash = 0.28;
-            sim.planePitch = 0.46;
-            sim.calloutText = 'DAMAGED';
-            sim.calloutColor = '#fb923c';
-            sim.calloutAlpha = 1;
-            spawnBurst(sim.planeX + 20, sim.planeY, 32, ['#fb923c', '#f43f5e', '#facc15'], 'spark', [2, 6], [2, 3.8]);
-            spawnBurst(sim.planeX, sim.planeY, 16, ['#64748b', '#475569'], 'smoke', [0.5, 2], [6, 12]);
+        if (isUndershootSplash) {
+          // Drops short of the circular platform straight into the ocean!
+          const dropDur = 1.05;
+          const p = clamp(e / dropDur, 0, 1);
+          const splashX = platCx - platRx * 1.18;
+          const splashY = platCy + 8;
+          if (p < 1) {
+            sim.planeX = sim.startX + (splashX - sim.startX) * easeInOutCubic(p);
+            sim.planeY = sim.startY + (splashY - sim.startY) * (p * p);
+            sim.planePitch = 0.32 + p * 0.35;
+            sim.speedMult = 0.65 - p * 0.3;
           } else {
-            sim.shakeMag = 18;
-            sim.speedMult = 0.35;
-            sim.redFlash = 0.55;
-            sim.planePitch = 0.62;
-            sim.calloutText = tier === 'timeout' ? 'STALLED' : 'IMPACT';
-            sim.calloutColor = '#f43f5e';
-            sim.calloutAlpha = 1;
-            sim.shockwaves.push({
-              x: sim.planeX + 16,
-              y: sim.planeY,
-              r: 8,
-              maxR: 110,
-              alpha: 0.92,
-              color: '#f43f5e',
-              lineWidth: 3.8,
-            });
-            spawnBurst(sim.planeX + 16, sim.planeY, 40, ['#f43f5e', '#fb923c', '#facc15', '#ffffff'], 'fire', [1.6, 6.4], [3.5, 9]);
-            spawnBurst(sim.planeX + 14, sim.planeY, 22, ['#475569', '#1e293b', '#94a3b8'], 'debris', [2.2, 6.8], [2.5, 5]);
+            showAfterburner = false;
+            sim.speedMult = 0.2;
+            if (!sim.splashed) {
+              sim.splashed = true;
+              sim.planeAlpha = 0;
+              sim.shakeMag = 14;
+              sound.playWaterSplash(true);
+              spawnSplash(splashX, splashY, true);
+              sim.calloutText = tier === 'timeout' ? 'STALLED' : 'SPLASH';
+              sim.calloutColor = '#fda4af';
+              sim.calloutAlpha = 1;
+            }
           }
-        }
-
-        if (progress >= 1) {
-          sim.revealActive = false;
-          callbacksRef.current.onRevealComplete?.();
-        }
-      } else if (cur.phase === 'finale' && sim.finaleActive) {
-        sim.finaleElapsed += dt;
-        const barrierX = W * 0.64;
-        if (!sim.barrierShattered) {
-          sim.planeX += dt * (W * 0.65);
-          sim.planeY += (H * 0.48 - sim.planeY) * Math.min(1, dt * 6);
-          sim.planePitch = -0.06;
-          if (sim.planeX >= barrierX - 24) {
-            sim.barrierShattered = true;
-            sim.shakeMag = 14;
-            sim.camZoom = 1.08;
-            sim.goldFlash = 0.55;
-            sound.playCrateDrop();
-            sim.shockwaves.push(
-              { x: barrierX, y: sim.planeY, r: 12, maxR: 210, alpha: 1, color: cur.rarityMeta.color, lineWidth: 4.5 },
-              { x: barrierX, y: sim.planeY, r: 8, maxR: 145, alpha: 0.9, color: '#ffffff', lineWidth: 2.5 }
-            );
-            spawnBurst(barrierX, sim.planeY, 68, [cur.rarityMeta.color, '#ffffff', ...cur.effect.particleColors], 'star', [2.4, 8], [2.5, 6]);
+          if (e >= 2.35) {
+            sim.revealActive = false;
+            callbacksRef.current.onRevealComplete?.();
           }
         } else {
-          sim.planeX += dt * (W * 0.85);
-          sim.crateY = Math.min(H * 0.54, sim.crateY + dt * (H * 0.48));
-          sim.camZoom += (1 - sim.camZoom) * Math.min(1, dt * 3);
+          // Standard Approach (0..0.85s) -> Touchdown (0.85s) -> Suspenseful Roll (0.85..2.25s) -> Verdict & Linger (2.25..3.3s)
+          const descentDur = 0.85;
+          const rollDur = 1.4;
+
+          if (e < descentDur) {
+            const p = easeInOutCubic(e / descentDur);
+            sim.planeX = sim.startX + (leftEntryX - sim.startX) * p;
+            sim.planeY = sim.startY + (deckY - sim.startY) * p;
+            sim.planePitch = Math.sin(p * Math.PI) * 0.22;
+            sim.speedMult = 1.15 - p * 0.35;
+            sim.camZoom = 1 + p * 0.04;
+          } else {
+            showAfterburner = false;
+            if (!sim.touchdownFired) {
+              sim.touchdownFired = true;
+              sim.shakeMag = 3.5;
+              sound.playTouchdown();
+              sound.playRollDecel(rollDur);
+              spawnBurst(leftEntryX - 8, deckY + 14, 14, ['#fdf6ec', '#d6c7b8'], 'dust', [0.8, 2.8], [2.5, 5]);
+            }
+
+            const rollT = clamp((e - descentDur) / rollDur, 0, 1);
+            const decel = easeOutCubic(rollT);
+            sim.speedMult = Math.max(0.2, (1 - rollT) * 0.9);
+            sim.camZoom = 1.04 + decel * 0.04;
+
+            // Compute stopping X on the circular platform!
+            let stopX = platCx;
+            if (tier === 'dead-center') {
+              stopX = platCx;
+            } else if (tier === 'in-zone') {
+              const offsetFrac = dir === 'in-zone' && cur.targetPopularity !== null && cur.targetPopularity < cur.zone.bullseye ? -0.26 : 0.26;
+              stopX = platCx + platRx * offsetFrac;
+            } else if (tier === 'close') {
+              stopX = platCx + platRx * 0.89;
+            } else if (tier === 'warm') {
+              stopX = platCx + platRx * 0.96;
+            } else {
+              // Way-off overshoot: rolls right past the far rim!
+              stopX = platCx + platRx * 1.18;
+            }
+
+            if (rollT < 1) {
+              // Way-off overshoots faster without full deceleration
+              const rollCurve = tier === 'way-off' ? clamp(rollT * 1.25, 0, 1) : decel;
+              sim.planeX = leftEntryX + (stopX - leftEntryX) * rollCurve;
+              sim.planeY = deckY;
+              sim.planePitch = 0;
+
+              // Way-off overshoot drops off the edge early!
+              if (tier === 'way-off' && sim.planeX >= platCx + platRx * 1.02) {
+                const fallT = clamp((sim.planeX - (platCx + platRx * 1.02)) / (platRx * 0.22), 0, 1);
+                sim.planeY = deckY + fallT * 36;
+                sim.planePitch = fallT * 0.7;
+                if (fallT >= 0.85 && !sim.splashed) {
+                  sim.splashed = true;
+                  sim.planeAlpha = 0;
+                  sim.shakeMag = 16;
+                  sound.playWaterSplash(true);
+                  spawnSplash(sim.planeX + 10, platCy + 10, true);
+                  sim.calloutText = 'OVERSHOT';
+                  sim.calloutColor = '#fda4af';
+                  sim.calloutAlpha = 1;
+                }
+              }
+            } else {
+              // Post-roll verdict phase (e >= 2.25s)
+              const postT = e - (descentDur + rollDur);
+
+              if (tier === 'dead-center') {
+                sim.planeX = stopX;
+                sim.planeY = deckY;
+                sim.planePitch = 0;
+                if (!sim.verdictFired) {
+                  sim.verdictFired = true;
+                  sim.hitstopMs = 110;
+                  sim.goldFlash = 0.55;
+                  sim.shakeMag = 5.5;
+                  sim.platformGlowRing = 'bullseye';
+                  sound.playTier('dead-center');
+                  sim.ripples.push(
+                    { x: platCx, y: platCy, rx: 14, maxRx: platRx * 1.25, alpha: 0.95, color: '#fde047', lineWidth: 3.5 },
+                    { x: platCx, y: platCy, rx: 8, maxRx: platRx * 0.85, alpha: 0.85, color: cur.effect.ringColor, lineWidth: 2.2 }
+                  );
+                  spawnBurst(platCx, deckY, 44, ['#fde047', '#f59e42', '#ffffff', ...cur.effect.particleColors], 'star', [1.8, 6.2], [2, 4.5]);
+                  sim.calloutText = 'DEAD CENTER';
+                  sim.calloutColor = '#fde047';
+                  sim.calloutAlpha = 1;
+                }
+              } else if (tier === 'in-zone') {
+                sim.planeX = stopX;
+                sim.planeY = deckY;
+                sim.planePitch = 0;
+                if (!sim.verdictFired) {
+                  sim.verdictFired = true;
+                  sim.platformGlowRing = 'sweet';
+                  sound.playTier('in-zone');
+                  sim.ripples.push({ x: platCx, y: platCy, rx: 16, maxRx: platRx * 0.9, alpha: 0.85, color: '#f59e42', lineWidth: 2.6 });
+                  spawnBurst(stopX, deckY, 24, ['#fbbf24', '#f59e42', '#fdf6ec'], 'star', [1.2, 4.2], [1.8, 3.6]);
+                  sim.calloutText = 'SWEET SPOT';
+                  sim.calloutColor = '#fbbf24';
+                  sim.calloutAlpha = 1;
+                }
+              } else if (tier === 'close') {
+                // Tense edge teeter -> barely holds on!
+                sim.planeX = stopX;
+                sim.planeY = deckY;
+                if (!sim.teeterFired) {
+                  sim.teeterFired = true;
+                  sim.platformGlowRing = 'edge';
+                  sound.playEdgeTeeter();
+                }
+                if (postT < 0.55) {
+                  sim.planePitch = Math.sin((postT / 0.55) * Math.PI * 2.2) * 0.24 * (1 - postT / 0.55);
+                } else {
+                  sim.planePitch = 0.04;
+                  if (!sim.verdictFired) {
+                    sim.verdictFired = true;
+                    sound.playTier('close');
+                    sim.calloutText = 'BARELY HELD';
+                    sim.calloutColor = '#f59e42';
+                    sim.calloutAlpha = 1;
+                  }
+                }
+              } else if (tier === 'warm') {
+                // Tense edge teeter -> tips off into water with SPLASH!
+                if (!sim.teeterFired) {
+                  sim.teeterFired = true;
+                  sim.platformGlowRing = 'edge';
+                  sound.playEdgeTeeter();
+                }
+                if (postT < 0.45) {
+                  sim.planeX = stopX;
+                  sim.planeY = deckY;
+                  sim.planePitch = 0.14 + Math.sin(postT * 18) * 0.1 + postT * 0.45;
+                } else if (postT < 0.78) {
+                  const fall = (postT - 0.45) / 0.33;
+                  sim.planeX = stopX + fall * 28;
+                  sim.planeY = deckY + fall * fall * 38;
+                  sim.planePitch = 0.45 + fall * 0.7;
+                } else if (!sim.splashed) {
+                  sim.splashed = true;
+                  sim.planeAlpha = 0;
+                  sim.shakeMag = 12;
+                  sound.playWaterSplash(false);
+                  spawnSplash(stopX + 26, platCy + 10, false);
+                  sim.calloutText = 'TIPPED OVER';
+                  sim.calloutColor = '#fb923c';
+                  sim.calloutAlpha = 1;
+                }
+              }
+            }
+          }
+
+          // Calm, digestible linger before revealing bottom Next sheet
+          if (e >= 3.3) {
+            sim.revealActive = false;
+            callbacksRef.current.onRevealComplete?.();
+          }
+        }
+      } else if (cur.phase === 'settled') {
+        showAfterburner = false;
+        sim.speedMult = 0.2;
+        sim.camZoom += (1.03 - sim.camZoom) * Math.min(1, dt * 2.5);
+        sim.platformEnter = 1;
+      } else if (cur.phase === 'finale' && sim.finaleActive) {
+        sim.finaleElapsed += dt;
+        const e = sim.finaleElapsed;
+        const barrierX = W * 0.68;
+
+        if (!sim.barrierShattered) {
+          // Smooth takeoff climb from platform into the sunset barrier!
+          const p = clamp(e / 1.25, 0, 1);
+          sim.planeX = W * 0.18 + (barrierX - W * 0.18) * easeInOutCubic(p);
+          sim.planeY = H * 0.58 - p * (H * 0.18);
+          sim.planePitch = -0.14;
+          sim.speedMult = 1.2 + p * 1.1;
+          sim.camZoom = 1 + p * 0.05;
+          if (p >= 0.96) {
+            sim.barrierShattered = true;
+            sim.hitstopMs = 120;
+            sim.shakeMag = 14;
+            sim.goldFlash = 0.5;
+            sound.playCrateDrop();
+            sim.ripples.push({
+              x: barrierX,
+              y: sim.planeY,
+              rx: 12,
+              maxRx: 200,
+              alpha: 0.95,
+              color: cur.rarityMeta.color,
+              lineWidth: 4,
+            });
+            spawnBurst(barrierX, sim.planeY, 64, [cur.rarityMeta.color, '#fdf6ec', '#fde047', ...cur.effect.particleColors], 'star', [2.2, 7.6], [2.4, 5.6]);
+          }
+        } else {
+          // Plane streaks off cleanly while Supply Drop drifts slowly & gracefully down on its parachute!
+          sim.planeX += dt * (W * 0.72);
+          const crateTargetY = H * 0.52;
+          sim.crateY += (crateTargetY - sim.crateY) * Math.min(1, dt * 1.8);
+          sim.camZoom += (1 - sim.camZoom) * Math.min(1, dt * 2.5);
         }
 
-        if (sim.finaleElapsed >= 2.25) {
+        if (e >= 3.35) {
           sim.finaleActive = false;
           callbacksRef.current.onFinaleComplete?.();
         }
+      } else if (cur.phase === 'crate-ready') {
+        showAfterburner = false;
+        sim.crateY = H * 0.52 + Math.sin(sim.t * 2.2) * 7;
+        sim.platformEnter = 1;
       }
 
       if (!cur.ambientOnly) {
         sound.setCruiseThrottle(sim.speedMult);
       }
 
-      // Continuous contrail + speed streaks + damage smoke
-      if (sim.planeX > -30 && sim.planeX < W + 60) {
+      // Contrail while airborne
+      if (showAfterburner && sim.planeAlpha > 0.5 && sim.planeX > -20 && sim.planeX < W + 40) {
         const trailCol = rRank >= 1 ? cur.rarityMeta.color : cur.contrail.primary;
         sim.particles.push({
           x: sim.planeX - 34,
-          y: sim.planeY + (Math.random() - 0.5) * 4,
-          vx: -2.8 * sim.speedMult - Math.random() * 1.1,
-          vy: (Math.random() - 0.5) * 0.35,
-          size: cur.contrail.style === 'sparkle' ? 2.6 + Math.random() * 2.4 : 3.0 + Math.random() * 2.8,
-          alpha: 0.78,
-          decay: 0.024,
+          y: sim.planeY + (Math.random() - 0.5) * 3.5,
+          vx: -2.4 * sim.speedMult - Math.random() * 0.9,
+          vy: (Math.random() - 0.5) * 0.3,
+          size: cur.contrail.style === 'sparkle' ? 2.4 + Math.random() * 2.2 : 2.8 + Math.random() * 2.5,
+          alpha: 0.72,
+          decay: 0.022,
           color: Math.random() > 0.35 ? cur.contrail.primary : trailCol,
           kind: cur.contrail.style === 'sparkle' ? 'star' : 'contrail',
         });
-
-        // Subtle high-speed wind streaks
-        if (sim.speedMult > 1.25 && Math.random() < 0.45) {
-          sim.particles.push({
-            x: W + 10,
-            y: Math.random() * H,
-            vx: -11 * sim.speedMult,
-            vy: 0,
-            size: 18 + Math.random() * 28,
-            alpha: 0.22,
-            decay: 0.03,
-            color: '#e2e8f0',
-            kind: 'streak',
-          });
-        }
-
-        if (!cur.ambientOnly && cur.rarityState.damageLevel >= 2 && Math.random() < 0.34) {
-          sim.particles.push({
-            x: sim.planeX - 18,
-            y: sim.planeY + 4,
-            vx: -1.6 - Math.random(),
-            vy: -0.5 - Math.random() * 0.6,
-            size: 5 + Math.random() * 5,
-            alpha: 0.42,
-            decay: 0.016,
-            color: '#64748b',
-            kind: 'smoke',
-          });
-        }
       }
 
       sim.shakeMag *= Math.pow(0.05, dt);
       if (sim.shakeMag < 0.2) sim.shakeMag = 0;
-      sim.redFlash = Math.max(0, sim.redFlash - dt * 1.5);
-      sim.goldFlash = Math.max(0, sim.goldFlash - dt * 1.5);
-      sim.upgradeFlash = Math.max(0, sim.upgradeFlash - dt * 1.6);
-      sim.calloutAlpha = Math.max(0, sim.calloutAlpha - dt * 0.55);
+      sim.goldFlash = Math.max(0, sim.goldFlash - dt * 1.3);
+      sim.upgradeFlash = Math.max(0, sim.upgradeFlash - dt * 1.4);
+      sim.calloutAlpha = Math.max(0, sim.calloutAlpha - dt * 0.32);
 
       // ===== RENDER =====
       ctx.save();
-
-      // Dynamic camera zoom + shake
       if (sim.camZoom !== 1 || sim.shakeMag > 0) {
         const sx = sim.shakeMag > 0 ? (Math.random() - 0.5) * sim.shakeMag : 0;
         const sy = sim.shakeMag > 0 ? (Math.random() - 0.5) * sim.shakeMag : 0;
@@ -744,131 +898,140 @@ export function PlaneFlightCanvas({
         ctx.translate(-W / 2, -H / 2);
       }
 
-      // 1. Atmospheric Sky Gradient (visual rarity atmosphere)
-      const pal = SKY_PALETTES[Math.min(SKY_PALETTES.length - 1, rRank)];
-      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      const pal = DUSK_PALETTES[Math.min(DUSK_PALETTES.length - 1, rRank)];
+
+      // 1. Golden-Hour Dusk Sky
+      const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
       sky.addColorStop(0, pal[0]);
-      sky.addColorStop(0.58, pal[1]);
+      sky.addColorStop(0.55, pal[1]);
       sky.addColorStop(1, pal[2]);
       ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, W, horizonY + 2);
 
-      // Distant atmospheric sun/horizon bloom
-      const sunGrad = ctx.createRadialGradient(W * 0.82, H * 0.88, 10, W * 0.82, H * 0.88, W * 0.65);
-      sunGrad.addColorStop(0, rRank >= 4 ? 'rgba(250, 204, 21, 0.35)' : rRank >= 3 ? 'rgba(192, 132, 252, 0.25)' : 'rgba(56, 189, 248, 0.2)');
-      sunGrad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = sunGrad;
-      ctx.fillRect(0, 0, W, H);
+      // Low sunset sun disc + atmospheric alpenglow halo
+      const sunX = W * 0.74;
+      const sunY = horizonY - 12;
+      const sunHalo = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, W * 0.55);
+      sunHalo.addColorStop(0, pal[5]);
+      sunHalo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sunHalo;
+      ctx.fillRect(0, 0, W, horizonY + 40);
 
-      // Stars
+      ctx.fillStyle = 'rgba(255, 244, 224, 0.85)';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Twinkling upper dusk stars
       for (const st of sim.stars) {
-        const a = 0.2 + 0.45 * Math.sin(sim.t * 2 + st.tw);
-        ctx.fillStyle = `rgba(241, 245, 249, ${a})`;
+        const a = 0.18 + 0.4 * Math.sin(sim.t * 1.8 + st.tw);
+        ctx.fillStyle = `rgba(253, 246, 236, ${a})`;
         ctx.beginPath();
-        ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+        ctx.arc(st.x * W, st.y * horizonY, st.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Far mountain silhouettes
-      ctx.fillStyle = 'rgba(7, 13, 24, 0.35)';
-      ctx.beginPath();
-      ctx.moveTo(0, H);
-      for (let x = 0; x <= W + 40; x += 32) {
-        const wx = x + sim.ridgeOffset1;
-        const mh = H * 0.14 + Math.sin(wx * 0.011) * 18 + Math.cos(wx * 0.025) * 9;
-        ctx.lineTo(x, H - mh);
-      }
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      ctx.fill();
-
-      // Near mountain silhouettes
-      ctx.fillStyle = 'rgba(7, 11, 20, 0.62)';
-      ctx.beginPath();
-      ctx.moveTo(0, H);
-      for (let x = 0; x <= W + 40; x += 28) {
-        const wx = x + sim.ridgeOffset2;
-        const mh = H * 0.075 + Math.sin(wx * 0.018 + 1.4) * 11 + Math.cos(wx * 0.04) * 5;
-        ctx.lineTo(x, H - mh);
-      }
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      ctx.fill();
-
-      // Soft layered clouds
+      // Soft warm clouds
       for (const cl of sim.clouds) {
-        ctx.fillStyle = `rgba(226, 232, 240, ${cl.alpha})`;
+        ctx.fillStyle = `rgba(253, 230, 210, ${cl.alpha})`;
         ctx.beginPath();
         ctx.roundRect(cl.x, cl.y, cl.w, cl.h, cl.h / 2);
         ctx.fill();
       }
 
-      // 2. Visual-only Sweet Spot Sky Corridor (no clunky 0-100% bar needed!)
-      if (!cur.ambientOnly && cur.phase !== 'finale') {
-        const zTop = popToY(cur.zone.max, H);
-        const zBot = popToY(cur.zone.min, H);
-        const bY = popToY(cur.zone.bullseye, H);
+      // Distant dusk horizon silhouettes
+      ctx.fillStyle = 'rgba(22, 18, 34, 0.55)';
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let x = 0; x <= W + 40; x += 34) {
+        const wx = x + sim.horizonOffset;
+        const mh = 18 + Math.sin(wx * 0.012) * 12 + Math.cos(wx * 0.028) * 6;
+        ctx.lineTo(x, horizonY - mh);
+      }
+      ctx.lineTo(W, horizonY);
+      ctx.closePath();
+      ctx.fill();
 
-        const bandGrad = ctx.createLinearGradient(0, zTop, 0, zBot);
-        bandGrad.addColorStop(0, 'rgba(52, 211, 153, 0.04)');
-        bandGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.14)');
-        bandGrad.addColorStop(1, 'rgba(52, 211, 153, 0.04)');
-        ctx.fillStyle = bandGrad;
-        ctx.fillRect(0, zTop, W, Math.max(8, zBot - zTop));
+      // 2. Shimmering Golden-Hour Ocean
+      const water = ctx.createLinearGradient(0, horizonY, 0, H);
+      water.addColorStop(0, pal[3]);
+      water.addColorStop(1, pal[4]);
+      ctx.fillStyle = water;
+      ctx.fillRect(0, horizonY, W, H - horizonY);
 
-        ctx.strokeStyle = 'rgba(52, 211, 153, 0.3)';
-        ctx.lineWidth = 1;
+      // Horizon glint line
+      ctx.strokeStyle = 'rgba(253, 224, 180, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      ctx.lineTo(W, horizonY);
+      ctx.stroke();
+
+      // Animated shimmering sunset reflections on the water
+      for (let i = 0; i < 14; i++) {
+        const frac = (i + 0.5) / 14;
+        const wy = horizonY + 8 + frac * (H - horizonY - 16);
+        const rw = 26 + (1 - frac) * 55 + Math.sin(sim.t * 2.2 + i * 1.7) * 10;
+        const rxOff = Math.sin(sim.t * 1.4 + i * 2.1) * 14;
+        ctx.fillStyle = `rgba(253, 220, 175, ${0.18 * (1 - frac * 0.65)})`;
         ctx.beginPath();
-        ctx.moveTo(0, zTop);
-        ctx.lineTo(W, zTop);
-        ctx.moveTo(0, zBot);
-        ctx.lineTo(W, zBot);
-        ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(250, 204, 21, 0.42)';
-        ctx.setLineDash([6, 6]);
-        ctx.beginPath();
-        ctx.moveTo(0, bY);
-        ctx.lineTo(W, bY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // Whisper-quiet altitude axis meaning on right edge
-        ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillStyle = 'rgba(226, 232, 240, 0.34)';
-        ctx.fillText('OBVIOUS', W - 12, Math.max(58, H * 0.17));
-        ctx.fillText('OBSCURE', W - 12, H - Math.max(24, H * 0.08));
+        ctx.roundRect(sunX - rw / 2 + rxOff, wy, rw, 2.2, 2);
+        ctx.fill();
       }
 
-      // 3. 3D Bridge during reveal
-      if (!cur.ambientOnly && cur.phase === 'revealing' && sim.revealActive) {
-        drawBridge3D(sim.bridgeX, cur.zone, H);
+      // 3. Circular Ocean Landing Platform
+      if (!cur.ambientOnly && sim.platformEnter > 0.01) {
+        const drawCx = W + platRx + (platCx - (W + platRx)) * sim.platformEnter;
+        drawPlatform(drawCx, platCy, platRx, platRy, sim.platformGlowRing, sim.t);
+
+        // Dynamic cast shadow of the plane on the platform deck!
+        if (sim.planeAlpha > 0.1 && Math.abs(sim.planeX - drawCx) < platRx * 0.98) {
+          const heightAbove = Math.max(0, platCy - 14 - sim.planeY);
+          const shadowScale = clamp(1 - heightAbove / 260, 0.25, 1);
+          ctx.fillStyle = `rgba(8, 6, 14, ${0.42 * shadowScale})`;
+          ctx.beginPath();
+          ctx.ellipse(sim.planeX, platCy + 4, 34 * shadowScale, 8 * shadowScale, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
-      // 4. Sky Barrier during finale before shatter
+      // 4. Dusk Cloud Barrier during Finale before shatter
       if (!cur.ambientOnly && cur.phase === 'finale' && sim.finaleActive && !sim.barrierShattered) {
-        const bx = W * 0.64;
-        const bGrad = ctx.createLinearGradient(bx - 22, 0, bx + 22, 0);
+        const bx = W * 0.68;
+        const bGrad = ctx.createLinearGradient(bx - 24, 0, bx + 24, 0);
         bGrad.addColorStop(0, 'rgba(255,255,255,0)');
         bGrad.addColorStop(0.5, cur.rarityMeta.color + 'dd');
         bGrad.addColorStop(1, 'rgba(255,255,255,0)');
         ctx.fillStyle = bGrad;
-        ctx.fillRect(bx - 22, 0, 44, H);
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(bx, 0);
-        ctx.lineTo(bx, H);
-        ctx.stroke();
+        ctx.fillRect(bx - 24, 0, 48, horizonY);
       }
 
-      // 5. Particles
+      // 5. Ripples / Shockwaves
+      for (let i = sim.ripples.length - 1; i >= 0; i--) {
+        const rp = sim.ripples[i];
+        rp.rx += (rp.maxRx - rp.rx) * 0.08 + 1.4;
+        rp.alpha -= 0.022;
+        if (rp.alpha <= 0 || rp.rx >= rp.maxRx) {
+          sim.ripples.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, rp.alpha);
+        ctx.strokeStyle = rp.color;
+        ctx.lineWidth = rp.lineWidth;
+        ctx.beginPath();
+        ctx.ellipse(rp.x, rp.y, rp.rx, rp.rx * 0.28, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 6. Particles (contrails, water splash, deck dust, starbursts)
       for (let i = sim.particles.length - 1; i >= 0; i--) {
         const p = sim.particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        if (p.kind === 'debris') p.vy += 0.16;
+        if (p.kind === 'water') p.vy += 0.22;
+        if (p.kind === 'dust') p.vy -= 0.02;
         p.alpha -= p.decay;
         if (p.alpha <= 0) {
           sim.particles.splice(i, 1);
@@ -877,80 +1040,54 @@ export function PlaneFlightCanvas({
         ctx.save();
         ctx.globalAlpha = Math.max(0, p.alpha);
         ctx.fillStyle = p.color;
-        if (p.kind === 'streak') {
-          ctx.fillRect(p.x, p.y, p.size, 1.5);
-        } else if (p.kind === 'debris') {
-          ctx.fillRect(p.x, p.y, p.size, p.size * 0.65);
-        } else {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      // 6. Shockwaves
-      for (let i = sim.shockwaves.length - 1; i >= 0; i--) {
-        const sw = sim.shockwaves[i];
-        sw.r += (sw.maxR - sw.r) * 0.16 + 2.2;
-        sw.alpha -= 0.036;
-        if (sw.alpha <= 0 || sw.r >= sw.maxR) {
-          sim.shockwaves.splice(i, 1);
-          continue;
-        }
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, sw.alpha);
-        ctx.strokeStyle = sw.color;
-        ctx.lineWidth = sw.lineWidth;
         ctx.beginPath();
-        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
 
       // 7. 3D Plane
-      drawPlane3D(
-        sim.planeX,
-        sim.planeY,
-        sim.planePitch,
-        cur.skinId,
-        cur.skin,
-        cur.rarityMeta.color,
-        rRank,
-        cur.rarityState.buffCharge,
-        sim.t
-      );
+      if (cur.phase !== 'crate-ready') {
+        drawPlane3D(
+          sim.planeX,
+          sim.planeY,
+          sim.planePitch,
+          sim.planeAlpha,
+          cur.skinId,
+          cur.skin,
+          cur.rarityMeta.color,
+          rRank,
+          cur.rarityState.buffCharge,
+          sim.t,
+          showAfterburner
+        );
+      }
 
-      // 8. 3D Parachute Supply Drop Crate during finale
-      if (!cur.ambientOnly && cur.phase === 'finale' && sim.barrierShattered) {
+      // 8. 3D Parachute Supply Drop Crate (Finale descent + gentle bobbing wait)
+      if (!cur.ambientOnly && ((cur.phase === 'finale' && sim.barrierShattered) || cur.phase === 'crate-ready')) {
         drawParachuteCrate3D(W * 0.5, sim.crateY, cur.rarityMeta);
       }
 
-      // 9. Atmospheric screen flashes
+      // 9. Flashes
       if (sim.goldFlash > 0) {
-        ctx.fillStyle = `rgba(250, 204, 21, ${sim.goldFlash * 0.28})`;
+        ctx.fillStyle = `rgba(253, 224, 71, ${sim.goldFlash * 0.26})`;
         ctx.fillRect(0, 0, W, H);
       }
       if (sim.upgradeFlash > 0) {
-        ctx.fillStyle = sim.upgradeColor + Math.round(sim.upgradeFlash * 38).toString(16).padStart(2, '0');
-        ctx.fillRect(0, 0, W, H);
-      }
-      if (sim.redFlash > 0) {
-        ctx.fillStyle = `rgba(244, 63, 94, ${sim.redFlash * 0.4})`;
+        ctx.fillStyle = sim.upgradeColor + Math.round(sim.upgradeFlash * 32).toString(16).padStart(2, '0');
         ctx.fillRect(0, 0, W, H);
       }
 
-      // 10. Minimal Impact Callout (only flashes briefly on hit/pass)
+      // 10. Clean Floating Verdict Callout
       if (!cur.ambientOnly && sim.calloutAlpha > 0.02 && sim.calloutText) {
         ctx.save();
         ctx.globalAlpha = Math.min(1, sim.calloutAlpha * 1.4);
         ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'center';
-        ctx.letterSpacing = '1.5px';
-        ctx.fillStyle = 'rgba(5, 8, 15, 0.7)';
-        ctx.fillText(sim.calloutText, W / 2 + 1, H * 0.28 + 2);
+        ctx.fillStyle = 'rgba(12, 10, 18, 0.72)';
+        ctx.fillText(sim.calloutText, W / 2 + 1, H * 0.30 + 2);
         ctx.fillStyle = sim.calloutColor;
-        ctx.fillText(sim.calloutText, W / 2, H * 0.28);
+        ctx.fillText(sim.calloutText, W / 2, H * 0.30);
         ctx.restore();
       }
 
@@ -970,7 +1107,7 @@ export function PlaneFlightCanvas({
       <canvas
         ref={canvasRef}
         className="flight-canvas-full"
-        aria-label="Plane flight scene"
+        aria-label="Plane landing flight scene"
       />
     </div>
   );

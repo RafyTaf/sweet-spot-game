@@ -32,8 +32,8 @@ export function CrateRevealModal({
   useEffect(() => {
     if (stage !== 'opening') return;
     sound.playCratePulse(0);
-    const t1 = window.setTimeout(() => sound.playCratePulse(1), 320);
-    const t2 = window.setTimeout(() => sound.playCratePulse(2), 640);
+    const t1 = window.setTimeout(() => sound.playCratePulse(1), 520);
+    const t2 = window.setTimeout(() => sound.playCratePulse(2), 1060);
     const t3 = window.setTimeout(() => {
       const rolled = onRoll(crate.id);
       if (rolled) {
@@ -43,7 +43,7 @@ export function CrateRevealModal({
       } else {
         onClose();
       }
-    }, 1020);
+    }, 1720);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
